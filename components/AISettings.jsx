@@ -50,7 +50,7 @@ export default function AISettings(){
     setProvider(value);setModel(value==='openai'?status.defaultModel:SCHOOL_AZURE_DEPLOYMENT);keyInput.current.value='';setError('');setMessage('');
   }
   return <div className="settings-shell">
-    <header className="settings-header"><a href="/" className="brand" aria-label="Engage home"><span className="brand-mark"><Activity size={24}/></span><span>engage<span className="brand-dot">.</span></span></a><a href="/" className="button"><ArrowLeft size={16}/> Back to workspace</a></header>
+    <header className="settings-header"><a href="/" className="brand" aria-label="Ground Truth home"><span className="brand-mark"><Activity size={24}/></span><span>Ground Truth<span className="brand-dot">.</span></span></a><a href="/" className="button"><ArrowLeft size={16}/> Back to workspace</a></header>
     <main className="settings-main">
       <div className="page-heading"><div><div className="eyebrow">YOUR WORKSPACE · CONNECTIONS</div><h1>AI settings</h1><p>Connect your school AI service to the analyst.</p></div></div>
       <section className="panel settings-card" aria-labelledby="connection-heading" aria-busy={busy}>

@@ -1,4 +1,4 @@
-# Engage — Meridian Health
+# Ground Truth — Meridian Health
 
 A capstone demo that connects workforce analysis to a manager's next action.
 The primary workflow is review a team → investigate evidence → agree
