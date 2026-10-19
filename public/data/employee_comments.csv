@@ -1,0 +1,1449 @@
+comment_id,team_id,month,theme,sentiment,text
+C00001,T01,2024-12,Resources,Concern,The schedule leaves little cover when someone calls out. We have discussed this in the huddle.
+C00002,T01,2024-12,Care,Positive,I appreciate having a say in our scheduling arrangements.
+C00003,T01,2024-12,Development support,Concern,I am not sure which skills would help me progress here. There has been some improvement since spring.
+C00004,T01,2024-12,Learning,Concern,It has been months since I could attend a learning session. There has been some improvement since spring.
+C00005,T01,2025-03,Development support,Concern,I asked about development but there has not been a follow-up. It affects new starters most.
+C00006,T01,2025-03,Relationships,Positive,I appreciate having a say in our scheduling arrangements. There has been some improvement since spring.
+C00007,T01,2025-03,Resources,Concern,Two people called out and the rest of us absorbed the load. We have discussed this in the huddle.
+C00008,T01,2025-03,Care,Positive,Our supervisor follows up on concerns now. It is more noticeable during peak periods.
+C00009,T01,2025-06,Quality commitment,Positive,Our supervisor follows up on concerns now. I still enjoy working with the team.
+C00010,T01,2025-06,Quality commitment,Positive,People here care about doing good work. It affects new starters most.
+C00011,T01,2025-06,Care,Positive,Our supervisor follows up on concerns now. We have discussed this in the huddle.
+C00012,T01,2025-06,Quality commitment,Positive,The team meeting gave us a practical way to raise small problems. It affects new starters most.
+C00013,T01,2025-06,Quality commitment,Positive,The recent training was useful and immediately applicable. A small change would make a difference.
+C00014,T01,2025-06,Quality commitment,Positive,My colleagues step in when a shift gets difficult. It is more noticeable during peak periods.
+C00015,T01,2025-09,Quality commitment,Positive,The team meeting gave us a practical way to raise small problems. The last few weeks have been especially busy.
+C00016,T01,2025-09,Relationships,Positive,I know who to ask when something needs fixing. A small change would make a difference.
+C00017,T01,2025-09,Resources,Concern,"We have the supplies, but getting them to the right place is slow. A small change would make a difference."
+C00018,T01,2025-09,Care,Positive,The handoff checklist has reduced confusion for new staff. The last few weeks have been especially busy.
+C00019,T01,2025-09,Development support,Concern,I am not sure which skills would help me progress here. There has been some improvement since spring.
+C00020,T01,2025-09,Care,Positive,I know who to ask when something needs fixing. I still enjoy working with the team.
+C00021,T01,2025-09,Development support,Concern,I would like a clearer path to the next role. I still enjoy working with the team.
+C00022,T01,2025-12,Care,Positive,I know who to ask when something needs fixing. A small change would make a difference.
+C00023,T01,2025-12,Quality commitment,Positive,The handoff checklist has reduced confusion for new staff. A small change would make a difference.
+C00024,T01,2025-12,Relationships,Positive,I appreciate having a say in our scheduling arrangements. The last few weeks have been especially busy.
+C00025,T01,2025-12,Care,Positive,People here care about doing good work. There has been some improvement since spring.
+C00026,T01,2025-12,Resources,Concern,Finding a working workstation takes too much time at shift change. It affects new starters most.
+C00027,T01,2025-12,Care,Positive,I appreciate having a say in our scheduling arrangements. It affects new starters most.
+C00028,T01,2026-03,Resources,Concern,The schedule leaves little cover when someone calls out. It is more noticeable during peak periods.
+C00029,T01,2026-03,Care,Positive,People here care about doing good work. The last few weeks have been especially busy.
+C00030,T01,2026-03,Development support,Concern,I asked about development but there has not been a follow-up. We have discussed this in the huddle.
+C00031,T01,2026-03,Quality commitment,Positive,The team meeting gave us a practical way to raise small problems. The last few weeks have been especially busy.
+C00032,T01,2026-03,Care,Positive,Our supervisor follows up on concerns now.
+C00033,T01,2026-06,Learning,Concern,Protected learning time is the first thing cut when demand rises.
+C00034,T01,2026-06,Development support,Concern,I asked about development but there has not been a follow-up. It varies depending on who is covering.
+C00035,T01,2026-06,Development support,Concern,Training gets cancelled when we are short staffed. I still enjoy working with the team.
+C00036,T01,2026-06,Care,Positive,The team meeting gave us a practical way to raise small problems. A small change would make a difference.
+C00037,T01,2026-06,Learning,Concern,Protected learning time is the first thing cut when demand rises.
+C00038,T01,2026-06,Development support,Concern,I am not sure which skills would help me progress here. It is more noticeable during peak periods.
+C00039,T01,2026-09,Relationships,Positive,I appreciate having a say in our scheduling arrangements. We have discussed this in the huddle.
+C00040,T01,2026-09,Quality commitment,Positive,The recent training was useful and immediately applicable. The last few weeks have been especially busy.
+C00041,T01,2026-09,Learning,Concern,It has been months since I could attend a learning session. I still enjoy working with the team.
+C00042,T01,2026-09,Resources,Concern,The schedule leaves little cover when someone calls out.
+C00043,T01,2026-09,Resources,Concern,The schedule leaves little cover when someone calls out. I still enjoy working with the team.
+C00044,T01,2026-09,Quality commitment,Positive,The recent training was useful and immediately applicable. It affects new starters most.
+C00045,T01,2026-09,Quality commitment,Positive,Our supervisor follows up on concerns now. A small change would make a difference.
+C00046,T02,2024-12,Relationships,Positive,People here care about doing good work. It is more noticeable during peak periods.
+C00047,T02,2024-12,Resources,Concern,The schedule leaves little cover when someone calls out. It is more noticeable during peak periods.
+C00048,T02,2024-12,Development support,Concern,I would like a clearer path to the next role. It varies depending on who is covering.
+C00049,T02,2024-12,Quality commitment,Positive,Our supervisor follows up on concerns now. A small change would make a difference.
+C00050,T02,2024-12,Development support,Concern,I would like a clearer path to the next role. It is more noticeable during peak periods.
+C00051,T02,2024-12,Care,Positive,I appreciate having a say in our scheduling arrangements. It varies depending on who is covering.
+C00052,T02,2024-12,Care,Positive,I know who to ask when something needs fixing.
+C00053,T02,2025-03,Care,Positive,I know who to ask when something needs fixing. The last few weeks have been especially busy.
+C00054,T02,2025-03,Care,Positive,I appreciate having a say in our scheduling arrangements. It varies depending on who is covering.
+C00055,T02,2025-03,Relationships,Positive,The handoff checklist has reduced confusion for new staff. It varies depending on who is covering.
+C00056,T02,2025-03,Quality commitment,Positive,Our supervisor follows up on concerns now. The last few weeks have been especially busy.
+C00057,T02,2025-03,Resources,Concern,The schedule leaves little cover when someone calls out. There has been some improvement since spring.
+C00058,T02,2025-03,Voice,Concern,I would speak up more if I knew the feedback would be acted on. It affects new starters most.
+C00059,T02,2025-03,Relationships,Positive,I appreciate having a say in our scheduling arrangements. I still enjoy working with the team.
+C00060,T02,2025-06,Voice,Concern,We raise workflow ideas but rarely hear what happened to them. We have discussed this in the huddle.
+C00061,T02,2025-06,Development support,Concern,I am not sure which skills would help me progress here. It varies depending on who is covering.
+C00062,T02,2025-06,Voice,Concern,The team sees the handoff problems but has little input into the fix. There has been some improvement since spring.
+C00063,T02,2025-09,Development support,Concern,Training gets cancelled when we are short staffed.
+C00064,T02,2025-09,Resources,Concern,"We have the supplies, but getting them to the right place is slow. It affects new starters most."
+C00065,T02,2025-09,Voice,Concern,The team sees the handoff problems but has little input into the fix. It varies depending on who is covering.
+C00066,T02,2025-09,Resources,Concern,Finding a working workstation takes too much time at shift change. There has been some improvement since spring.
+C00067,T02,2025-09,Care,Positive,The team meeting gave us a practical way to raise small problems. A small change would make a difference.
+C00068,T02,2025-12,Resources,Concern,The schedule leaves little cover when someone calls out. I still enjoy working with the team.
+C00069,T02,2025-12,Quality commitment,Positive,The team meeting gave us a practical way to raise small problems. The last few weeks have been especially busy.
+C00070,T02,2025-12,Relationships,Positive,The handoff checklist has reduced confusion for new staff.
+C00071,T02,2025-12,Resources,Concern,Two people called out and the rest of us absorbed the load. We have discussed this in the huddle.
+C00072,T02,2025-12,Care,Positive,Our supervisor follows up on concerns now. I still enjoy working with the team.
+C00073,T02,2025-12,Resources,Concern,The schedule leaves little cover when someone calls out. It varies depending on who is covering.
+C00074,T02,2026-03,Care,Positive,I know who to ask when something needs fixing. It affects new starters most.
+C00075,T02,2026-03,Resources,Concern,The schedule leaves little cover when someone calls out. It affects new starters most.
+C00076,T02,2026-03,Resources,Concern,The schedule leaves little cover when someone calls out. The last few weeks have been especially busy.
+C00077,T02,2026-03,Voice,Concern,Changes arrive before the team has a chance to comment. The last few weeks have been especially busy.
+C00078,T02,2026-06,Relationships,Positive,I know who to ask when something needs fixing. The last few weeks have been especially busy.
+C00079,T02,2026-06,Resources,Concern,Two people called out and the rest of us absorbed the load. It affects new starters most.
+C00080,T02,2026-06,Resources,Concern,"We have the supplies, but getting them to the right place is slow. I still enjoy working with the team."
+C00081,T02,2026-06,Resources,Concern,The schedule leaves little cover when someone calls out. It is more noticeable during peak periods.
+C00082,T02,2026-06,Resources,Concern,"We have the supplies, but getting them to the right place is slow. It is more noticeable during peak periods."
+C00083,T02,2026-09,Development support,Concern,I would like a clearer path to the next role. The last few weeks have been especially busy.
+C00084,T02,2026-09,Quality commitment,Positive,The handoff checklist has reduced confusion for new staff. There has been some improvement since spring.
+C00085,T02,2026-09,Voice,Concern,I would speak up more if I knew the feedback would be acted on.
+C00086,T02,2026-09,Relationships,Positive,I know who to ask when something needs fixing. It affects new starters most.
+C00087,T02,2026-09,Voice,Concern,I would speak up more if I knew the feedback would be acted on. There has been some improvement since spring.
+C00088,T02,2026-09,Development support,Concern,I asked about development but there has not been a follow-up. It affects new starters most.
+C00089,T03,2024-12,Development support,Concern,Training gets cancelled when we are short staffed. It varies depending on who is covering.
+C00090,T03,2024-12,Recognition,Concern,The difficult shifts pass without much acknowledgement. It is more noticeable during peak periods.
+C00091,T03,2024-12,Care,Positive,I appreciate having a say in our scheduling arrangements. It is more noticeable during peak periods.
+C00092,T03,2025-03,Development support,Concern,I am not sure which skills would help me progress here. I still enjoy working with the team.
+C00093,T03,2025-03,Development support,Concern,I would like a clearer path to the next role.
+C00094,T03,2025-03,Care,Positive,I appreciate having a say in our scheduling arrangements. A small change would make a difference.
+C00095,T03,2025-03,Development support,Concern,Training gets cancelled when we are short staffed.
+C00096,T03,2025-03,Relationships,Positive,The team meeting gave us a practical way to raise small problems. It affects new starters most.
+C00097,T03,2025-06,Relationships,Positive,I know who to ask when something needs fixing. It affects new starters most.
+C00098,T03,2025-06,Resources,Concern,Two people called out and the rest of us absorbed the load. We have discussed this in the huddle.
+C00099,T03,2025-06,Resources,Concern,The schedule leaves little cover when someone calls out. We have discussed this in the huddle.
+C00100,T03,2025-06,Relationships,Positive,Our supervisor follows up on concerns now. I still enjoy working with the team.
+C00101,T03,2025-06,Development support,Concern,Training gets cancelled when we are short staffed. It affects new starters most.
+C00102,T03,2025-06,Resources,Concern,Two people called out and the rest of us absorbed the load. It is more noticeable during peak periods.
+C00103,T03,2025-06,Care,Positive,The team meeting gave us a practical way to raise small problems.
+C00104,T03,2025-09,Recognition,Concern,The difficult shifts pass without much acknowledgement. It is more noticeable during peak periods.
+C00105,T03,2025-09,Quality commitment,Positive,People here care about doing good work. There has been some improvement since spring.
+C00106,T03,2025-09,Resources,Concern,The schedule leaves little cover when someone calls out.
+C00107,T03,2025-09,Relationships,Positive,My colleagues step in when a shift gets difficult. It varies depending on who is covering.
+C00108,T03,2025-09,Relationships,Positive,I know who to ask when something needs fixing. There has been some improvement since spring.
+C00109,T03,2025-09,Development support,Concern,I am not sure which skills would help me progress here. The last few weeks have been especially busy.
+C00110,T03,2025-09,Recognition,Concern,Recognition tends to go to the same few people. A small change would make a difference.
+C00111,T03,2025-12,Care,Positive,Our supervisor follows up on concerns now. A small change would make a difference.
+C00112,T03,2025-12,Development support,Concern,Training gets cancelled when we are short staffed. A small change would make a difference.
+C00113,T03,2025-12,Care,Positive,People here care about doing good work. The last few weeks have been especially busy.
+C00114,T03,2026-03,Resources,Concern,The schedule leaves little cover when someone calls out. It is more noticeable during peak periods.
+C00115,T03,2026-03,Development support,Concern,I would like a clearer path to the next role. It varies depending on who is covering.
+C00116,T03,2026-03,Relationships,Positive,People here care about doing good work. The last few weeks have been especially busy.
+C00117,T03,2026-03,Resources,Concern,"We have the supplies, but getting them to the right place is slow. There has been some improvement since spring."
+C00118,T03,2026-03,Recognition,Concern,Small wins on the evening shift rarely get noticed. It varies depending on who is covering.
+C00119,T03,2026-03,Resources,Concern,"We have the supplies, but getting them to the right place is slow."
+C00120,T03,2026-06,Recognition,Concern,I hear when something goes wrong more often than when it goes well. There has been some improvement since spring.
+C00121,T03,2026-06,Development support,Concern,I would like a clearer path to the next role. A small change would make a difference.
+C00122,T03,2026-06,Development support,Concern,I am not sure which skills would help me progress here. I still enjoy working with the team.
+C00123,T03,2026-09,Development support,Concern,I am not sure which skills would help me progress here. It affects new starters most.
+C00124,T03,2026-09,Quality commitment,Positive,The handoff checklist has reduced confusion for new staff. The last few weeks have been especially busy.
+C00125,T03,2026-09,Development support,Concern,I would like a clearer path to the next role. The last few weeks have been especially busy.
+C00126,T03,2026-09,Recognition,Concern,Recognition tends to go to the same few people. It is more noticeable during peak periods.
+C00127,T04,2024-12,Relationships,Positive,The recent training was useful and immediately applicable. The last few weeks have been especially busy.
+C00128,T04,2024-12,Care,Positive,I know who to ask when something needs fixing. We have discussed this in the huddle.
+C00129,T04,2024-12,Voice,Concern,The team sees the handoff problems but has little input into the fix. It is more noticeable during peak periods.
+C00130,T04,2024-12,Voice,Concern,I would speak up more if I knew the feedback would be acted on.
+C00131,T04,2024-12,Voice,Concern,We raise workflow ideas but rarely hear what happened to them. It affects new starters most.
+C00132,T04,2024-12,Voice,Concern,The team sees the handoff problems but has little input into the fix. I still enjoy working with the team.
+C00133,T04,2024-12,Development support,Concern,I am not sure which skills would help me progress here. A small change would make a difference.
+C00134,T04,2025-03,Development support,Concern,I asked about development but there has not been a follow-up.
+C00135,T04,2025-03,Development support,Concern,I am not sure which skills would help me progress here. There has been some improvement since spring.
+C00136,T04,2025-03,Quality commitment,Positive,I know who to ask when something needs fixing. A small change would make a difference.
+C00137,T04,2025-06,Development support,Concern,I would like a clearer path to the next role. I still enjoy working with the team.
+C00138,T04,2025-06,Quality commitment,Positive,The handoff checklist has reduced confusion for new staff. There has been some improvement since spring.
+C00139,T04,2025-06,Voice,Concern,The team sees the handoff problems but has little input into the fix. We have discussed this in the huddle.
+C00140,T04,2025-09,Resources,Concern,Two people called out and the rest of us absorbed the load. The last few weeks have been especially busy.
+C00141,T04,2025-09,Resources,Concern,"We have the supplies, but getting them to the right place is slow. A small change would make a difference."
+C00142,T04,2025-09,Resources,Concern,"We have the supplies, but getting them to the right place is slow. There has been some improvement since spring."
+C00143,T04,2025-09,Voice,Concern,Changes arrive before the team has a chance to comment.
+C00144,T04,2025-09,Development support,Concern,I would like a clearer path to the next role. We have discussed this in the huddle.
+C00145,T04,2025-09,Resources,Concern,The schedule leaves little cover when someone calls out. I still enjoy working with the team.
+C00146,T04,2025-12,Relationships,Positive,The handoff checklist has reduced confusion for new staff. It affects new starters most.
+C00147,T04,2025-12,Development support,Concern,I am not sure which skills would help me progress here. We have discussed this in the huddle.
+C00148,T04,2025-12,Development support,Concern,I am not sure which skills would help me progress here. There has been some improvement since spring.
+C00149,T04,2025-12,Relationships,Positive,I appreciate having a say in our scheduling arrangements. We have discussed this in the huddle.
+C00150,T04,2025-12,Development support,Concern,I am not sure which skills would help me progress here. It is more noticeable during peak periods.
+C00151,T04,2025-12,Voice,Concern,I would speak up more if I knew the feedback would be acted on. It varies depending on who is covering.
+C00152,T04,2025-12,Voice,Concern,The team sees the handoff problems but has little input into the fix. It affects new starters most.
+C00153,T04,2026-03,Development support,Concern,Training gets cancelled when we are short staffed. It affects new starters most.
+C00154,T04,2026-03,Quality commitment,Positive,The handoff checklist has reduced confusion for new staff. A small change would make a difference.
+C00155,T04,2026-03,Relationships,Positive,The team meeting gave us a practical way to raise small problems. It affects new starters most.
+C00156,T04,2026-03,Care,Positive,I appreciate having a say in our scheduling arrangements. There has been some improvement since spring.
+C00157,T04,2026-03,Quality commitment,Positive,The recent training was useful and immediately applicable.
+C00158,T04,2026-03,Voice,Concern,We raise workflow ideas but rarely hear what happened to them. A small change would make a difference.
+C00159,T04,2026-03,Voice,Concern,I would speak up more if I knew the feedback would be acted on. We have discussed this in the huddle.
+C00160,T04,2026-06,Voice,Concern,Changes arrive before the team has a chance to comment. A small change would make a difference.
+C00161,T04,2026-06,Voice,Concern,The team sees the handoff problems but has little input into the fix. A small change would make a difference.
+C00162,T04,2026-06,Development support,Concern,I would like a clearer path to the next role. A small change would make a difference.
+C00163,T04,2026-06,Development support,Concern,I asked about development but there has not been a follow-up. It varies depending on who is covering.
+C00164,T04,2026-06,Relationships,Positive,The team meeting gave us a practical way to raise small problems. It varies depending on who is covering.
+C00165,T04,2026-06,Development support,Concern,I am not sure which skills would help me progress here. It is more noticeable during peak periods.
+C00166,T04,2026-09,Development support,Concern,I asked about development but there has not been a follow-up. It varies depending on who is covering.
+C00167,T04,2026-09,Care,Positive,People here care about doing good work. The last few weeks have been especially busy.
+C00168,T04,2026-09,Resources,Concern,Finding a working workstation takes too much time at shift change. A small change would make a difference.
+C00169,T05,2024-12,Relationships,Positive,The handoff checklist has reduced confusion for new staff. A small change would make a difference.
+C00170,T05,2024-12,Development support,Concern,Training gets cancelled when we are short staffed. It is more noticeable during peak periods.
+C00171,T05,2024-12,Recognition,Concern,I hear when something goes wrong more often than when it goes well. I still enjoy working with the team.
+C00172,T05,2024-12,Resources,Concern,The schedule leaves little cover when someone calls out. I still enjoy working with the team.
+C00173,T05,2025-03,Learning,Concern,I would like more chances to learn from experienced colleagues.
+C00174,T05,2025-03,Development support,Concern,I am not sure which skills would help me progress here. We have discussed this in the huddle.
+C00175,T05,2025-03,Recognition,Concern,Small wins on the evening shift rarely get noticed. A small change would make a difference.
+C00176,T05,2025-03,Care,Positive,The recent training was useful and immediately applicable. It affects new starters most.
+C00177,T05,2025-03,Development support,Concern,I am not sure which skills would help me progress here. We have discussed this in the huddle.
+C00178,T05,2025-06,Relationships,Positive,I know who to ask when something needs fixing. I still enjoy working with the team.
+C00179,T05,2025-06,Care,Positive,I appreciate having a say in our scheduling arrangements. I still enjoy working with the team.
+C00180,T05,2025-06,Learning,Concern,It has been months since I could attend a learning session. It is more noticeable during peak periods.
+C00181,T05,2025-09,Recognition,Concern,The difficult shifts pass without much acknowledgement. It varies depending on who is covering.
+C00182,T05,2025-09,Quality commitment,Positive,The handoff checklist has reduced confusion for new staff. It varies depending on who is covering.
+C00183,T05,2025-09,Learning,Concern,It has been months since I could attend a learning session. A small change would make a difference.
+C00184,T05,2025-09,Relationships,Positive,The recent training was useful and immediately applicable. It varies depending on who is covering.
+C00185,T05,2025-09,Development support,Concern,I asked about development but there has not been a follow-up. It affects new starters most.
+C00186,T05,2025-12,Relationships,Positive,Our supervisor follows up on concerns now.
+C00187,T05,2025-12,Relationships,Positive,My colleagues step in when a shift gets difficult.
+C00188,T05,2025-12,Development support,Concern,Training gets cancelled when we are short staffed. It varies depending on who is covering.
+C00189,T05,2025-12,Relationships,Positive,The recent training was useful and immediately applicable.
+C00190,T05,2026-03,Recognition,Concern,Recognition tends to go to the same few people. A small change would make a difference.
+C00191,T05,2026-03,Care,Positive,I appreciate having a say in our scheduling arrangements. It affects new starters most.
+C00192,T05,2026-03,Learning,Concern,I would like more chances to learn from experienced colleagues. I still enjoy working with the team.
+C00193,T05,2026-03,Care,Positive,I know who to ask when something needs fixing. I still enjoy working with the team.
+C00194,T05,2026-03,Relationships,Positive,People here care about doing good work. A small change would make a difference.
+C00195,T05,2026-03,Quality commitment,Positive,The recent training was useful and immediately applicable. There has been some improvement since spring.
+C00196,T05,2026-06,Recognition,Concern,Recognition tends to go to the same few people. It is more noticeable during peak periods.
+C00197,T05,2026-06,Learning,Concern,It has been months since I could attend a learning session. The last few weeks have been especially busy.
+C00198,T05,2026-06,Learning,Concern,I would like more chances to learn from experienced colleagues.
+C00199,T05,2026-06,Recognition,Concern,The difficult shifts pass without much acknowledgement.
+C00200,T05,2026-06,Recognition,Concern,I hear when something goes wrong more often than when it goes well.
+C00201,T05,2026-06,Care,Positive,The recent training was useful and immediately applicable. I still enjoy working with the team.
+C00202,T05,2026-09,Learning,Concern,It has been months since I could attend a learning session. There has been some improvement since spring.
+C00203,T05,2026-09,Quality commitment,Positive,The handoff checklist has reduced confusion for new staff. The last few weeks have been especially busy.
+C00204,T05,2026-09,Learning,Concern,I would like more chances to learn from experienced colleagues. It affects new starters most.
+C00205,T05,2026-09,Relationships,Positive,I know who to ask when something needs fixing. The last few weeks have been especially busy.
+C00206,T05,2026-09,Learning,Concern,Protected learning time is the first thing cut when demand rises. The last few weeks have been especially busy.
+C00207,T05,2026-09,Learning,Concern,Protected learning time is the first thing cut when demand rises. There has been some improvement since spring.
+C00208,T05,2026-09,Relationships,Positive,People here care about doing good work. I still enjoy working with the team.
+C00209,T06,2024-12,Voice,Concern,Changes arrive before the team has a chance to comment. We have discussed this in the huddle.
+C00210,T06,2024-12,Quality commitment,Positive,The handoff checklist has reduced confusion for new staff. We have discussed this in the huddle.
+C00211,T06,2024-12,Recognition,Concern,Recognition tends to go to the same few people. It varies depending on who is covering.
+C00212,T06,2024-12,Quality commitment,Positive,I know who to ask when something needs fixing. There has been some improvement since spring.
+C00213,T06,2024-12,Relationships,Positive,The team meeting gave us a practical way to raise small problems. I still enjoy working with the team.
+C00214,T06,2024-12,Voice,Concern,We raise workflow ideas but rarely hear what happened to them. We have discussed this in the huddle.
+C00215,T06,2025-03,Resources,Concern,"We have the supplies, but getting them to the right place is slow. It varies depending on who is covering."
+C00216,T06,2025-03,Quality commitment,Positive,My colleagues step in when a shift gets difficult. We have discussed this in the huddle.
+C00217,T06,2025-03,Voice,Concern,We raise workflow ideas but rarely hear what happened to them. It affects new starters most.
+C00218,T06,2025-06,Quality commitment,Positive,The handoff checklist has reduced confusion for new staff. It is more noticeable during peak periods.
+C00219,T06,2025-06,Development support,Concern,I would like a clearer path to the next role. A small change would make a difference.
+C00220,T06,2025-06,Care,Positive,The recent training was useful and immediately applicable. A small change would make a difference.
+C00221,T06,2025-09,Voice,Concern,I would speak up more if I knew the feedback would be acted on. The last few weeks have been especially busy.
+C00222,T06,2025-09,Resources,Concern,"We have the supplies, but getting them to the right place is slow. The last few weeks have been especially busy."
+C00223,T06,2025-09,Quality commitment,Positive,The handoff checklist has reduced confusion for new staff.
+C00224,T06,2025-12,Voice,Concern,Changes arrive before the team has a chance to comment. A small change would make a difference.
+C00225,T06,2025-12,Quality commitment,Positive,The team meeting gave us a practical way to raise small problems. There has been some improvement since spring.
+C00226,T06,2025-12,Voice,Concern,We raise workflow ideas but rarely hear what happened to them. A small change would make a difference.
+C00227,T06,2025-12,Quality commitment,Positive,I know who to ask when something needs fixing. It varies depending on who is covering.
+C00228,T06,2025-12,Voice,Concern,The team sees the handoff problems but has little input into the fix. The last few weeks have been especially busy.
+C00229,T06,2026-03,Recognition,Concern,Small wins on the evening shift rarely get noticed. The last few weeks have been especially busy.
+C00230,T06,2026-03,Voice,Concern,We raise workflow ideas but rarely hear what happened to them. We have discussed this in the huddle.
+C00231,T06,2026-03,Recognition,Concern,The difficult shifts pass without much acknowledgement. It affects new starters most.
+C00232,T06,2026-03,Voice,Concern,I would speak up more if I knew the feedback would be acted on. The last few weeks have been especially busy.
+C00233,T06,2026-03,Resources,Concern,Two people called out and the rest of us absorbed the load. It is more noticeable during peak periods.
+C00234,T06,2026-06,Relationships,Positive,Our supervisor follows up on concerns now. It affects new starters most.
+C00235,T06,2026-06,Care,Positive,The team meeting gave us a practical way to raise small problems. There has been some improvement since spring.
+C00236,T06,2026-06,Recognition,Concern,I hear when something goes wrong more often than when it goes well. I still enjoy working with the team.
+C00237,T06,2026-09,Voice,Concern,I would speak up more if I knew the feedback would be acted on. It affects new starters most.
+C00238,T06,2026-09,Resources,Concern,"We have the supplies, but getting them to the right place is slow. It varies depending on who is covering."
+C00239,T06,2026-09,Relationships,Positive,The recent training was useful and immediately applicable. There has been some improvement since spring.
+C00240,T06,2026-09,Relationships,Positive,People here care about doing good work. It is more noticeable during peak periods.
+C00241,T06,2026-09,Voice,Concern,I would speak up more if I knew the feedback would be acted on. I still enjoy working with the team.
+C00242,T07,2024-12,Relationships,Positive,I know who to ask when something needs fixing. It affects new starters most.
+C00243,T07,2024-12,Development support,Concern,Training gets cancelled when we are short staffed. It affects new starters most.
+C00244,T07,2024-12,Quality commitment,Positive,I appreciate having a say in our scheduling arrangements. I still enjoy working with the team.
+C00245,T07,2024-12,Learning,Concern,"Cross-training would help, but there is no time in the schedule. The last few weeks have been especially busy."
+C00246,T07,2024-12,Development support,Concern,I am not sure which skills would help me progress here.
+C00247,T07,2024-12,Quality commitment,Positive,Our supervisor follows up on concerns now. It affects new starters most.
+C00248,T07,2025-03,Resources,Concern,Finding a working workstation takes too much time at shift change. The last few weeks have been especially busy.
+C00249,T07,2025-03,Resources,Concern,Two people called out and the rest of us absorbed the load. We have discussed this in the huddle.
+C00250,T07,2025-03,Resources,Concern,"We have the supplies, but getting them to the right place is slow. It varies depending on who is covering."
+C00251,T07,2025-03,Quality commitment,Positive,The recent training was useful and immediately applicable. It affects new starters most.
+C00252,T07,2025-06,Development support,Concern,I would like a clearer path to the next role. It is more noticeable during peak periods.
+C00253,T07,2025-06,Voice,Concern,I would speak up more if I knew the feedback would be acted on. It varies depending on who is covering.
+C00254,T07,2025-06,Learning,Concern,Protected learning time is the first thing cut when demand rises. A small change would make a difference.
+C00255,T07,2025-09,Development support,Concern,I am not sure which skills would help me progress here. It varies depending on who is covering.
+C00256,T07,2025-09,Relationships,Positive,Our supervisor follows up on concerns now. It is more noticeable during peak periods.
+C00257,T07,2025-09,Care,Positive,My colleagues step in when a shift gets difficult. It varies depending on who is covering.
+C00258,T07,2025-09,Quality commitment,Positive,The team meeting gave us a practical way to raise small problems. It affects new starters most.
+C00259,T07,2025-12,Resources,Concern,Two people called out and the rest of us absorbed the load. It varies depending on who is covering.
+C00260,T07,2025-12,Resources,Concern,"We have the supplies, but getting them to the right place is slow. It is more noticeable during peak periods."
+C00261,T07,2025-12,Resources,Concern,Finding a working workstation takes too much time at shift change. There has been some improvement since spring.
+C00262,T07,2025-12,Resources,Concern,Two people called out and the rest of us absorbed the load. I still enjoy working with the team.
+C00263,T07,2025-12,Care,Positive,My colleagues step in when a shift gets difficult. It varies depending on who is covering.
+C00264,T07,2025-12,Resources,Concern,The schedule leaves little cover when someone calls out. It varies depending on who is covering.
+C00265,T07,2025-12,Development support,Concern,I am not sure which skills would help me progress here. It is more noticeable during peak periods.
+C00266,T07,2026-03,Development support,Concern,I am not sure which skills would help me progress here. It varies depending on who is covering.
+C00267,T07,2026-03,Voice,Concern,We raise workflow ideas but rarely hear what happened to them. It varies depending on who is covering.
+C00268,T07,2026-03,Learning,Concern,I would like more chances to learn from experienced colleagues. We have discussed this in the huddle.
+C00269,T07,2026-03,Development support,Concern,I asked about development but there has not been a follow-up. There has been some improvement since spring.
+C00270,T07,2026-03,Voice,Concern,We raise workflow ideas but rarely hear what happened to them. A small change would make a difference.
+C00271,T07,2026-03,Voice,Concern,We raise workflow ideas but rarely hear what happened to them. There has been some improvement since spring.
+C00272,T07,2026-03,Relationships,Positive,Our supervisor follows up on concerns now. It affects new starters most.
+C00273,T07,2026-06,Learning,Concern,"Cross-training would help, but there is no time in the schedule. A small change would make a difference."
+C00274,T07,2026-06,Development support,Concern,Training gets cancelled when we are short staffed. It affects new starters most.
+C00275,T07,2026-06,Care,Positive,I know who to ask when something needs fixing. I still enjoy working with the team.
+C00276,T07,2026-06,Quality commitment,Positive,The handoff checklist has reduced confusion for new staff. A small change would make a difference.
+C00277,T07,2026-06,Voice,Concern,I would speak up more if I knew the feedback would be acted on.
+C00278,T07,2026-06,Learning,Concern,It has been months since I could attend a learning session. There has been some improvement since spring.
+C00279,T07,2026-09,Relationships,Positive,The handoff checklist has reduced confusion for new staff. There has been some improvement since spring.
+C00280,T07,2026-09,Development support,Concern,I would like a clearer path to the next role. It is more noticeable during peak periods.
+C00281,T07,2026-09,Voice,Concern,We raise workflow ideas but rarely hear what happened to them. The last few weeks have been especially busy.
+C00282,T07,2026-09,Development support,Concern,Training gets cancelled when we are short staffed. It varies depending on who is covering.
+C00283,T08,2024-12,Resources,Concern,Finding a working workstation takes too much time at shift change. There has been some improvement since spring.
+C00284,T08,2024-12,Relationships,Positive,I know who to ask when something needs fixing.
+C00285,T08,2024-12,Voice,Concern,The team sees the handoff problems but has little input into the fix. The last few weeks have been especially busy.
+C00286,T08,2024-12,Voice,Concern,The team sees the handoff problems but has little input into the fix. A small change would make a difference.
+C00287,T08,2025-03,Resources,Concern,The schedule leaves little cover when someone calls out. We have discussed this in the huddle.
+C00288,T08,2025-03,Resources,Concern,Two people called out and the rest of us absorbed the load.
+C00289,T08,2025-03,Recognition,Concern,I hear when something goes wrong more often than when it goes well. I still enjoy working with the team.
+C00290,T08,2025-06,Resources,Concern,"We have the supplies, but getting them to the right place is slow. It affects new starters most."
+C00291,T08,2025-06,Resources,Concern,Finding a working workstation takes too much time at shift change. There has been some improvement since spring.
+C00292,T08,2025-06,Resources,Concern,"We have the supplies, but getting them to the right place is slow. The last few weeks have been especially busy."
+C00293,T08,2025-06,Quality commitment,Positive,My colleagues step in when a shift gets difficult. We have discussed this in the huddle.
+C00294,T08,2025-06,Relationships,Positive,The handoff checklist has reduced confusion for new staff. It affects new starters most.
+C00295,T08,2025-09,Quality commitment,Positive,My colleagues step in when a shift gets difficult. We have discussed this in the huddle.
+C00296,T08,2025-09,Resources,Concern,Two people called out and the rest of us absorbed the load. It affects new starters most.
+C00297,T08,2025-09,Quality commitment,Positive,The recent training was useful and immediately applicable. There has been some improvement since spring.
+C00298,T08,2025-09,Relationships,Positive,I know who to ask when something needs fixing. The last few weeks have been especially busy.
+C00299,T08,2025-12,Relationships,Positive,My colleagues step in when a shift gets difficult. A small change would make a difference.
+C00300,T08,2025-12,Resources,Concern,The schedule leaves little cover when someone calls out.
+C00301,T08,2025-12,Recognition,Concern,Small wins on the evening shift rarely get noticed. The last few weeks have been especially busy.
+C00302,T08,2025-12,Resources,Concern,Two people called out and the rest of us absorbed the load.
+C00303,T08,2025-12,Voice,Concern,I would speak up more if I knew the feedback would be acted on. I still enjoy working with the team.
+C00304,T08,2026-03,Resources,Concern,Two people called out and the rest of us absorbed the load. It varies depending on who is covering.
+C00305,T08,2026-03,Recognition,Concern,Recognition tends to go to the same few people. It is more noticeable during peak periods.
+C00306,T08,2026-03,Quality commitment,Positive,I appreciate having a say in our scheduling arrangements. The last few weeks have been especially busy.
+C00307,T08,2026-03,Care,Positive,My colleagues step in when a shift gets difficult. The last few weeks have been especially busy.
+C00308,T08,2026-03,Voice,Concern,The team sees the handoff problems but has little input into the fix. The last few weeks have been especially busy.
+C00309,T08,2026-03,Resources,Concern,The schedule leaves little cover when someone calls out. It is more noticeable during peak periods.
+C00310,T08,2026-06,Resources,Concern,Two people called out and the rest of us absorbed the load. I still enjoy working with the team.
+C00311,T08,2026-06,Quality commitment,Positive,The recent training was useful and immediately applicable. I still enjoy working with the team.
+C00312,T08,2026-06,Relationships,Positive,The recent training was useful and immediately applicable. I still enjoy working with the team.
+C00313,T08,2026-06,Relationships,Positive,My colleagues step in when a shift gets difficult. It affects new starters most.
+C00314,T08,2026-06,Quality commitment,Positive,The recent training was useful and immediately applicable. It affects new starters most.
+C00315,T08,2026-06,Care,Positive,The handoff checklist has reduced confusion for new staff. It affects new starters most.
+C00316,T08,2026-06,Resources,Concern,Two people called out and the rest of us absorbed the load. I still enjoy working with the team.
+C00317,T08,2026-09,Voice,Concern,I would speak up more if I knew the feedback would be acted on. It affects new starters most.
+C00318,T08,2026-09,Resources,Concern,"We have the supplies, but getting them to the right place is slow. I still enjoy working with the team."
+C00319,T08,2026-09,Relationships,Positive,The recent training was useful and immediately applicable.
+C00320,T08,2026-09,Recognition,Concern,I hear when something goes wrong more often than when it goes well. I still enjoy working with the team.
+C00321,T08,2026-09,Relationships,Positive,My colleagues step in when a shift gets difficult.
+C00322,T09,2024-12,Care,Positive,I appreciate having a say in our scheduling arrangements. I still enjoy working with the team.
+C00323,T09,2024-12,Resources,Concern,The schedule leaves little cover when someone calls out.
+C00324,T09,2024-12,Resources,Concern,Two people called out and the rest of us absorbed the load. It is more noticeable during peak periods.
+C00325,T09,2024-12,Recognition,Concern,Small wins on the evening shift rarely get noticed. There has been some improvement since spring.
+C00326,T09,2025-03,Quality commitment,Positive,I know who to ask when something needs fixing. It affects new starters most.
+C00327,T09,2025-03,Resources,Concern,"We have the supplies, but getting them to the right place is slow. The last few weeks have been especially busy."
+C00328,T09,2025-03,Care,Positive,The recent training was useful and immediately applicable. It is more noticeable during peak periods.
+C00329,T09,2025-03,Relationships,Positive,My colleagues step in when a shift gets difficult. It varies depending on who is covering.
+C00330,T09,2025-03,Resources,Concern,The schedule leaves little cover when someone calls out. There has been some improvement since spring.
+C00331,T09,2025-06,Quality commitment,Positive,People here care about doing good work. It varies depending on who is covering.
+C00332,T09,2025-06,Quality commitment,Positive,The recent training was useful and immediately applicable. It is more noticeable during peak periods.
+C00333,T09,2025-06,Resources,Concern,The schedule leaves little cover when someone calls out. It affects new starters most.
+C00334,T09,2025-06,Recognition,Concern,Recognition tends to go to the same few people. It varies depending on who is covering.
+C00335,T09,2025-06,Quality commitment,Positive,My colleagues step in when a shift gets difficult. I still enjoy working with the team.
+C00336,T09,2025-06,Care,Positive,My colleagues step in when a shift gets difficult. I still enjoy working with the team.
+C00337,T09,2025-06,Resources,Concern,The schedule leaves little cover when someone calls out.
+C00338,T09,2025-09,Relationships,Positive,My colleagues step in when a shift gets difficult. There has been some improvement since spring.
+C00339,T09,2025-09,Relationships,Positive,The recent training was useful and immediately applicable. A small change would make a difference.
+C00340,T09,2025-09,Resources,Concern,Two people called out and the rest of us absorbed the load. It is more noticeable during peak periods.
+C00341,T09,2025-09,Relationships,Positive,I appreciate having a say in our scheduling arrangements. It is more noticeable during peak periods.
+C00342,T09,2025-09,Quality commitment,Positive,The handoff checklist has reduced confusion for new staff. A small change would make a difference.
+C00343,T09,2025-09,Recognition,Concern,Recognition tends to go to the same few people. We have discussed this in the huddle.
+C00344,T09,2025-09,Recognition,Concern,Recognition tends to go to the same few people. There has been some improvement since spring.
+C00345,T09,2025-12,Voice,Concern,The team sees the handoff problems but has little input into the fix. There has been some improvement since spring.
+C00346,T09,2025-12,Resources,Concern,Two people called out and the rest of us absorbed the load. A small change would make a difference.
+C00347,T09,2025-12,Resources,Concern,Finding a working workstation takes too much time at shift change. We have discussed this in the huddle.
+C00348,T09,2025-12,Relationships,Positive,The handoff checklist has reduced confusion for new staff. I still enjoy working with the team.
+C00349,T09,2025-12,Recognition,Concern,The difficult shifts pass without much acknowledgement. There has been some improvement since spring.
+C00350,T09,2026-03,Care,Positive,I appreciate having a say in our scheduling arrangements. It is more noticeable during peak periods.
+C00351,T09,2026-03,Recognition,Concern,The difficult shifts pass without much acknowledgement. It varies depending on who is covering.
+C00352,T09,2026-03,Resources,Concern,The schedule leaves little cover when someone calls out.
+C00353,T09,2026-03,Recognition,Concern,Small wins on the evening shift rarely get noticed. There has been some improvement since spring.
+C00354,T09,2026-03,Care,Positive,People here care about doing good work. The last few weeks have been especially busy.
+C00355,T09,2026-03,Voice,Concern,We raise workflow ideas but rarely hear what happened to them. The last few weeks have been especially busy.
+C00356,T09,2026-06,Resources,Concern,Two people called out and the rest of us absorbed the load.
+C00357,T09,2026-06,Resources,Concern,Two people called out and the rest of us absorbed the load. It varies depending on who is covering.
+C00358,T09,2026-06,Voice,Concern,The team sees the handoff problems but has little input into the fix. It affects new starters most.
+C00359,T09,2026-06,Care,Positive,My colleagues step in when a shift gets difficult. It affects new starters most.
+C00360,T09,2026-06,Recognition,Concern,Recognition tends to go to the same few people. I still enjoy working with the team.
+C00361,T09,2026-06,Care,Positive,I appreciate having a say in our scheduling arrangements. We have discussed this in the huddle.
+C00362,T09,2026-09,Care,Positive,Our supervisor follows up on concerns now. There has been some improvement since spring.
+C00363,T09,2026-09,Care,Positive,My colleagues step in when a shift gets difficult. It affects new starters most.
+C00364,T09,2026-09,Quality commitment,Positive,The team meeting gave us a practical way to raise small problems. A small change would make a difference.
+C00365,T09,2026-09,Resources,Concern,"We have the supplies, but getting them to the right place is slow."
+C00366,T09,2026-09,Voice,Concern,Changes arrive before the team has a chance to comment. It affects new starters most.
+C00367,T10,2024-12,Resources,Concern,Finding a working workstation takes too much time at shift change. We have discussed this in the huddle.
+C00368,T10,2024-12,Care,Positive,The recent training was useful and immediately applicable. There has been some improvement since spring.
+C00369,T10,2024-12,Development support,Concern,I asked about development but there has not been a follow-up.
+C00370,T10,2025-03,Relationships,Positive,My colleagues step in when a shift gets difficult. A small change would make a difference.
+C00371,T10,2025-03,Resources,Concern,The schedule leaves little cover when someone calls out. It varies depending on who is covering.
+C00372,T10,2025-03,Development support,Concern,I am not sure which skills would help me progress here. It is more noticeable during peak periods.
+C00373,T10,2025-03,Resources,Concern,Finding a working workstation takes too much time at shift change. I still enjoy working with the team.
+C00374,T10,2025-03,Quality commitment,Positive,The team meeting gave us a practical way to raise small problems. We have discussed this in the huddle.
+C00375,T10,2025-03,Relationships,Positive,The handoff checklist has reduced confusion for new staff. I still enjoy working with the team.
+C00376,T10,2025-03,Care,Positive,My colleagues step in when a shift gets difficult.
+C00377,T10,2025-06,Relationships,Positive,I know who to ask when something needs fixing. The last few weeks have been especially busy.
+C00378,T10,2025-06,Learning,Concern,Protected learning time is the first thing cut when demand rises. The last few weeks have been especially busy.
+C00379,T10,2025-06,Learning,Concern,It has been months since I could attend a learning session. It affects new starters most.
+C00380,T10,2025-06,Resources,Concern,The schedule leaves little cover when someone calls out. It affects new starters most.
+C00381,T10,2025-06,Resources,Concern,Finding a working workstation takes too much time at shift change. I still enjoy working with the team.
+C00382,T10,2025-09,Quality commitment,Positive,I know who to ask when something needs fixing.
+C00383,T10,2025-09,Learning,Concern,I would like more chances to learn from experienced colleagues. A small change would make a difference.
+C00384,T10,2025-09,Development support,Concern,I am not sure which skills would help me progress here. It is more noticeable during peak periods.
+C00385,T10,2025-09,Development support,Concern,I am not sure which skills would help me progress here. It varies depending on who is covering.
+C00386,T10,2025-09,Development support,Concern,I would like a clearer path to the next role. It is more noticeable during peak periods.
+C00387,T10,2025-09,Development support,Concern,I asked about development but there has not been a follow-up. It affects new starters most.
+C00388,T10,2025-09,Relationships,Positive,I appreciate having a say in our scheduling arrangements. It affects new starters most.
+C00389,T10,2025-12,Development support,Concern,Training gets cancelled when we are short staffed. The last few weeks have been especially busy.
+C00390,T10,2025-12,Development support,Concern,I am not sure which skills would help me progress here. There has been some improvement since spring.
+C00391,T10,2025-12,Relationships,Positive,I appreciate having a say in our scheduling arrangements.
+C00392,T10,2026-03,Development support,Concern,I asked about development but there has not been a follow-up. There has been some improvement since spring.
+C00393,T10,2026-03,Relationships,Positive,People here care about doing good work. I still enjoy working with the team.
+C00394,T10,2026-03,Care,Positive,The recent training was useful and immediately applicable. We have discussed this in the huddle.
+C00395,T10,2026-06,Learning,Concern,It has been months since I could attend a learning session. We have discussed this in the huddle.
+C00396,T10,2026-06,Care,Positive,People here care about doing good work. A small change would make a difference.
+C00397,T10,2026-06,Care,Positive,Our supervisor follows up on concerns now. The last few weeks have been especially busy.
+C00398,T10,2026-06,Relationships,Positive,The team meeting gave us a practical way to raise small problems. It varies depending on who is covering.
+C00399,T10,2026-06,Relationships,Positive,The handoff checklist has reduced confusion for new staff. It is more noticeable during peak periods.
+C00400,T10,2026-09,Quality commitment,Positive,I appreciate having a say in our scheduling arrangements. The last few weeks have been especially busy.
+C00401,T10,2026-09,Learning,Concern,"Cross-training would help, but there is no time in the schedule. It affects new starters most."
+C00402,T10,2026-09,Care,Positive,The handoff checklist has reduced confusion for new staff. The last few weeks have been especially busy.
+C00403,T10,2026-09,Care,Positive,My colleagues step in when a shift gets difficult. A small change would make a difference.
+C00404,T11,2024-12,Care,Positive,My colleagues step in when a shift gets difficult. It is more noticeable during peak periods.
+C00405,T11,2024-12,Care,Positive,I know who to ask when something needs fixing. It affects new starters most.
+C00406,T11,2024-12,Recognition,Concern,The difficult shifts pass without much acknowledgement. I still enjoy working with the team.
+C00407,T11,2024-12,Relationships,Positive,People here care about doing good work. There has been some improvement since spring.
+C00408,T11,2024-12,Development support,Concern,I asked about development but there has not been a follow-up. The last few weeks have been especially busy.
+C00409,T11,2024-12,Relationships,Positive,The recent training was useful and immediately applicable.
+C00410,T11,2024-12,Quality commitment,Positive,The team meeting gave us a practical way to raise small problems. There has been some improvement since spring.
+C00411,T11,2025-03,Quality commitment,Positive,The recent training was useful and immediately applicable. I still enjoy working with the team.
+C00412,T11,2025-03,Recognition,Concern,Recognition tends to go to the same few people. It varies depending on who is covering.
+C00413,T11,2025-03,Quality commitment,Positive,My colleagues step in when a shift gets difficult. There has been some improvement since spring.
+C00414,T11,2025-03,Development support,Concern,I would like a clearer path to the next role. There has been some improvement since spring.
+C00415,T11,2025-06,Recognition,Concern,I hear when something goes wrong more often than when it goes well.
+C00416,T11,2025-06,Relationships,Positive,I appreciate having a say in our scheduling arrangements. It varies depending on who is covering.
+C00417,T11,2025-06,Quality commitment,Positive,The team meeting gave us a practical way to raise small problems. The last few weeks have been especially busy.
+C00418,T11,2025-06,Quality commitment,Positive,I appreciate having a say in our scheduling arrangements. The last few weeks have been especially busy.
+C00419,T11,2025-09,Recognition,Concern,Recognition tends to go to the same few people. The last few weeks have been especially busy.
+C00420,T11,2025-09,Recognition,Concern,Recognition tends to go to the same few people.
+C00421,T11,2025-09,Quality commitment,Positive,My colleagues step in when a shift gets difficult. The last few weeks have been especially busy.
+C00422,T11,2025-09,Development support,Concern,Training gets cancelled when we are short staffed. We have discussed this in the huddle.
+C00423,T11,2025-09,Relationships,Positive,The team meeting gave us a practical way to raise small problems. It varies depending on who is covering.
+C00424,T11,2025-09,Development support,Concern,Training gets cancelled when we are short staffed. It affects new starters most.
+C00425,T11,2025-12,Recognition,Concern,The difficult shifts pass without much acknowledgement.
+C00426,T11,2025-12,Recognition,Concern,Recognition tends to go to the same few people. It varies depending on who is covering.
+C00427,T11,2025-12,Learning,Concern,It has been months since I could attend a learning session. It is more noticeable during peak periods.
+C00428,T11,2025-12,Relationships,Positive,I know who to ask when something needs fixing.
+C00429,T11,2026-03,Quality commitment,Positive,The handoff checklist has reduced confusion for new staff. I still enjoy working with the team.
+C00430,T11,2026-03,Development support,Concern,I am not sure which skills would help me progress here. We have discussed this in the huddle.
+C00431,T11,2026-03,Development support,Concern,Training gets cancelled when we are short staffed.
+C00432,T11,2026-03,Development support,Concern,Training gets cancelled when we are short staffed. There has been some improvement since spring.
+C00433,T11,2026-03,Recognition,Concern,I hear when something goes wrong more often than when it goes well. There has been some improvement since spring.
+C00434,T11,2026-06,Learning,Concern,Protected learning time is the first thing cut when demand rises. There has been some improvement since spring.
+C00435,T11,2026-06,Recognition,Concern,I hear when something goes wrong more often than when it goes well. There has been some improvement since spring.
+C00436,T11,2026-06,Care,Positive,My colleagues step in when a shift gets difficult. The last few weeks have been especially busy.
+C00437,T11,2026-06,Care,Positive,The team meeting gave us a practical way to raise small problems.
+C00438,T11,2026-06,Relationships,Positive,I know who to ask when something needs fixing. I still enjoy working with the team.
+C00439,T11,2026-09,Learning,Concern,"Cross-training would help, but there is no time in the schedule. There has been some improvement since spring."
+C00440,T11,2026-09,Relationships,Positive,I know who to ask when something needs fixing. We have discussed this in the huddle.
+C00441,T11,2026-09,Development support,Concern,I am not sure which skills would help me progress here.
+C00442,T11,2026-09,Learning,Concern,It has been months since I could attend a learning session.
+C00443,T11,2026-09,Relationships,Positive,The handoff checklist has reduced confusion for new staff.
+C00444,T12,2024-12,Resources,Concern,"We have the supplies, but getting them to the right place is slow. We have discussed this in the huddle."
+C00445,T12,2024-12,Quality commitment,Positive,The team meeting gave us a practical way to raise small problems. A small change would make a difference.
+C00446,T12,2024-12,Voice,Concern,The team sees the handoff problems but has little input into the fix. It affects new starters most.
+C00447,T12,2024-12,Resources,Concern,Finding a working workstation takes too much time at shift change. I still enjoy working with the team.
+C00448,T12,2024-12,Resources,Concern,"We have the supplies, but getting them to the right place is slow. I still enjoy working with the team."
+C00449,T12,2025-03,Development support,Concern,Training gets cancelled when we are short staffed. A small change would make a difference.
+C00450,T12,2025-03,Voice,Concern,The team sees the handoff problems but has little input into the fix.
+C00451,T12,2025-03,Voice,Concern,I would speak up more if I knew the feedback would be acted on. It affects new starters most.
+C00452,T12,2025-03,Voice,Concern,We raise workflow ideas but rarely hear what happened to them. We have discussed this in the huddle.
+C00453,T12,2025-03,Voice,Concern,I would speak up more if I knew the feedback would be acted on. It affects new starters most.
+C00454,T12,2025-06,Voice,Concern,Changes arrive before the team has a chance to comment. It varies depending on who is covering.
+C00455,T12,2025-06,Development support,Concern,I asked about development but there has not been a follow-up. It affects new starters most.
+C00456,T12,2025-06,Voice,Concern,We raise workflow ideas but rarely hear what happened to them. The last few weeks have been especially busy.
+C00457,T12,2025-06,Care,Positive,My colleagues step in when a shift gets difficult.
+C00458,T12,2025-06,Voice,Concern,The team sees the handoff problems but has little input into the fix.
+C00459,T12,2025-09,Development support,Concern,I would like a clearer path to the next role. It affects new starters most.
+C00460,T12,2025-09,Relationships,Positive,The recent training was useful and immediately applicable. There has been some improvement since spring.
+C00461,T12,2025-09,Resources,Concern,"We have the supplies, but getting them to the right place is slow. A small change would make a difference."
+C00462,T12,2025-09,Quality commitment,Positive,The recent training was useful and immediately applicable. I still enjoy working with the team.
+C00463,T12,2025-12,Relationships,Positive,The team meeting gave us a practical way to raise small problems. There has been some improvement since spring.
+C00464,T12,2025-12,Care,Positive,My colleagues step in when a shift gets difficult.
+C00465,T12,2025-12,Quality commitment,Positive,My colleagues step in when a shift gets difficult. A small change would make a difference.
+C00466,T12,2025-12,Quality commitment,Positive,The team meeting gave us a practical way to raise small problems. I still enjoy working with the team.
+C00467,T12,2025-12,Relationships,Positive,Our supervisor follows up on concerns now. It varies depending on who is covering.
+C00468,T12,2025-12,Quality commitment,Positive,My colleagues step in when a shift gets difficult. We have discussed this in the huddle.
+C00469,T12,2025-12,Voice,Concern,I would speak up more if I knew the feedback would be acted on.
+C00470,T12,2026-03,Voice,Concern,I would speak up more if I knew the feedback would be acted on. There has been some improvement since spring.
+C00471,T12,2026-03,Voice,Concern,We raise workflow ideas but rarely hear what happened to them. It affects new starters most.
+C00472,T12,2026-03,Quality commitment,Positive,The recent training was useful and immediately applicable. It varies depending on who is covering.
+C00473,T12,2026-03,Relationships,Positive,The team meeting gave us a practical way to raise small problems.
+C00474,T12,2026-03,Care,Positive,The handoff checklist has reduced confusion for new staff. The last few weeks have been especially busy.
+C00475,T12,2026-03,Resources,Concern,"We have the supplies, but getting them to the right place is slow. It affects new starters most."
+C00476,T12,2026-03,Quality commitment,Positive,The recent training was useful and immediately applicable. We have discussed this in the huddle.
+C00477,T12,2026-06,Development support,Concern,I am not sure which skills would help me progress here. There has been some improvement since spring.
+C00478,T12,2026-06,Resources,Concern,Two people called out and the rest of us absorbed the load. There has been some improvement since spring.
+C00479,T12,2026-06,Voice,Concern,We raise workflow ideas but rarely hear what happened to them. A small change would make a difference.
+C00480,T12,2026-06,Relationships,Positive,Our supervisor follows up on concerns now. There has been some improvement since spring.
+C00481,T12,2026-06,Resources,Concern,Two people called out and the rest of us absorbed the load. It varies depending on who is covering.
+C00482,T12,2026-09,Development support,Concern,I am not sure which skills would help me progress here.
+C00483,T12,2026-09,Quality commitment,Positive,People here care about doing good work. It varies depending on who is covering.
+C00484,T12,2026-09,Resources,Concern,"We have the supplies, but getting them to the right place is slow. I still enjoy working with the team."
+C00485,T12,2026-09,Quality commitment,Positive,My colleagues step in when a shift gets difficult. There has been some improvement since spring.
+C00486,T13,2024-12,Recognition,Concern,The difficult shifts pass without much acknowledgement.
+C00487,T13,2024-12,Care,Positive,Our supervisor follows up on concerns now. We have discussed this in the huddle.
+C00488,T13,2024-12,Resources,Concern,"We have the supplies, but getting them to the right place is slow. The last few weeks have been especially busy."
+C00489,T13,2024-12,Resources,Concern,The schedule leaves little cover when someone calls out. The last few weeks have been especially busy.
+C00490,T13,2025-03,Recognition,Concern,Small wins on the evening shift rarely get noticed. It varies depending on who is covering.
+C00491,T13,2025-03,Resources,Concern,"We have the supplies, but getting them to the right place is slow. The last few weeks have been especially busy."
+C00492,T13,2025-03,Voice,Concern,The team sees the handoff problems but has little input into the fix. A small change would make a difference.
+C00493,T13,2025-06,Care,Positive,People here care about doing good work. We have discussed this in the huddle.
+C00494,T13,2025-06,Recognition,Concern,The difficult shifts pass without much acknowledgement.
+C00495,T13,2025-06,Quality commitment,Positive,I appreciate having a say in our scheduling arrangements. It varies depending on who is covering.
+C00496,T13,2025-06,Voice,Concern,We raise workflow ideas but rarely hear what happened to them. It varies depending on who is covering.
+C00497,T13,2025-06,Care,Positive,Our supervisor follows up on concerns now. It is more noticeable during peak periods.
+C00498,T13,2025-09,Quality commitment,Positive,I appreciate having a say in our scheduling arrangements. It is more noticeable during peak periods.
+C00499,T13,2025-09,Quality commitment,Positive,The team meeting gave us a practical way to raise small problems. There has been some improvement since spring.
+C00500,T13,2025-09,Relationships,Positive,I know who to ask when something needs fixing. It varies depending on who is covering.
+C00501,T13,2025-09,Resources,Concern,Finding a working workstation takes too much time at shift change. A small change would make a difference.
+C00502,T13,2025-12,Care,Positive,The handoff checklist has reduced confusion for new staff. It varies depending on who is covering.
+C00503,T13,2025-12,Voice,Concern,We raise workflow ideas but rarely hear what happened to them. A small change would make a difference.
+C00504,T13,2025-12,Voice,Concern,Changes arrive before the team has a chance to comment. It is more noticeable during peak periods.
+C00505,T13,2025-12,Resources,Concern,"We have the supplies, but getting them to the right place is slow."
+C00506,T13,2025-12,Voice,Concern,We raise workflow ideas but rarely hear what happened to them. We have discussed this in the huddle.
+C00507,T13,2026-03,Care,Positive,I know who to ask when something needs fixing. It varies depending on who is covering.
+C00508,T13,2026-03,Voice,Concern,Changes arrive before the team has a chance to comment. It is more noticeable during peak periods.
+C00509,T13,2026-03,Care,Positive,Our supervisor follows up on concerns now. There has been some improvement since spring.
+C00510,T13,2026-03,Voice,Concern,The team sees the handoff problems but has little input into the fix.
+C00511,T13,2026-03,Voice,Concern,I would speak up more if I knew the feedback would be acted on. A small change would make a difference.
+C00512,T13,2026-06,Relationships,Positive,Our supervisor follows up on concerns now. It is more noticeable during peak periods.
+C00513,T13,2026-06,Relationships,Positive,People here care about doing good work. I still enjoy working with the team.
+C00514,T13,2026-06,Recognition,Concern,The difficult shifts pass without much acknowledgement. There has been some improvement since spring.
+C00515,T13,2026-06,Recognition,Concern,I hear when something goes wrong more often than when it goes well. It affects new starters most.
+C00516,T13,2026-06,Quality commitment,Positive,The handoff checklist has reduced confusion for new staff. A small change would make a difference.
+C00517,T13,2026-06,Voice,Concern,Changes arrive before the team has a chance to comment. We have discussed this in the huddle.
+C00518,T13,2026-06,Resources,Concern,"We have the supplies, but getting them to the right place is slow. I still enjoy working with the team."
+C00519,T13,2026-09,Resources,Concern,The schedule leaves little cover when someone calls out. It affects new starters most.
+C00520,T13,2026-09,Voice,Concern,We raise workflow ideas but rarely hear what happened to them. The last few weeks have been especially busy.
+C00521,T13,2026-09,Relationships,Positive,I appreciate having a say in our scheduling arrangements. There has been some improvement since spring.
+C00522,T13,2026-09,Recognition,Concern,Small wins on the evening shift rarely get noticed. I still enjoy working with the team.
+C00523,T13,2026-09,Resources,Concern,"We have the supplies, but getting them to the right place is slow. It varies depending on who is covering."
+C00524,T14,2024-12,Development support,Concern,I am not sure which skills would help me progress here. The last few weeks have been especially busy.
+C00525,T14,2024-12,Relationships,Positive,I appreciate having a say in our scheduling arrangements. We have discussed this in the huddle.
+C00526,T14,2024-12,Relationships,Positive,My colleagues step in when a shift gets difficult. It varies depending on who is covering.
+C00527,T14,2024-12,Quality commitment,Positive,The handoff checklist has reduced confusion for new staff. A small change would make a difference.
+C00528,T14,2025-03,Care,Positive,The handoff checklist has reduced confusion for new staff.
+C00529,T14,2025-03,Care,Positive,The recent training was useful and immediately applicable. The last few weeks have been especially busy.
+C00530,T14,2025-03,Resources,Concern,Finding a working workstation takes too much time at shift change.
+C00531,T14,2025-03,Development support,Concern,Training gets cancelled when we are short staffed. It is more noticeable during peak periods.
+C00532,T14,2025-03,Quality commitment,Positive,People here care about doing good work. There has been some improvement since spring.
+C00533,T14,2025-03,Quality commitment,Positive,My colleagues step in when a shift gets difficult. A small change would make a difference.
+C00534,T14,2025-06,Development support,Concern,I would like a clearer path to the next role. It varies depending on who is covering.
+C00535,T14,2025-06,Care,Positive,My colleagues step in when a shift gets difficult.
+C00536,T14,2025-06,Quality commitment,Positive,People here care about doing good work. There has been some improvement since spring.
+C00537,T14,2025-06,Voice,Concern,The team sees the handoff problems but has little input into the fix. I still enjoy working with the team.
+C00538,T14,2025-09,Voice,Concern,Changes arrive before the team has a chance to comment. I still enjoy working with the team.
+C00539,T14,2025-09,Relationships,Positive,The team meeting gave us a practical way to raise small problems.
+C00540,T14,2025-09,Care,Positive,I appreciate having a say in our scheduling arrangements. It is more noticeable during peak periods.
+C00541,T14,2025-12,Quality commitment,Positive,My colleagues step in when a shift gets difficult.
+C00542,T14,2025-12,Resources,Concern,Two people called out and the rest of us absorbed the load.
+C00543,T14,2025-12,Voice,Concern,The team sees the handoff problems but has little input into the fix. There has been some improvement since spring.
+C00544,T14,2026-03,Care,Positive,People here care about doing good work. We have discussed this in the huddle.
+C00545,T14,2026-03,Care,Positive,I appreciate having a say in our scheduling arrangements. We have discussed this in the huddle.
+C00546,T14,2026-03,Relationships,Positive,I know who to ask when something needs fixing. There has been some improvement since spring.
+C00547,T14,2026-03,Care,Positive,I know who to ask when something needs fixing. I still enjoy working with the team.
+C00548,T14,2026-03,Voice,Concern,Changes arrive before the team has a chance to comment. There has been some improvement since spring.
+C00549,T14,2026-03,Quality commitment,Positive,I appreciate having a say in our scheduling arrangements. It varies depending on who is covering.
+C00550,T14,2026-03,Quality commitment,Positive,People here care about doing good work. I still enjoy working with the team.
+C00551,T14,2026-06,Care,Positive,My colleagues step in when a shift gets difficult. The last few weeks have been especially busy.
+C00552,T14,2026-06,Voice,Concern,Changes arrive before the team has a chance to comment. It varies depending on who is covering.
+C00553,T14,2026-06,Resources,Concern,Two people called out and the rest of us absorbed the load. We have discussed this in the huddle.
+C00554,T14,2026-06,Resources,Concern,Finding a working workstation takes too much time at shift change. It affects new starters most.
+C00555,T14,2026-09,Quality commitment,Positive,I know who to ask when something needs fixing. It affects new starters most.
+C00556,T14,2026-09,Relationships,Positive,I appreciate having a say in our scheduling arrangements. It is more noticeable during peak periods.
+C00557,T14,2026-09,Voice,Concern,The team sees the handoff problems but has little input into the fix. A small change would make a difference.
+C00558,T15,2024-12,Development support,Concern,I am not sure which skills would help me progress here. It affects new starters most.
+C00559,T15,2024-12,Resources,Concern,Finding a working workstation takes too much time at shift change. It affects new starters most.
+C00560,T15,2024-12,Care,Positive,Our supervisor follows up on concerns now. It varies depending on who is covering.
+C00561,T15,2024-12,Quality commitment,Positive,Our supervisor follows up on concerns now. A small change would make a difference.
+C00562,T15,2024-12,Relationships,Positive,I appreciate having a say in our scheduling arrangements. We have discussed this in the huddle.
+C00563,T15,2024-12,Quality commitment,Positive,I appreciate having a say in our scheduling arrangements.
+C00564,T15,2024-12,Resources,Concern,Finding a working workstation takes too much time at shift change.
+C00565,T15,2025-03,Resources,Concern,The schedule leaves little cover when someone calls out. I still enjoy working with the team.
+C00566,T15,2025-03,Learning,Concern,Protected learning time is the first thing cut when demand rises. It affects new starters most.
+C00567,T15,2025-03,Relationships,Positive,The recent training was useful and immediately applicable. A small change would make a difference.
+C00568,T15,2025-03,Development support,Concern,Training gets cancelled when we are short staffed. It varies depending on who is covering.
+C00569,T15,2025-03,Relationships,Positive,Our supervisor follows up on concerns now. It varies depending on who is covering.
+C00570,T15,2025-03,Quality commitment,Positive,I appreciate having a say in our scheduling arrangements. I still enjoy working with the team.
+C00571,T15,2025-06,Quality commitment,Positive,My colleagues step in when a shift gets difficult. A small change would make a difference.
+C00572,T15,2025-06,Development support,Concern,Training gets cancelled when we are short staffed. It affects new starters most.
+C00573,T15,2025-06,Learning,Concern,Protected learning time is the first thing cut when demand rises. It affects new starters most.
+C00574,T15,2025-09,Quality commitment,Positive,The team meeting gave us a practical way to raise small problems. We have discussed this in the huddle.
+C00575,T15,2025-09,Relationships,Positive,The team meeting gave us a practical way to raise small problems. It varies depending on who is covering.
+C00576,T15,2025-09,Development support,Concern,I am not sure which skills would help me progress here. It varies depending on who is covering.
+C00577,T15,2025-12,Learning,Concern,It has been months since I could attend a learning session. It is more noticeable during peak periods.
+C00578,T15,2025-12,Development support,Concern,I would like a clearer path to the next role. The last few weeks have been especially busy.
+C00579,T15,2025-12,Resources,Concern,The schedule leaves little cover when someone calls out. There has been some improvement since spring.
+C00580,T15,2026-03,Development support,Concern,Training gets cancelled when we are short staffed.
+C00581,T15,2026-03,Resources,Concern,Finding a working workstation takes too much time at shift change. It affects new starters most.
+C00582,T15,2026-03,Development support,Concern,I would like a clearer path to the next role. It varies depending on who is covering.
+C00583,T15,2026-03,Relationships,Positive,Our supervisor follows up on concerns now. We have discussed this in the huddle.
+C00584,T15,2026-03,Quality commitment,Positive,I know who to ask when something needs fixing. It is more noticeable during peak periods.
+C00585,T15,2026-06,Resources,Concern,The schedule leaves little cover when someone calls out. I still enjoy working with the team.
+C00586,T15,2026-06,Relationships,Positive,The handoff checklist has reduced confusion for new staff. There has been some improvement since spring.
+C00587,T15,2026-06,Quality commitment,Positive,People here care about doing good work.
+C00588,T15,2026-06,Care,Positive,The team meeting gave us a practical way to raise small problems. It affects new starters most.
+C00589,T15,2026-06,Care,Positive,I know who to ask when something needs fixing. We have discussed this in the huddle.
+C00590,T15,2026-06,Relationships,Positive,My colleagues step in when a shift gets difficult. There has been some improvement since spring.
+C00591,T15,2026-06,Care,Positive,My colleagues step in when a shift gets difficult. It varies depending on who is covering.
+C00592,T15,2026-09,Quality commitment,Positive,People here care about doing good work. It affects new starters most.
+C00593,T15,2026-09,Development support,Concern,Training gets cancelled when we are short staffed. A small change would make a difference.
+C00594,T15,2026-09,Care,Positive,People here care about doing good work.
+C00595,T15,2026-09,Resources,Concern,The schedule leaves little cover when someone calls out. It varies depending on who is covering.
+C00596,T16,2024-12,Voice,Concern,We raise workflow ideas but rarely hear what happened to them. There has been some improvement since spring.
+C00597,T16,2024-12,Resources,Concern,The schedule leaves little cover when someone calls out. I still enjoy working with the team.
+C00598,T16,2024-12,Care,Positive,The team meeting gave us a practical way to raise small problems. We have discussed this in the huddle.
+C00599,T16,2025-03,Resources,Concern,Finding a working workstation takes too much time at shift change. It affects new starters most.
+C00600,T16,2025-03,Resources,Concern,"We have the supplies, but getting them to the right place is slow. There has been some improvement since spring."
+C00601,T16,2025-03,Voice,Concern,I would speak up more if I knew the feedback would be acted on. It affects new starters most.
+C00602,T16,2025-06,Relationships,Positive,Our supervisor follows up on concerns now. The last few weeks have been especially busy.
+C00603,T16,2025-06,Voice,Concern,The team sees the handoff problems but has little input into the fix. The last few weeks have been especially busy.
+C00604,T16,2025-06,Voice,Concern,We raise workflow ideas but rarely hear what happened to them. There has been some improvement since spring.
+C00605,T16,2025-06,Resources,Concern,"We have the supplies, but getting them to the right place is slow. There has been some improvement since spring."
+C00606,T16,2025-06,Quality commitment,Positive,The handoff checklist has reduced confusion for new staff. It is more noticeable during peak periods.
+C00607,T16,2025-06,Voice,Concern,The team sees the handoff problems but has little input into the fix.
+C00608,T16,2025-09,Resources,Concern,Two people called out and the rest of us absorbed the load. We have discussed this in the huddle.
+C00609,T16,2025-09,Relationships,Positive,The handoff checklist has reduced confusion for new staff. It varies depending on who is covering.
+C00610,T16,2025-09,Recognition,Concern,Recognition tends to go to the same few people. I still enjoy working with the team.
+C00611,T16,2025-09,Voice,Concern,I would speak up more if I knew the feedback would be acted on. The last few weeks have been especially busy.
+C00612,T16,2025-12,Quality commitment,Positive,People here care about doing good work. It varies depending on who is covering.
+C00613,T16,2025-12,Relationships,Positive,Our supervisor follows up on concerns now. The last few weeks have been especially busy.
+C00614,T16,2025-12,Recognition,Concern,The difficult shifts pass without much acknowledgement. The last few weeks have been especially busy.
+C00615,T16,2025-12,Recognition,Concern,Small wins on the evening shift rarely get noticed. I still enjoy working with the team.
+C00616,T16,2025-12,Relationships,Positive,I know who to ask when something needs fixing.
+C00617,T16,2025-12,Resources,Concern,Finding a working workstation takes too much time at shift change. It affects new starters most.
+C00618,T16,2026-03,Voice,Concern,The team sees the handoff problems but has little input into the fix. It varies depending on who is covering.
+C00619,T16,2026-03,Recognition,Concern,I hear when something goes wrong more often than when it goes well. I still enjoy working with the team.
+C00620,T16,2026-03,Care,Positive,People here care about doing good work. We have discussed this in the huddle.
+C00621,T16,2026-06,Care,Positive,The handoff checklist has reduced confusion for new staff. It is more noticeable during peak periods.
+C00622,T16,2026-06,Voice,Concern,I would speak up more if I knew the feedback would be acted on.
+C00623,T16,2026-06,Relationships,Positive,Our supervisor follows up on concerns now. It is more noticeable during peak periods.
+C00624,T16,2026-06,Quality commitment,Positive,People here care about doing good work.
+C00625,T16,2026-09,Voice,Concern,I would speak up more if I knew the feedback would be acted on. There has been some improvement since spring.
+C00626,T16,2026-09,Voice,Concern,We raise workflow ideas but rarely hear what happened to them. There has been some improvement since spring.
+C00627,T16,2026-09,Quality commitment,Positive,I appreciate having a say in our scheduling arrangements.
+C00628,T16,2026-09,Voice,Concern,Changes arrive before the team has a chance to comment. I still enjoy working with the team.
+C00629,T16,2026-09,Relationships,Positive,I know who to ask when something needs fixing. It varies depending on who is covering.
+C00630,T16,2026-09,Resources,Concern,"We have the supplies, but getting them to the right place is slow. It varies depending on who is covering."
+C00631,T16,2026-09,Quality commitment,Positive,The recent training was useful and immediately applicable. The last few weeks have been especially busy.
+C00632,T17,2024-12,Relationships,Positive,The team meeting gave us a practical way to raise small problems.
+C00633,T17,2024-12,Development support,Concern,I would like a clearer path to the next role. We have discussed this in the huddle.
+C00634,T17,2024-12,Resources,Concern,Finding a working workstation takes too much time at shift change.
+C00635,T17,2024-12,Development support,Concern,Training gets cancelled when we are short staffed. It affects new starters most.
+C00636,T17,2025-03,Development support,Concern,Training gets cancelled when we are short staffed. There has been some improvement since spring.
+C00637,T17,2025-03,Quality commitment,Positive,People here care about doing good work. We have discussed this in the huddle.
+C00638,T17,2025-03,Learning,Concern,It has been months since I could attend a learning session. A small change would make a difference.
+C00639,T17,2025-03,Relationships,Positive,The handoff checklist has reduced confusion for new staff. It affects new starters most.
+C00640,T17,2025-03,Development support,Concern,Training gets cancelled when we are short staffed. I still enjoy working with the team.
+C00641,T17,2025-03,Quality commitment,Positive,I appreciate having a say in our scheduling arrangements. The last few weeks have been especially busy.
+C00642,T17,2025-03,Recognition,Concern,I hear when something goes wrong more often than when it goes well. The last few weeks have been especially busy.
+C00643,T17,2025-06,Relationships,Positive,The handoff checklist has reduced confusion for new staff. It varies depending on who is covering.
+C00644,T17,2025-06,Relationships,Positive,I appreciate having a say in our scheduling arrangements. It affects new starters most.
+C00645,T17,2025-06,Development support,Concern,I would like a clearer path to the next role. I still enjoy working with the team.
+C00646,T17,2025-06,Recognition,Concern,I hear when something goes wrong more often than when it goes well. We have discussed this in the huddle.
+C00647,T17,2025-06,Development support,Concern,I would like a clearer path to the next role. The last few weeks have been especially busy.
+C00648,T17,2025-09,Quality commitment,Positive,I know who to ask when something needs fixing. We have discussed this in the huddle.
+C00649,T17,2025-09,Recognition,Concern,Recognition tends to go to the same few people. A small change would make a difference.
+C00650,T17,2025-09,Development support,Concern,Training gets cancelled when we are short staffed. There has been some improvement since spring.
+C00651,T17,2025-09,Quality commitment,Positive,I know who to ask when something needs fixing. It is more noticeable during peak periods.
+C00652,T17,2025-09,Development support,Concern,I am not sure which skills would help me progress here. I still enjoy working with the team.
+C00653,T17,2025-09,Care,Positive,The team meeting gave us a practical way to raise small problems. We have discussed this in the huddle.
+C00654,T17,2025-09,Quality commitment,Positive,People here care about doing good work.
+C00655,T17,2025-12,Relationships,Positive,Our supervisor follows up on concerns now. The last few weeks have been especially busy.
+C00656,T17,2025-12,Recognition,Concern,The difficult shifts pass without much acknowledgement. It affects new starters most.
+C00657,T17,2025-12,Development support,Concern,Training gets cancelled when we are short staffed.
+C00658,T17,2025-12,Care,Positive,The handoff checklist has reduced confusion for new staff. It affects new starters most.
+C00659,T17,2025-12,Care,Positive,My colleagues step in when a shift gets difficult. It varies depending on who is covering.
+C00660,T17,2025-12,Quality commitment,Positive,I know who to ask when something needs fixing. It varies depending on who is covering.
+C00661,T17,2026-03,Learning,Concern,"Cross-training would help, but there is no time in the schedule. The last few weeks have been especially busy."
+C00662,T17,2026-03,Learning,Concern,Protected learning time is the first thing cut when demand rises. There has been some improvement since spring.
+C00663,T17,2026-03,Recognition,Concern,The difficult shifts pass without much acknowledgement. It is more noticeable during peak periods.
+C00664,T17,2026-03,Quality commitment,Positive,My colleagues step in when a shift gets difficult. It varies depending on who is covering.
+C00665,T17,2026-06,Development support,Concern,Training gets cancelled when we are short staffed. We have discussed this in the huddle.
+C00666,T17,2026-06,Development support,Concern,I would like a clearer path to the next role. A small change would make a difference.
+C00667,T17,2026-06,Care,Positive,I appreciate having a say in our scheduling arrangements. We have discussed this in the huddle.
+C00668,T17,2026-06,Care,Positive,The team meeting gave us a practical way to raise small problems.
+C00669,T17,2026-06,Learning,Concern,Protected learning time is the first thing cut when demand rises. I still enjoy working with the team.
+C00670,T17,2026-09,Learning,Concern,I would like more chances to learn from experienced colleagues. A small change would make a difference.
+C00671,T17,2026-09,Care,Positive,I appreciate having a say in our scheduling arrangements.
+C00672,T17,2026-09,Learning,Concern,It has been months since I could attend a learning session. It is more noticeable during peak periods.
+C00673,T17,2026-09,Recognition,Concern,Recognition tends to go to the same few people. The last few weeks have been especially busy.
+C00674,T17,2026-09,Recognition,Concern,I hear when something goes wrong more often than when it goes well. The last few weeks have been especially busy.
+C00675,T18,2024-12,Development support,Concern,I would like a clearer path to the next role. It affects new starters most.
+C00676,T18,2024-12,Resources,Concern,"We have the supplies, but getting them to the right place is slow. I still enjoy working with the team."
+C00677,T18,2024-12,Resources,Concern,Two people called out and the rest of us absorbed the load. It affects new starters most.
+C00678,T18,2024-12,Relationships,Positive,My colleagues step in when a shift gets difficult. It is more noticeable during peak periods.
+C00679,T18,2024-12,Quality commitment,Positive,I appreciate having a say in our scheduling arrangements. It is more noticeable during peak periods.
+C00680,T18,2025-03,Relationships,Positive,I appreciate having a say in our scheduling arrangements. The last few weeks have been especially busy.
+C00681,T18,2025-03,Relationships,Positive,The recent training was useful and immediately applicable. I still enjoy working with the team.
+C00682,T18,2025-03,Resources,Concern,"We have the supplies, but getting them to the right place is slow. A small change would make a difference."
+C00683,T18,2025-06,Development support,Concern,I asked about development but there has not been a follow-up. The last few weeks have been especially busy.
+C00684,T18,2025-06,Recognition,Concern,The difficult shifts pass without much acknowledgement. It is more noticeable during peak periods.
+C00685,T18,2025-06,Voice,Concern,I would speak up more if I knew the feedback would be acted on. We have discussed this in the huddle.
+C00686,T18,2025-06,Voice,Concern,Changes arrive before the team has a chance to comment.
+C00687,T18,2025-06,Recognition,Concern,I hear when something goes wrong more often than when it goes well. We have discussed this in the huddle.
+C00688,T18,2025-06,Care,Positive,I appreciate having a say in our scheduling arrangements. I still enjoy working with the team.
+C00689,T18,2025-06,Voice,Concern,I would speak up more if I knew the feedback would be acted on. A small change would make a difference.
+C00690,T18,2025-09,Relationships,Positive,The team meeting gave us a practical way to raise small problems. It affects new starters most.
+C00691,T18,2025-09,Voice,Concern,The team sees the handoff problems but has little input into the fix. The last few weeks have been especially busy.
+C00692,T18,2025-09,Recognition,Concern,I hear when something goes wrong more often than when it goes well. The last few weeks have been especially busy.
+C00693,T18,2025-09,Recognition,Concern,I hear when something goes wrong more often than when it goes well. It is more noticeable during peak periods.
+C00694,T18,2025-09,Recognition,Concern,Recognition tends to go to the same few people. We have discussed this in the huddle.
+C00695,T18,2025-12,Recognition,Concern,The difficult shifts pass without much acknowledgement. A small change would make a difference.
+C00696,T18,2025-12,Development support,Concern,I would like a clearer path to the next role. It varies depending on who is covering.
+C00697,T18,2025-12,Development support,Concern,I would like a clearer path to the next role. We have discussed this in the huddle.
+C00698,T18,2026-03,Development support,Concern,I am not sure which skills would help me progress here. It affects new starters most.
+C00699,T18,2026-03,Quality commitment,Positive,The team meeting gave us a practical way to raise small problems. A small change would make a difference.
+C00700,T18,2026-03,Development support,Concern,I asked about development but there has not been a follow-up. There has been some improvement since spring.
+C00701,T18,2026-03,Resources,Concern,"We have the supplies, but getting them to the right place is slow. It varies depending on who is covering."
+C00702,T18,2026-03,Development support,Concern,I would like a clearer path to the next role. We have discussed this in the huddle.
+C00703,T18,2026-06,Relationships,Positive,The handoff checklist has reduced confusion for new staff. There has been some improvement since spring.
+C00704,T18,2026-06,Care,Positive,I know who to ask when something needs fixing. It varies depending on who is covering.
+C00705,T18,2026-06,Care,Positive,The handoff checklist has reduced confusion for new staff. It varies depending on who is covering.
+C00706,T18,2026-06,Voice,Concern,The team sees the handoff problems but has little input into the fix. The last few weeks have been especially busy.
+C00707,T18,2026-06,Care,Positive,The team meeting gave us a practical way to raise small problems.
+C00708,T18,2026-06,Quality commitment,Positive,The team meeting gave us a practical way to raise small problems. We have discussed this in the huddle.
+C00709,T18,2026-09,Development support,Concern,Training gets cancelled when we are short staffed. A small change would make a difference.
+C00710,T18,2026-09,Care,Positive,The recent training was useful and immediately applicable. It affects new starters most.
+C00711,T18,2026-09,Recognition,Concern,I hear when something goes wrong more often than when it goes well. We have discussed this in the huddle.
+C00712,T18,2026-09,Care,Positive,My colleagues step in when a shift gets difficult. I still enjoy working with the team.
+C00713,T18,2026-09,Voice,Concern,I would speak up more if I knew the feedback would be acted on. I still enjoy working with the team.
+C00714,T18,2026-09,Recognition,Concern,I hear when something goes wrong more often than when it goes well. It varies depending on who is covering.
+C00715,T18,2026-09,Development support,Concern,I would like a clearer path to the next role. I still enjoy working with the team.
+C00716,T19,2024-12,Development support,Concern,Training gets cancelled when we are short staffed. The last few weeks have been especially busy.
+C00717,T19,2024-12,Resources,Concern,Two people called out and the rest of us absorbed the load. The last few weeks have been especially busy.
+C00718,T19,2024-12,Relationships,Positive,The team meeting gave us a practical way to raise small problems. A small change would make a difference.
+C00719,T19,2025-03,Development support,Concern,I would like a clearer path to the next role. It varies depending on who is covering.
+C00720,T19,2025-03,Learning,Concern,Protected learning time is the first thing cut when demand rises. A small change would make a difference.
+C00721,T19,2025-03,Learning,Concern,I would like more chances to learn from experienced colleagues. It varies depending on who is covering.
+C00722,T19,2025-03,Quality commitment,Positive,The recent training was useful and immediately applicable.
+C00723,T19,2025-03,Learning,Concern,I would like more chances to learn from experienced colleagues.
+C00724,T19,2025-03,Relationships,Positive,The team meeting gave us a practical way to raise small problems. I still enjoy working with the team.
+C00725,T19,2025-03,Care,Positive,People here care about doing good work. A small change would make a difference.
+C00726,T19,2025-06,Quality commitment,Positive,I know who to ask when something needs fixing. It is more noticeable during peak periods.
+C00727,T19,2025-06,Quality commitment,Positive,Our supervisor follows up on concerns now. We have discussed this in the huddle.
+C00728,T19,2025-06,Learning,Concern,"Cross-training would help, but there is no time in the schedule. It affects new starters most."
+C00729,T19,2025-06,Care,Positive,People here care about doing good work. The last few weeks have been especially busy.
+C00730,T19,2025-06,Relationships,Positive,People here care about doing good work.
+C00731,T19,2025-06,Development support,Concern,I am not sure which skills would help me progress here. It varies depending on who is covering.
+C00732,T19,2025-09,Development support,Concern,Training gets cancelled when we are short staffed. It varies depending on who is covering.
+C00733,T19,2025-09,Development support,Concern,I asked about development but there has not been a follow-up. It affects new starters most.
+C00734,T19,2025-09,Quality commitment,Positive,I know who to ask when something needs fixing. There has been some improvement since spring.
+C00735,T19,2025-09,Quality commitment,Positive,The handoff checklist has reduced confusion for new staff. It affects new starters most.
+C00736,T19,2025-12,Learning,Concern,I would like more chances to learn from experienced colleagues. The last few weeks have been especially busy.
+C00737,T19,2025-12,Relationships,Positive,My colleagues step in when a shift gets difficult.
+C00738,T19,2025-12,Care,Positive,My colleagues step in when a shift gets difficult. We have discussed this in the huddle.
+C00739,T19,2025-12,Quality commitment,Positive,The recent training was useful and immediately applicable. A small change would make a difference.
+C00740,T19,2025-12,Learning,Concern,It has been months since I could attend a learning session. The last few weeks have been especially busy.
+C00741,T19,2025-12,Development support,Concern,I am not sure which skills would help me progress here. There has been some improvement since spring.
+C00742,T19,2026-03,Care,Positive,People here care about doing good work. I still enjoy working with the team.
+C00743,T19,2026-03,Voice,Concern,The team sees the handoff problems but has little input into the fix. It affects new starters most.
+C00744,T19,2026-03,Learning,Concern,Protected learning time is the first thing cut when demand rises. We have discussed this in the huddle.
+C00745,T19,2026-06,Development support,Concern,I am not sure which skills would help me progress here. There has been some improvement since spring.
+C00746,T19,2026-06,Quality commitment,Positive,Our supervisor follows up on concerns now. It is more noticeable during peak periods.
+C00747,T19,2026-06,Relationships,Positive,My colleagues step in when a shift gets difficult. A small change would make a difference.
+C00748,T19,2026-06,Development support,Concern,I asked about development but there has not been a follow-up. It varies depending on who is covering.
+C00749,T19,2026-06,Development support,Concern,I asked about development but there has not been a follow-up. A small change would make a difference.
+C00750,T19,2026-06,Relationships,Positive,Our supervisor follows up on concerns now. It is more noticeable during peak periods.
+C00751,T19,2026-09,Voice,Concern,We raise workflow ideas but rarely hear what happened to them. I still enjoy working with the team.
+C00752,T19,2026-09,Learning,Concern,Protected learning time is the first thing cut when demand rises. There has been some improvement since spring.
+C00753,T19,2026-09,Relationships,Positive,The team meeting gave us a practical way to raise small problems. We have discussed this in the huddle.
+C00754,T20,2024-12,Quality commitment,Positive,The handoff checklist has reduced confusion for new staff. It affects new starters most.
+C00755,T20,2024-12,Quality commitment,Positive,I appreciate having a say in our scheduling arrangements. The last few weeks have been especially busy.
+C00756,T20,2024-12,Relationships,Positive,I know who to ask when something needs fixing. We have discussed this in the huddle.
+C00757,T20,2024-12,Development support,Concern,Training gets cancelled when we are short staffed. There has been some improvement since spring.
+C00758,T20,2024-12,Quality commitment,Positive,The team meeting gave us a practical way to raise small problems. It varies depending on who is covering.
+C00759,T20,2025-03,Relationships,Positive,People here care about doing good work. We have discussed this in the huddle.
+C00760,T20,2025-03,Quality commitment,Positive,The handoff checklist has reduced confusion for new staff. It is more noticeable during peak periods.
+C00761,T20,2025-03,Recognition,Concern,I hear when something goes wrong more often than when it goes well.
+C00762,T20,2025-03,Development support,Concern,Training gets cancelled when we are short staffed. It is more noticeable during peak periods.
+C00763,T20,2025-03,Learning,Concern,Protected learning time is the first thing cut when demand rises.
+C00764,T20,2025-03,Development support,Concern,I am not sure which skills would help me progress here. The last few weeks have been especially busy.
+C00765,T20,2025-06,Relationships,Positive,The handoff checklist has reduced confusion for new staff. It affects new starters most.
+C00766,T20,2025-06,Development support,Concern,I would like a clearer path to the next role. The last few weeks have been especially busy.
+C00767,T20,2025-06,Recognition,Concern,The difficult shifts pass without much acknowledgement.
+C00768,T20,2025-09,Recognition,Concern,Small wins on the evening shift rarely get noticed. A small change would make a difference.
+C00769,T20,2025-09,Quality commitment,Positive,I know who to ask when something needs fixing. We have discussed this in the huddle.
+C00770,T20,2025-09,Resources,Concern,Finding a working workstation takes too much time at shift change.
+C00771,T20,2025-12,Resources,Concern,"We have the supplies, but getting them to the right place is slow. It affects new starters most."
+C00772,T20,2025-12,Care,Positive,The handoff checklist has reduced confusion for new staff. It affects new starters most.
+C00773,T20,2025-12,Care,Positive,I appreciate having a say in our scheduling arrangements. It affects new starters most.
+C00774,T20,2025-12,Care,Positive,My colleagues step in when a shift gets difficult. It varies depending on who is covering.
+C00775,T20,2026-03,Relationships,Positive,Our supervisor follows up on concerns now. It is more noticeable during peak periods.
+C00776,T20,2026-03,Learning,Concern,It has been months since I could attend a learning session. It varies depending on who is covering.
+C00777,T20,2026-03,Quality commitment,Positive,I know who to ask when something needs fixing. It varies depending on who is covering.
+C00778,T20,2026-03,Learning,Concern,I would like more chances to learn from experienced colleagues. It affects new starters most.
+C00779,T20,2026-03,Recognition,Concern,Recognition tends to go to the same few people. It affects new starters most.
+C00780,T20,2026-03,Quality commitment,Positive,The handoff checklist has reduced confusion for new staff. The last few weeks have been especially busy.
+C00781,T20,2026-06,Quality commitment,Positive,The recent training was useful and immediately applicable. A small change would make a difference.
+C00782,T20,2026-06,Quality commitment,Positive,The recent training was useful and immediately applicable. A small change would make a difference.
+C00783,T20,2026-06,Care,Positive,I know who to ask when something needs fixing. It varies depending on who is covering.
+C00784,T20,2026-09,Development support,Concern,I asked about development but there has not been a follow-up. The last few weeks have been especially busy.
+C00785,T20,2026-09,Learning,Concern,"Cross-training would help, but there is no time in the schedule. It varies depending on who is covering."
+C00786,T20,2026-09,Quality commitment,Positive,I appreciate having a say in our scheduling arrangements.
+C00787,T20,2026-09,Care,Positive,The team meeting gave us a practical way to raise small problems. It is more noticeable during peak periods.
+C00788,T20,2026-09,Relationships,Positive,People here care about doing good work. It affects new starters most.
+C00789,T21,2024-12,Resources,Concern,"We have the supplies, but getting them to the right place is slow. A small change would make a difference."
+C00790,T21,2024-12,Development support,Concern,I asked about development but there has not been a follow-up. The last few weeks have been especially busy.
+C00791,T21,2024-12,Recognition,Concern,The difficult shifts pass without much acknowledgement. I still enjoy working with the team.
+C00792,T21,2024-12,Resources,Concern,"We have the supplies, but getting them to the right place is slow. The last few weeks have been especially busy."
+C00793,T21,2024-12,Recognition,Concern,I hear when something goes wrong more often than when it goes well.
+C00794,T21,2025-03,Quality commitment,Positive,My colleagues step in when a shift gets difficult. There has been some improvement since spring.
+C00795,T21,2025-03,Care,Positive,Our supervisor follows up on concerns now. We have discussed this in the huddle.
+C00796,T21,2025-03,Care,Positive,I know who to ask when something needs fixing. It varies depending on who is covering.
+C00797,T21,2025-03,Recognition,Concern,The difficult shifts pass without much acknowledgement. It affects new starters most.
+C00798,T21,2025-03,Development support,Concern,I would like a clearer path to the next role. I still enjoy working with the team.
+C00799,T21,2025-03,Development support,Concern,I am not sure which skills would help me progress here. We have discussed this in the huddle.
+C00800,T21,2025-06,Resources,Concern,"We have the supplies, but getting them to the right place is slow."
+C00801,T21,2025-06,Development support,Concern,I am not sure which skills would help me progress here. There has been some improvement since spring.
+C00802,T21,2025-06,Resources,Concern,The schedule leaves little cover when someone calls out. It affects new starters most.
+C00803,T21,2025-09,Development support,Concern,I would like a clearer path to the next role. It is more noticeable during peak periods.
+C00804,T21,2025-09,Care,Positive,Our supervisor follows up on concerns now. I still enjoy working with the team.
+C00805,T21,2025-09,Development support,Concern,I would like a clearer path to the next role. I still enjoy working with the team.
+C00806,T21,2025-12,Development support,Concern,Training gets cancelled when we are short staffed. The last few weeks have been especially busy.
+C00807,T21,2025-12,Relationships,Positive,I appreciate having a say in our scheduling arrangements. It affects new starters most.
+C00808,T21,2025-12,Relationships,Positive,My colleagues step in when a shift gets difficult. We have discussed this in the huddle.
+C00809,T21,2025-12,Recognition,Concern,Recognition tends to go to the same few people. It affects new starters most.
+C00810,T21,2025-12,Care,Positive,The recent training was useful and immediately applicable. A small change would make a difference.
+C00811,T21,2025-12,Recognition,Concern,Small wins on the evening shift rarely get noticed.
+C00812,T21,2025-12,Recognition,Concern,I hear when something goes wrong more often than when it goes well. There has been some improvement since spring.
+C00813,T21,2026-03,Care,Positive,The team meeting gave us a practical way to raise small problems.
+C00814,T21,2026-03,Resources,Concern,Finding a working workstation takes too much time at shift change. The last few weeks have been especially busy.
+C00815,T21,2026-03,Recognition,Concern,I hear when something goes wrong more often than when it goes well. We have discussed this in the huddle.
+C00816,T21,2026-06,Care,Positive,The team meeting gave us a practical way to raise small problems. It is more noticeable during peak periods.
+C00817,T21,2026-06,Resources,Concern,The schedule leaves little cover when someone calls out. It varies depending on who is covering.
+C00818,T21,2026-06,Relationships,Positive,The team meeting gave us a practical way to raise small problems. A small change would make a difference.
+C00819,T21,2026-06,Resources,Concern,Finding a working workstation takes too much time at shift change. We have discussed this in the huddle.
+C00820,T21,2026-09,Relationships,Positive,The team meeting gave us a practical way to raise small problems. I still enjoy working with the team.
+C00821,T21,2026-09,Development support,Concern,I would like a clearer path to the next role. There has been some improvement since spring.
+C00822,T21,2026-09,Care,Positive,My colleagues step in when a shift gets difficult. It affects new starters most.
+C00823,T21,2026-09,Resources,Concern,Two people called out and the rest of us absorbed the load.
+C00824,T21,2026-09,Development support,Concern,Training gets cancelled when we are short staffed. It is more noticeable during peak periods.
+C00825,T21,2026-09,Recognition,Concern,Recognition tends to go to the same few people. It is more noticeable during peak periods.
+C00826,T22,2024-12,Quality commitment,Positive,The team meeting gave us a practical way to raise small problems. It affects new starters most.
+C00827,T22,2024-12,Relationships,Positive,Our supervisor follows up on concerns now.
+C00828,T22,2024-12,Voice,Concern,Changes arrive before the team has a chance to comment. The last few weeks have been especially busy.
+C00829,T22,2024-12,Voice,Concern,Changes arrive before the team has a chance to comment.
+C00830,T22,2024-12,Voice,Concern,I would speak up more if I knew the feedback would be acted on. A small change would make a difference.
+C00831,T22,2024-12,Voice,Concern,I would speak up more if I knew the feedback would be acted on. I still enjoy working with the team.
+C00832,T22,2024-12,Quality commitment,Positive,People here care about doing good work. I still enjoy working with the team.
+C00833,T22,2025-03,Voice,Concern,We raise workflow ideas but rarely hear what happened to them. I still enjoy working with the team.
+C00834,T22,2025-03,Resources,Concern,"We have the supplies, but getting them to the right place is slow. A small change would make a difference."
+C00835,T22,2025-03,Voice,Concern,The team sees the handoff problems but has little input into the fix. I still enjoy working with the team.
+C00836,T22,2025-03,Resources,Concern,Two people called out and the rest of us absorbed the load.
+C00837,T22,2025-03,Resources,Concern,Two people called out and the rest of us absorbed the load.
+C00838,T22,2025-03,Voice,Concern,I would speak up more if I knew the feedback would be acted on. It varies depending on who is covering.
+C00839,T22,2025-06,Care,Positive,The handoff checklist has reduced confusion for new staff. A small change would make a difference.
+C00840,T22,2025-06,Voice,Concern,We raise workflow ideas but rarely hear what happened to them. A small change would make a difference.
+C00841,T22,2025-06,Voice,Concern,The team sees the handoff problems but has little input into the fix. I still enjoy working with the team.
+C00842,T22,2025-06,Quality commitment,Positive,People here care about doing good work. It is more noticeable during peak periods.
+C00843,T22,2025-06,Care,Positive,Our supervisor follows up on concerns now. It affects new starters most.
+C00844,T22,2025-06,Recognition,Concern,Recognition tends to go to the same few people. It affects new starters most.
+C00845,T22,2025-09,Resources,Concern,Two people called out and the rest of us absorbed the load. We have discussed this in the huddle.
+C00846,T22,2025-09,Voice,Concern,The team sees the handoff problems but has little input into the fix. It affects new starters most.
+C00847,T22,2025-09,Voice,Concern,I would speak up more if I knew the feedback would be acted on. I still enjoy working with the team.
+C00848,T22,2025-09,Relationships,Positive,The team meeting gave us a practical way to raise small problems.
+C00849,T22,2025-09,Recognition,Concern,Small wins on the evening shift rarely get noticed.
+C00850,T22,2025-09,Resources,Concern,Finding a working workstation takes too much time at shift change. It varies depending on who is covering.
+C00851,T22,2025-12,Quality commitment,Positive,My colleagues step in when a shift gets difficult. It varies depending on who is covering.
+C00852,T22,2025-12,Care,Positive,The recent training was useful and immediately applicable.
+C00853,T22,2025-12,Relationships,Positive,The recent training was useful and immediately applicable. The last few weeks have been especially busy.
+C00854,T22,2025-12,Relationships,Positive,The handoff checklist has reduced confusion for new staff.
+C00855,T22,2025-12,Resources,Concern,Two people called out and the rest of us absorbed the load. The last few weeks have been especially busy.
+C00856,T22,2025-12,Quality commitment,Positive,Our supervisor follows up on concerns now. A small change would make a difference.
+C00857,T22,2025-12,Recognition,Concern,The difficult shifts pass without much acknowledgement. We have discussed this in the huddle.
+C00858,T22,2026-03,Care,Positive,I appreciate having a say in our scheduling arrangements. I still enjoy working with the team.
+C00859,T22,2026-03,Relationships,Positive,People here care about doing good work. We have discussed this in the huddle.
+C00860,T22,2026-03,Resources,Concern,"We have the supplies, but getting them to the right place is slow. A small change would make a difference."
+C00861,T22,2026-03,Care,Positive,I know who to ask when something needs fixing. A small change would make a difference.
+C00862,T22,2026-03,Relationships,Positive,People here care about doing good work. We have discussed this in the huddle.
+C00863,T22,2026-06,Quality commitment,Positive,My colleagues step in when a shift gets difficult. It varies depending on who is covering.
+C00864,T22,2026-06,Quality commitment,Positive,The team meeting gave us a practical way to raise small problems.
+C00865,T22,2026-06,Quality commitment,Positive,I appreciate having a say in our scheduling arrangements. We have discussed this in the huddle.
+C00866,T22,2026-06,Resources,Concern,The schedule leaves little cover when someone calls out. It is more noticeable during peak periods.
+C00867,T22,2026-06,Resources,Concern,Finding a working workstation takes too much time at shift change. I still enjoy working with the team.
+C00868,T22,2026-06,Recognition,Concern,Small wins on the evening shift rarely get noticed. A small change would make a difference.
+C00869,T22,2026-06,Care,Positive,The recent training was useful and immediately applicable. We have discussed this in the huddle.
+C00870,T22,2026-09,Quality commitment,Positive,The handoff checklist has reduced confusion for new staff.
+C00871,T22,2026-09,Resources,Concern,The schedule leaves little cover when someone calls out. A small change would make a difference.
+C00872,T22,2026-09,Quality commitment,Positive,My colleagues step in when a shift gets difficult.
+C00873,T22,2026-09,Relationships,Positive,My colleagues step in when a shift gets difficult. It affects new starters most.
+C00874,T22,2026-09,Voice,Concern,The team sees the handoff problems but has little input into the fix. It is more noticeable during peak periods.
+C00875,T22,2026-09,Voice,Concern,The team sees the handoff problems but has little input into the fix. We have discussed this in the huddle.
+C00876,T22,2026-09,Care,Positive,My colleagues step in when a shift gets difficult. I still enjoy working with the team.
+C00877,T23,2024-12,Learning,Concern,"Cross-training would help, but there is no time in the schedule. We have discussed this in the huddle."
+C00878,T23,2024-12,Resources,Concern,Two people called out and the rest of us absorbed the load. A small change would make a difference.
+C00879,T23,2024-12,Resources,Concern,"We have the supplies, but getting them to the right place is slow. It varies depending on who is covering."
+C00880,T23,2024-12,Learning,Concern,It has been months since I could attend a learning session.
+C00881,T23,2025-03,Voice,Concern,I would speak up more if I knew the feedback would be acted on. The last few weeks have been especially busy.
+C00882,T23,2025-03,Development support,Concern,I would like a clearer path to the next role. We have discussed this in the huddle.
+C00883,T23,2025-03,Voice,Concern,Changes arrive before the team has a chance to comment.
+C00884,T23,2025-03,Learning,Concern,"Cross-training would help, but there is no time in the schedule. The last few weeks have been especially busy."
+C00885,T23,2025-06,Relationships,Positive,The recent training was useful and immediately applicable. We have discussed this in the huddle.
+C00886,T23,2025-06,Voice,Concern,Changes arrive before the team has a chance to comment. A small change would make a difference.
+C00887,T23,2025-06,Development support,Concern,I asked about development but there has not been a follow-up. There has been some improvement since spring.
+C00888,T23,2025-06,Learning,Concern,Protected learning time is the first thing cut when demand rises. The last few weeks have been especially busy.
+C00889,T23,2025-06,Learning,Concern,It has been months since I could attend a learning session. I still enjoy working with the team.
+C00890,T23,2025-09,Voice,Concern,We raise workflow ideas but rarely hear what happened to them. It is more noticeable during peak periods.
+C00891,T23,2025-09,Voice,Concern,We raise workflow ideas but rarely hear what happened to them. A small change would make a difference.
+C00892,T23,2025-09,Care,Positive,The team meeting gave us a practical way to raise small problems. I still enjoy working with the team.
+C00893,T23,2025-09,Learning,Concern,I would like more chances to learn from experienced colleagues. A small change would make a difference.
+C00894,T23,2025-09,Care,Positive,Our supervisor follows up on concerns now. It varies depending on who is covering.
+C00895,T23,2025-12,Resources,Concern,"We have the supplies, but getting them to the right place is slow. I still enjoy working with the team."
+C00896,T23,2025-12,Care,Positive,People here care about doing good work. I still enjoy working with the team.
+C00897,T23,2025-12,Resources,Concern,The schedule leaves little cover when someone calls out. It varies depending on who is covering.
+C00898,T23,2025-12,Care,Positive,The recent training was useful and immediately applicable. We have discussed this in the huddle.
+C00899,T23,2026-03,Development support,Concern,I asked about development but there has not been a follow-up.
+C00900,T23,2026-03,Development support,Concern,I would like a clearer path to the next role.
+C00901,T23,2026-03,Care,Positive,The team meeting gave us a practical way to raise small problems. It is more noticeable during peak periods.
+C00902,T23,2026-03,Learning,Concern,I would like more chances to learn from experienced colleagues. There has been some improvement since spring.
+C00903,T23,2026-03,Development support,Concern,Training gets cancelled when we are short staffed. I still enjoy working with the team.
+C00904,T23,2026-03,Learning,Concern,"Cross-training would help, but there is no time in the schedule. There has been some improvement since spring."
+C00905,T23,2026-06,Voice,Concern,We raise workflow ideas but rarely hear what happened to them. The last few weeks have been especially busy.
+C00906,T23,2026-06,Relationships,Positive,People here care about doing good work. A small change would make a difference.
+C00907,T23,2026-06,Relationships,Positive,My colleagues step in when a shift gets difficult. It varies depending on who is covering.
+C00908,T23,2026-06,Learning,Concern,It has been months since I could attend a learning session. The last few weeks have been especially busy.
+C00909,T23,2026-06,Learning,Concern,I would like more chances to learn from experienced colleagues. I still enjoy working with the team.
+C00910,T23,2026-06,Quality commitment,Positive,I appreciate having a say in our scheduling arrangements. It varies depending on who is covering.
+C00911,T23,2026-09,Resources,Concern,"We have the supplies, but getting them to the right place is slow. It is more noticeable during peak periods."
+C00912,T23,2026-09,Learning,Concern,Protected learning time is the first thing cut when demand rises. The last few weeks have been especially busy.
+C00913,T23,2026-09,Relationships,Positive,My colleagues step in when a shift gets difficult. It affects new starters most.
+C00914,T23,2026-09,Relationships,Positive,People here care about doing good work. I still enjoy working with the team.
+C00915,T23,2026-09,Care,Positive,Our supervisor follows up on concerns now. A small change would make a difference.
+C00916,T24,2024-12,Voice,Concern,I would speak up more if I knew the feedback would be acted on. It affects new starters most.
+C00917,T24,2024-12,Voice,Concern,Changes arrive before the team has a chance to comment. It affects new starters most.
+C00918,T24,2024-12,Resources,Concern,Two people called out and the rest of us absorbed the load. It affects new starters most.
+C00919,T24,2024-12,Care,Positive,I appreciate having a say in our scheduling arrangements.
+C00920,T24,2025-03,Development support,Concern,Training gets cancelled when we are short staffed. We have discussed this in the huddle.
+C00921,T24,2025-03,Development support,Concern,I would like a clearer path to the next role. There has been some improvement since spring.
+C00922,T24,2025-03,Quality commitment,Positive,My colleagues step in when a shift gets difficult. It affects new starters most.
+C00923,T24,2025-06,Voice,Concern,I would speak up more if I knew the feedback would be acted on.
+C00924,T24,2025-06,Relationships,Positive,People here care about doing good work.
+C00925,T24,2025-06,Resources,Concern,"We have the supplies, but getting them to the right place is slow. It affects new starters most."
+C00926,T24,2025-06,Resources,Concern,Two people called out and the rest of us absorbed the load. We have discussed this in the huddle.
+C00927,T24,2025-06,Relationships,Positive,I appreciate having a say in our scheduling arrangements. A small change would make a difference.
+C00928,T24,2025-06,Resources,Concern,"We have the supplies, but getting them to the right place is slow. I still enjoy working with the team."
+C00929,T24,2025-06,Quality commitment,Positive,The team meeting gave us a practical way to raise small problems. It is more noticeable during peak periods.
+C00930,T24,2025-09,Voice,Concern,The team sees the handoff problems but has little input into the fix. It is more noticeable during peak periods.
+C00931,T24,2025-09,Voice,Concern,The team sees the handoff problems but has little input into the fix. There has been some improvement since spring.
+C00932,T24,2025-09,Voice,Concern,We raise workflow ideas but rarely hear what happened to them. It varies depending on who is covering.
+C00933,T24,2025-09,Quality commitment,Positive,Our supervisor follows up on concerns now. I still enjoy working with the team.
+C00934,T24,2025-12,Relationships,Positive,The handoff checklist has reduced confusion for new staff. There has been some improvement since spring.
+C00935,T24,2025-12,Development support,Concern,I am not sure which skills would help me progress here. We have discussed this in the huddle.
+C00936,T24,2025-12,Voice,Concern,We raise workflow ideas but rarely hear what happened to them. I still enjoy working with the team.
+C00937,T24,2025-12,Development support,Concern,I would like a clearer path to the next role. A small change would make a difference.
+C00938,T24,2025-12,Relationships,Positive,Our supervisor follows up on concerns now.
+C00939,T24,2025-12,Development support,Concern,I asked about development but there has not been a follow-up.
+C00940,T24,2026-03,Quality commitment,Positive,Our supervisor follows up on concerns now. It affects new starters most.
+C00941,T24,2026-03,Care,Positive,People here care about doing good work. It affects new starters most.
+C00942,T24,2026-03,Quality commitment,Positive,The team meeting gave us a practical way to raise small problems. It varies depending on who is covering.
+C00943,T24,2026-03,Development support,Concern,I would like a clearer path to the next role. We have discussed this in the huddle.
+C00944,T24,2026-06,Voice,Concern,I would speak up more if I knew the feedback would be acted on.
+C00945,T24,2026-06,Development support,Concern,I asked about development but there has not been a follow-up. The last few weeks have been especially busy.
+C00946,T24,2026-06,Quality commitment,Positive,My colleagues step in when a shift gets difficult. The last few weeks have been especially busy.
+C00947,T24,2026-06,Development support,Concern,I am not sure which skills would help me progress here. There has been some improvement since spring.
+C00948,T24,2026-09,Voice,Concern,We raise workflow ideas but rarely hear what happened to them. It affects new starters most.
+C00949,T24,2026-09,Care,Positive,My colleagues step in when a shift gets difficult. It varies depending on who is covering.
+C00950,T24,2026-09,Quality commitment,Positive,Our supervisor follows up on concerns now. There has been some improvement since spring.
+C00951,T24,2026-09,Quality commitment,Positive,The handoff checklist has reduced confusion for new staff. The last few weeks have been especially busy.
+C00952,T24,2026-09,Voice,Concern,Changes arrive before the team has a chance to comment. It varies depending on who is covering.
+C00953,T24,2026-09,Resources,Concern,Two people called out and the rest of us absorbed the load. I still enjoy working with the team.
+C00954,T25,2024-12,Resources,Concern,"We have the supplies, but getting them to the right place is slow. It affects new starters most."
+C00955,T25,2024-12,Relationships,Positive,I appreciate having a say in our scheduling arrangements. A small change would make a difference.
+C00956,T25,2024-12,Care,Positive,Our supervisor follows up on concerns now. The last few weeks have been especially busy.
+C00957,T25,2024-12,Relationships,Positive,The handoff checklist has reduced confusion for new staff. There has been some improvement since spring.
+C00958,T25,2024-12,Relationships,Positive,My colleagues step in when a shift gets difficult. I still enjoy working with the team.
+C00959,T25,2024-12,Resources,Concern,Finding a working workstation takes too much time at shift change. A small change would make a difference.
+C00960,T25,2025-03,Development support,Concern,Training gets cancelled when we are short staffed. We have discussed this in the huddle.
+C00961,T25,2025-03,Recognition,Concern,Small wins on the evening shift rarely get noticed. There has been some improvement since spring.
+C00962,T25,2025-03,Recognition,Concern,Recognition tends to go to the same few people. It affects new starters most.
+C00963,T25,2025-03,Care,Positive,Our supervisor follows up on concerns now. We have discussed this in the huddle.
+C00964,T25,2025-03,Development support,Concern,Training gets cancelled when we are short staffed.
+C00965,T25,2025-03,Relationships,Positive,Our supervisor follows up on concerns now. There has been some improvement since spring.
+C00966,T25,2025-03,Quality commitment,Positive,People here care about doing good work. There has been some improvement since spring.
+C00967,T25,2025-06,Voice,Concern,I would speak up more if I knew the feedback would be acted on. I still enjoy working with the team.
+C00968,T25,2025-06,Voice,Concern,I would speak up more if I knew the feedback would be acted on. A small change would make a difference.
+C00969,T25,2025-06,Voice,Concern,Changes arrive before the team has a chance to comment. It varies depending on who is covering.
+C00970,T25,2025-06,Recognition,Concern,I hear when something goes wrong more often than when it goes well. It is more noticeable during peak periods.
+C00971,T25,2025-06,Recognition,Concern,The difficult shifts pass without much acknowledgement.
+C00972,T25,2025-06,Quality commitment,Positive,People here care about doing good work. I still enjoy working with the team.
+C00973,T25,2025-09,Care,Positive,I appreciate having a say in our scheduling arrangements. It affects new starters most.
+C00974,T25,2025-09,Quality commitment,Positive,People here care about doing good work. We have discussed this in the huddle.
+C00975,T25,2025-09,Development support,Concern,Training gets cancelled when we are short staffed.
+C00976,T25,2025-09,Voice,Concern,We raise workflow ideas but rarely hear what happened to them. The last few weeks have been especially busy.
+C00977,T25,2025-09,Care,Positive,The recent training was useful and immediately applicable. A small change would make a difference.
+C00978,T25,2025-09,Voice,Concern,The team sees the handoff problems but has little input into the fix. There has been some improvement since spring.
+C00979,T25,2025-09,Care,Positive,I know who to ask when something needs fixing.
+C00980,T25,2025-12,Care,Positive,I know who to ask when something needs fixing. There has been some improvement since spring.
+C00981,T25,2025-12,Development support,Concern,I would like a clearer path to the next role. A small change would make a difference.
+C00982,T25,2025-12,Recognition,Concern,Recognition tends to go to the same few people.
+C00983,T25,2025-12,Quality commitment,Positive,Our supervisor follows up on concerns now. A small change would make a difference.
+C00984,T25,2025-12,Quality commitment,Positive,The recent training was useful and immediately applicable. A small change would make a difference.
+C00985,T25,2025-12,Development support,Concern,I would like a clearer path to the next role. We have discussed this in the huddle.
+C00986,T25,2026-03,Development support,Concern,I am not sure which skills would help me progress here. We have discussed this in the huddle.
+C00987,T25,2026-03,Quality commitment,Positive,I appreciate having a say in our scheduling arrangements. It varies depending on who is covering.
+C00988,T25,2026-03,Development support,Concern,I would like a clearer path to the next role. It affects new starters most.
+C00989,T25,2026-03,Development support,Concern,I am not sure which skills would help me progress here. It affects new starters most.
+C00990,T25,2026-03,Recognition,Concern,The difficult shifts pass without much acknowledgement. A small change would make a difference.
+C00991,T25,2026-03,Relationships,Positive,People here care about doing good work. There has been some improvement since spring.
+C00992,T25,2026-03,Voice,Concern,We raise workflow ideas but rarely hear what happened to them. It is more noticeable during peak periods.
+C00993,T25,2026-06,Voice,Concern,I would speak up more if I knew the feedback would be acted on. We have discussed this in the huddle.
+C00994,T25,2026-06,Recognition,Concern,I hear when something goes wrong more often than when it goes well. It varies depending on who is covering.
+C00995,T25,2026-06,Voice,Concern,The team sees the handoff problems but has little input into the fix. It affects new starters most.
+C00996,T25,2026-09,Care,Positive,The team meeting gave us a practical way to raise small problems. We have discussed this in the huddle.
+C00997,T25,2026-09,Recognition,Concern,The difficult shifts pass without much acknowledgement. It is more noticeable during peak periods.
+C00998,T25,2026-09,Recognition,Concern,I hear when something goes wrong more often than when it goes well. It affects new starters most.
+C00999,T25,2026-09,Voice,Concern,Changes arrive before the team has a chance to comment.
+C01000,T25,2026-09,Relationships,Positive,Our supervisor follows up on concerns now. It varies depending on who is covering.
+C01001,T26,2024-12,Recognition,Concern,Recognition tends to go to the same few people. A small change would make a difference.
+C01002,T26,2024-12,Voice,Concern,Changes arrive before the team has a chance to comment. It is more noticeable during peak periods.
+C01003,T26,2024-12,Care,Positive,Our supervisor follows up on concerns now. It is more noticeable during peak periods.
+C01004,T26,2024-12,Recognition,Concern,Recognition tends to go to the same few people. We have discussed this in the huddle.
+C01005,T26,2025-03,Quality commitment,Positive,The recent training was useful and immediately applicable.
+C01006,T26,2025-03,Care,Positive,The team meeting gave us a practical way to raise small problems. We have discussed this in the huddle.
+C01007,T26,2025-03,Voice,Concern,We raise workflow ideas but rarely hear what happened to them. I still enjoy working with the team.
+C01008,T26,2025-06,Voice,Concern,The team sees the handoff problems but has little input into the fix. There has been some improvement since spring.
+C01009,T26,2025-06,Resources,Concern,"We have the supplies, but getting them to the right place is slow. We have discussed this in the huddle."
+C01010,T26,2025-06,Voice,Concern,Changes arrive before the team has a chance to comment.
+C01011,T26,2025-09,Resources,Concern,The schedule leaves little cover when someone calls out. It is more noticeable during peak periods.
+C01012,T26,2025-09,Care,Positive,The handoff checklist has reduced confusion for new staff. There has been some improvement since spring.
+C01013,T26,2025-09,Quality commitment,Positive,The team meeting gave us a practical way to raise small problems. There has been some improvement since spring.
+C01014,T26,2025-09,Voice,Concern,The team sees the handoff problems but has little input into the fix. It is more noticeable during peak periods.
+C01015,T26,2025-12,Voice,Concern,The team sees the handoff problems but has little input into the fix. A small change would make a difference.
+C01016,T26,2025-12,Relationships,Positive,I know who to ask when something needs fixing. It is more noticeable during peak periods.
+C01017,T26,2025-12,Resources,Concern,"We have the supplies, but getting them to the right place is slow. It varies depending on who is covering."
+C01018,T26,2025-12,Care,Positive,I know who to ask when something needs fixing. There has been some improvement since spring.
+C01019,T26,2025-12,Voice,Concern,The team sees the handoff problems but has little input into the fix. There has been some improvement since spring.
+C01020,T26,2025-12,Quality commitment,Positive,I know who to ask when something needs fixing. I still enjoy working with the team.
+C01021,T26,2026-03,Recognition,Concern,I hear when something goes wrong more often than when it goes well. I still enjoy working with the team.
+C01022,T26,2026-03,Voice,Concern,The team sees the handoff problems but has little input into the fix. It affects new starters most.
+C01023,T26,2026-03,Resources,Concern,"We have the supplies, but getting them to the right place is slow. The last few weeks have been especially busy."
+C01024,T26,2026-06,Quality commitment,Positive,I know who to ask when something needs fixing. There has been some improvement since spring.
+C01025,T26,2026-06,Recognition,Concern,The difficult shifts pass without much acknowledgement. The last few weeks have been especially busy.
+C01026,T26,2026-06,Quality commitment,Positive,Our supervisor follows up on concerns now. It is more noticeable during peak periods.
+C01027,T26,2026-06,Voice,Concern,I would speak up more if I knew the feedback would be acted on. It is more noticeable during peak periods.
+C01028,T26,2026-06,Recognition,Concern,Recognition tends to go to the same few people.
+C01029,T26,2026-06,Resources,Concern,Finding a working workstation takes too much time at shift change. We have discussed this in the huddle.
+C01030,T26,2026-09,Resources,Concern,Finding a working workstation takes too much time at shift change. It is more noticeable during peak periods.
+C01031,T26,2026-09,Resources,Concern,"We have the supplies, but getting them to the right place is slow. The last few weeks have been especially busy."
+C01032,T26,2026-09,Voice,Concern,We raise workflow ideas but rarely hear what happened to them.
+C01033,T26,2026-09,Recognition,Concern,Recognition tends to go to the same few people. I still enjoy working with the team.
+C01034,T26,2026-09,Resources,Concern,Finding a working workstation takes too much time at shift change.
+C01035,T27,2024-12,Voice,Concern,I would speak up more if I knew the feedback would be acted on.
+C01036,T27,2024-12,Quality commitment,Positive,My colleagues step in when a shift gets difficult. It is more noticeable during peak periods.
+C01037,T27,2024-12,Relationships,Positive,The team meeting gave us a practical way to raise small problems. It varies depending on who is covering.
+C01038,T27,2025-03,Quality commitment,Positive,My colleagues step in when a shift gets difficult. We have discussed this in the huddle.
+C01039,T27,2025-03,Development support,Concern,I asked about development but there has not been a follow-up. A small change would make a difference.
+C01040,T27,2025-03,Resources,Concern,Two people called out and the rest of us absorbed the load. It affects new starters most.
+C01041,T27,2025-03,Voice,Concern,I would speak up more if I knew the feedback would be acted on. The last few weeks have been especially busy.
+C01042,T27,2025-03,Resources,Concern,Finding a working workstation takes too much time at shift change. It varies depending on who is covering.
+C01043,T27,2025-03,Resources,Concern,The schedule leaves little cover when someone calls out. I still enjoy working with the team.
+C01044,T27,2025-03,Resources,Concern,"We have the supplies, but getting them to the right place is slow. It is more noticeable during peak periods."
+C01045,T27,2025-06,Quality commitment,Positive,I know who to ask when something needs fixing. I still enjoy working with the team.
+C01046,T27,2025-06,Voice,Concern,The team sees the handoff problems but has little input into the fix. We have discussed this in the huddle.
+C01047,T27,2025-06,Development support,Concern,I asked about development but there has not been a follow-up.
+C01048,T27,2025-06,Resources,Concern,"We have the supplies, but getting them to the right place is slow. A small change would make a difference."
+C01049,T27,2025-06,Resources,Concern,Finding a working workstation takes too much time at shift change.
+C01050,T27,2025-06,Quality commitment,Positive,The handoff checklist has reduced confusion for new staff. A small change would make a difference.
+C01051,T27,2025-09,Quality commitment,Positive,My colleagues step in when a shift gets difficult. We have discussed this in the huddle.
+C01052,T27,2025-09,Resources,Concern,The schedule leaves little cover when someone calls out. A small change would make a difference.
+C01053,T27,2025-09,Relationships,Positive,Our supervisor follows up on concerns now. A small change would make a difference.
+C01054,T27,2025-09,Quality commitment,Positive,Our supervisor follows up on concerns now. It affects new starters most.
+C01055,T27,2025-09,Resources,Concern,Two people called out and the rest of us absorbed the load.
+C01056,T27,2025-12,Relationships,Positive,I know who to ask when something needs fixing. It affects new starters most.
+C01057,T27,2025-12,Voice,Concern,I would speak up more if I knew the feedback would be acted on. It varies depending on who is covering.
+C01058,T27,2025-12,Quality commitment,Positive,The handoff checklist has reduced confusion for new staff. It varies depending on who is covering.
+C01059,T27,2025-12,Care,Positive,The team meeting gave us a practical way to raise small problems. It affects new starters most.
+C01060,T27,2025-12,Voice,Concern,We raise workflow ideas but rarely hear what happened to them. It varies depending on who is covering.
+C01061,T27,2025-12,Resources,Concern,"We have the supplies, but getting them to the right place is slow."
+C01062,T27,2025-12,Voice,Concern,We raise workflow ideas but rarely hear what happened to them. There has been some improvement since spring.
+C01063,T27,2026-03,Voice,Concern,The team sees the handoff problems but has little input into the fix. We have discussed this in the huddle.
+C01064,T27,2026-03,Quality commitment,Positive,I know who to ask when something needs fixing. It affects new starters most.
+C01065,T27,2026-03,Resources,Concern,"We have the supplies, but getting them to the right place is slow. It is more noticeable during peak periods."
+C01066,T27,2026-03,Relationships,Positive,The recent training was useful and immediately applicable. A small change would make a difference.
+C01067,T27,2026-03,Relationships,Positive,The recent training was useful and immediately applicable. There has been some improvement since spring.
+C01068,T27,2026-06,Relationships,Positive,Our supervisor follows up on concerns now. A small change would make a difference.
+C01069,T27,2026-06,Quality commitment,Positive,I know who to ask when something needs fixing. The last few weeks have been especially busy.
+C01070,T27,2026-06,Resources,Concern,Two people called out and the rest of us absorbed the load. It varies depending on who is covering.
+C01071,T27,2026-06,Development support,Concern,I asked about development but there has not been a follow-up. It is more noticeable during peak periods.
+C01072,T27,2026-09,Development support,Concern,I asked about development but there has not been a follow-up. A small change would make a difference.
+C01073,T27,2026-09,Quality commitment,Positive,The recent training was useful and immediately applicable.
+C01074,T27,2026-09,Quality commitment,Positive,The handoff checklist has reduced confusion for new staff. The last few weeks have been especially busy.
+C01075,T27,2026-09,Care,Positive,People here care about doing good work. There has been some improvement since spring.
+C01076,T27,2026-09,Voice,Concern,We raise workflow ideas but rarely hear what happened to them. The last few weeks have been especially busy.
+C01077,T28,2024-12,Resources,Concern,The schedule leaves little cover when someone calls out. The last few weeks have been especially busy.
+C01078,T28,2024-12,Learning,Concern,I would like more chances to learn from experienced colleagues.
+C01079,T28,2024-12,Development support,Concern,Training gets cancelled when we are short staffed. It is more noticeable during peak periods.
+C01080,T28,2024-12,Development support,Concern,Training gets cancelled when we are short staffed. A small change would make a difference.
+C01081,T28,2024-12,Development support,Concern,I asked about development but there has not been a follow-up. It is more noticeable during peak periods.
+C01082,T28,2024-12,Resources,Concern,The schedule leaves little cover when someone calls out. There has been some improvement since spring.
+C01083,T28,2025-03,Relationships,Positive,My colleagues step in when a shift gets difficult. It varies depending on who is covering.
+C01084,T28,2025-03,Development support,Concern,I would like a clearer path to the next role. It is more noticeable during peak periods.
+C01085,T28,2025-03,Relationships,Positive,The handoff checklist has reduced confusion for new staff. It affects new starters most.
+C01086,T28,2025-03,Relationships,Positive,I appreciate having a say in our scheduling arrangements. It varies depending on who is covering.
+C01087,T28,2025-03,Resources,Concern,Two people called out and the rest of us absorbed the load. There has been some improvement since spring.
+C01088,T28,2025-06,Quality commitment,Positive,I know who to ask when something needs fixing. It varies depending on who is covering.
+C01089,T28,2025-06,Care,Positive,The recent training was useful and immediately applicable. I still enjoy working with the team.
+C01090,T28,2025-06,Care,Positive,I know who to ask when something needs fixing. The last few weeks have been especially busy.
+C01091,T28,2025-06,Learning,Concern,Protected learning time is the first thing cut when demand rises.
+C01092,T28,2025-09,Learning,Concern,"Cross-training would help, but there is no time in the schedule. A small change would make a difference."
+C01093,T28,2025-09,Learning,Concern,Protected learning time is the first thing cut when demand rises. I still enjoy working with the team.
+C01094,T28,2025-09,Development support,Concern,Training gets cancelled when we are short staffed. It varies depending on who is covering.
+C01095,T28,2025-09,Resources,Concern,Finding a working workstation takes too much time at shift change. The last few weeks have been especially busy.
+C01096,T28,2025-09,Relationships,Positive,The handoff checklist has reduced confusion for new staff.
+C01097,T28,2025-12,Quality commitment,Positive,The recent training was useful and immediately applicable. It is more noticeable during peak periods.
+C01098,T28,2025-12,Development support,Concern,I asked about development but there has not been a follow-up. A small change would make a difference.
+C01099,T28,2025-12,Quality commitment,Positive,The recent training was useful and immediately applicable. It affects new starters most.
+C01100,T28,2026-03,Relationships,Positive,The handoff checklist has reduced confusion for new staff. A small change would make a difference.
+C01101,T28,2026-03,Learning,Concern,"Cross-training would help, but there is no time in the schedule. It affects new starters most."
+C01102,T28,2026-03,Development support,Concern,I would like a clearer path to the next role.
+C01103,T28,2026-03,Relationships,Positive,People here care about doing good work.
+C01104,T28,2026-03,Learning,Concern,I would like more chances to learn from experienced colleagues.
+C01105,T28,2026-03,Relationships,Positive,People here care about doing good work. It is more noticeable during peak periods.
+C01106,T28,2026-03,Learning,Concern,Protected learning time is the first thing cut when demand rises. I still enjoy working with the team.
+C01107,T28,2026-06,Care,Positive,The team meeting gave us a practical way to raise small problems. It varies depending on who is covering.
+C01108,T28,2026-06,Development support,Concern,Training gets cancelled when we are short staffed. It affects new starters most.
+C01109,T28,2026-06,Learning,Concern,It has been months since I could attend a learning session. I still enjoy working with the team.
+C01110,T28,2026-06,Development support,Concern,I asked about development but there has not been a follow-up.
+C01111,T28,2026-06,Relationships,Positive,The team meeting gave us a practical way to raise small problems. The last few weeks have been especially busy.
+C01112,T28,2026-06,Relationships,Positive,The recent training was useful and immediately applicable. It varies depending on who is covering.
+C01113,T28,2026-06,Learning,Concern,I would like more chances to learn from experienced colleagues. It is more noticeable during peak periods.
+C01114,T28,2026-09,Learning,Concern,It has been months since I could attend a learning session. It varies depending on who is covering.
+C01115,T28,2026-09,Development support,Concern,Training gets cancelled when we are short staffed. The last few weeks have been especially busy.
+C01116,T28,2026-09,Quality commitment,Positive,I know who to ask when something needs fixing. The last few weeks have been especially busy.
+C01117,T28,2026-09,Relationships,Positive,My colleagues step in when a shift gets difficult.
+C01118,T28,2026-09,Development support,Concern,Training gets cancelled when we are short staffed. It is more noticeable during peak periods.
+C01119,T28,2026-09,Resources,Concern,"We have the supplies, but getting them to the right place is slow. A small change would make a difference."
+C01120,T28,2026-09,Care,Positive,The handoff checklist has reduced confusion for new staff. There has been some improvement since spring.
+C01121,T29,2024-12,Development support,Concern,I am not sure which skills would help me progress here. It is more noticeable during peak periods.
+C01122,T29,2024-12,Care,Positive,The handoff checklist has reduced confusion for new staff. I still enjoy working with the team.
+C01123,T29,2024-12,Resources,Concern,Two people called out and the rest of us absorbed the load.
+C01124,T29,2024-12,Resources,Concern,"We have the supplies, but getting them to the right place is slow. A small change would make a difference."
+C01125,T29,2024-12,Quality commitment,Positive,People here care about doing good work. A small change would make a difference.
+C01126,T29,2025-03,Quality commitment,Positive,I know who to ask when something needs fixing. It is more noticeable during peak periods.
+C01127,T29,2025-03,Resources,Concern,The schedule leaves little cover when someone calls out.
+C01128,T29,2025-03,Quality commitment,Positive,The recent training was useful and immediately applicable. It affects new starters most.
+C01129,T29,2025-03,Relationships,Positive,I know who to ask when something needs fixing. I still enjoy working with the team.
+C01130,T29,2025-03,Resources,Concern,"We have the supplies, but getting them to the right place is slow. A small change would make a difference."
+C01131,T29,2025-03,Care,Positive,The handoff checklist has reduced confusion for new staff. It is more noticeable during peak periods.
+C01132,T29,2025-03,Development support,Concern,I would like a clearer path to the next role. There has been some improvement since spring.
+C01133,T29,2025-06,Development support,Concern,I asked about development but there has not been a follow-up. There has been some improvement since spring.
+C01134,T29,2025-06,Care,Positive,I know who to ask when something needs fixing. It is more noticeable during peak periods.
+C01135,T29,2025-06,Quality commitment,Positive,The handoff checklist has reduced confusion for new staff. It varies depending on who is covering.
+C01136,T29,2025-09,Recognition,Concern,Recognition tends to go to the same few people. It affects new starters most.
+C01137,T29,2025-09,Quality commitment,Positive,My colleagues step in when a shift gets difficult. The last few weeks have been especially busy.
+C01138,T29,2025-09,Relationships,Positive,People here care about doing good work. The last few weeks have been especially busy.
+C01139,T29,2025-09,Care,Positive,The recent training was useful and immediately applicable. There has been some improvement since spring.
+C01140,T29,2025-09,Recognition,Concern,Recognition tends to go to the same few people. I still enjoy working with the team.
+C01141,T29,2025-09,Recognition,Concern,I hear when something goes wrong more often than when it goes well. There has been some improvement since spring.
+C01142,T29,2025-12,Quality commitment,Positive,People here care about doing good work. A small change would make a difference.
+C01143,T29,2025-12,Relationships,Positive,The handoff checklist has reduced confusion for new staff. A small change would make a difference.
+C01144,T29,2025-12,Care,Positive,I appreciate having a say in our scheduling arrangements. It varies depending on who is covering.
+C01145,T29,2025-12,Resources,Concern,Two people called out and the rest of us absorbed the load. It affects new starters most.
+C01146,T29,2026-03,Quality commitment,Positive,I appreciate having a say in our scheduling arrangements. We have discussed this in the huddle.
+C01147,T29,2026-03,Care,Positive,People here care about doing good work.
+C01148,T29,2026-03,Care,Positive,I know who to ask when something needs fixing. The last few weeks have been especially busy.
+C01149,T29,2026-06,Quality commitment,Positive,The team meeting gave us a practical way to raise small problems. It affects new starters most.
+C01150,T29,2026-06,Relationships,Positive,Our supervisor follows up on concerns now. It varies depending on who is covering.
+C01151,T29,2026-06,Care,Positive,I appreciate having a say in our scheduling arrangements. It varies depending on who is covering.
+C01152,T29,2026-09,Recognition,Concern,The difficult shifts pass without much acknowledgement. There has been some improvement since spring.
+C01153,T29,2026-09,Care,Positive,I know who to ask when something needs fixing. We have discussed this in the huddle.
+C01154,T29,2026-09,Development support,Concern,I would like a clearer path to the next role. It varies depending on who is covering.
+C01155,T29,2026-09,Relationships,Positive,People here care about doing good work. A small change would make a difference.
+C01156,T30,2024-12,Relationships,Positive,My colleagues step in when a shift gets difficult. The last few weeks have been especially busy.
+C01157,T30,2024-12,Resources,Concern,Two people called out and the rest of us absorbed the load. It affects new starters most.
+C01158,T30,2024-12,Resources,Concern,The schedule leaves little cover when someone calls out. The last few weeks have been especially busy.
+C01159,T30,2024-12,Care,Positive,My colleagues step in when a shift gets difficult. I still enjoy working with the team.
+C01160,T30,2024-12,Recognition,Concern,I hear when something goes wrong more often than when it goes well. There has been some improvement since spring.
+C01161,T30,2024-12,Quality commitment,Positive,People here care about doing good work. A small change would make a difference.
+C01162,T30,2025-03,Development support,Concern,I asked about development but there has not been a follow-up. It is more noticeable during peak periods.
+C01163,T30,2025-03,Recognition,Concern,Recognition tends to go to the same few people. It affects new starters most.
+C01164,T30,2025-03,Development support,Concern,I asked about development but there has not been a follow-up. A small change would make a difference.
+C01165,T30,2025-03,Care,Positive,The team meeting gave us a practical way to raise small problems. I still enjoy working with the team.
+C01166,T30,2025-03,Care,Positive,I appreciate having a say in our scheduling arrangements. It is more noticeable during peak periods.
+C01167,T30,2025-03,Recognition,Concern,I hear when something goes wrong more often than when it goes well. It is more noticeable during peak periods.
+C01168,T30,2025-06,Development support,Concern,I would like a clearer path to the next role. It varies depending on who is covering.
+C01169,T30,2025-06,Quality commitment,Positive,The recent training was useful and immediately applicable. There has been some improvement since spring.
+C01170,T30,2025-06,Learning,Concern,Protected learning time is the first thing cut when demand rises. A small change would make a difference.
+C01171,T30,2025-06,Relationships,Positive,I know who to ask when something needs fixing. The last few weeks have been especially busy.
+C01172,T30,2025-06,Development support,Concern,I am not sure which skills would help me progress here.
+C01173,T30,2025-09,Development support,Concern,I am not sure which skills would help me progress here. The last few weeks have been especially busy.
+C01174,T30,2025-09,Learning,Concern,I would like more chances to learn from experienced colleagues.
+C01175,T30,2025-09,Quality commitment,Positive,People here care about doing good work. It affects new starters most.
+C01176,T30,2025-09,Quality commitment,Positive,The handoff checklist has reduced confusion for new staff. A small change would make a difference.
+C01177,T30,2025-09,Recognition,Concern,The difficult shifts pass without much acknowledgement. I still enjoy working with the team.
+C01178,T30,2025-09,Relationships,Positive,I know who to ask when something needs fixing. We have discussed this in the huddle.
+C01179,T30,2025-09,Recognition,Concern,Small wins on the evening shift rarely get noticed. We have discussed this in the huddle.
+C01180,T30,2025-12,Relationships,Positive,Our supervisor follows up on concerns now. The last few weeks have been especially busy.
+C01181,T30,2025-12,Development support,Concern,I asked about development but there has not been a follow-up. We have discussed this in the huddle.
+C01182,T30,2025-12,Development support,Concern,I am not sure which skills would help me progress here. I still enjoy working with the team.
+C01183,T30,2025-12,Relationships,Positive,The recent training was useful and immediately applicable. We have discussed this in the huddle.
+C01184,T30,2026-03,Recognition,Concern,I hear when something goes wrong more often than when it goes well. We have discussed this in the huddle.
+C01185,T30,2026-03,Learning,Concern,I would like more chances to learn from experienced colleagues. It is more noticeable during peak periods.
+C01186,T30,2026-03,Learning,Concern,I would like more chances to learn from experienced colleagues. We have discussed this in the huddle.
+C01187,T30,2026-06,Recognition,Concern,The difficult shifts pass without much acknowledgement. It affects new starters most.
+C01188,T30,2026-06,Quality commitment,Positive,I appreciate having a say in our scheduling arrangements. It is more noticeable during peak periods.
+C01189,T30,2026-06,Learning,Concern,It has been months since I could attend a learning session. I still enjoy working with the team.
+C01190,T30,2026-06,Relationships,Positive,I know who to ask when something needs fixing.
+C01191,T30,2026-06,Learning,Concern,"Cross-training would help, but there is no time in the schedule."
+C01192,T30,2026-06,Quality commitment,Positive,People here care about doing good work. It varies depending on who is covering.
+C01193,T30,2026-09,Recognition,Concern,Small wins on the evening shift rarely get noticed. The last few weeks have been especially busy.
+C01194,T30,2026-09,Recognition,Concern,The difficult shifts pass without much acknowledgement. We have discussed this in the huddle.
+C01195,T30,2026-09,Learning,Concern,I would like more chances to learn from experienced colleagues. There has been some improvement since spring.
+C01196,T31,2024-12,Quality commitment,Positive,I appreciate having a say in our scheduling arrangements. It is more noticeable during peak periods.
+C01197,T31,2024-12,Resources,Concern,The schedule leaves little cover when someone calls out. I still enjoy working with the team.
+C01198,T31,2024-12,Development support,Concern,I asked about development but there has not been a follow-up. The last few weeks have been especially busy.
+C01199,T31,2024-12,Relationships,Positive,I know who to ask when something needs fixing. It varies depending on who is covering.
+C01200,T31,2024-12,Resources,Concern,"We have the supplies, but getting them to the right place is slow. It is more noticeable during peak periods."
+C01201,T31,2025-03,Learning,Concern,Protected learning time is the first thing cut when demand rises. A small change would make a difference.
+C01202,T31,2025-03,Care,Positive,The recent training was useful and immediately applicable. It affects new starters most.
+C01203,T31,2025-03,Resources,Concern,Finding a working workstation takes too much time at shift change. It is more noticeable during peak periods.
+C01204,T31,2025-03,Learning,Concern,Protected learning time is the first thing cut when demand rises. It affects new starters most.
+C01205,T31,2025-03,Resources,Concern,Finding a working workstation takes too much time at shift change. The last few weeks have been especially busy.
+C01206,T31,2025-06,Quality commitment,Positive,Our supervisor follows up on concerns now. It varies depending on who is covering.
+C01207,T31,2025-06,Learning,Concern,It has been months since I could attend a learning session. We have discussed this in the huddle.
+C01208,T31,2025-06,Learning,Concern,"Cross-training would help, but there is no time in the schedule. We have discussed this in the huddle."
+C01209,T31,2025-06,Development support,Concern,Training gets cancelled when we are short staffed. It varies depending on who is covering.
+C01210,T31,2025-06,Quality commitment,Positive,I know who to ask when something needs fixing. It varies depending on who is covering.
+C01211,T31,2025-06,Learning,Concern,"Cross-training would help, but there is no time in the schedule. We have discussed this in the huddle."
+C01212,T31,2025-09,Quality commitment,Positive,My colleagues step in when a shift gets difficult. It is more noticeable during peak periods.
+C01213,T31,2025-09,Relationships,Positive,I appreciate having a say in our scheduling arrangements. The last few weeks have been especially busy.
+C01214,T31,2025-09,Care,Positive,I appreciate having a say in our scheduling arrangements. It is more noticeable during peak periods.
+C01215,T31,2025-09,Quality commitment,Positive,Our supervisor follows up on concerns now. It affects new starters most.
+C01216,T31,2025-09,Care,Positive,I appreciate having a say in our scheduling arrangements.
+C01217,T31,2025-12,Care,Positive,The team meeting gave us a practical way to raise small problems. It affects new starters most.
+C01218,T31,2025-12,Care,Positive,People here care about doing good work. It affects new starters most.
+C01219,T31,2025-12,Resources,Concern,Finding a working workstation takes too much time at shift change.
+C01220,T31,2025-12,Quality commitment,Positive,The recent training was useful and immediately applicable.
+C01221,T31,2025-12,Quality commitment,Positive,People here care about doing good work.
+C01222,T31,2025-12,Quality commitment,Positive,I appreciate having a say in our scheduling arrangements.
+C01223,T31,2025-12,Care,Positive,People here care about doing good work. I still enjoy working with the team.
+C01224,T31,2026-03,Quality commitment,Positive,My colleagues step in when a shift gets difficult. The last few weeks have been especially busy.
+C01225,T31,2026-03,Development support,Concern,I would like a clearer path to the next role. The last few weeks have been especially busy.
+C01226,T31,2026-03,Care,Positive,I appreciate having a say in our scheduling arrangements. There has been some improvement since spring.
+C01227,T31,2026-03,Care,Positive,People here care about doing good work. I still enjoy working with the team.
+C01228,T31,2026-03,Relationships,Positive,I appreciate having a say in our scheduling arrangements. There has been some improvement since spring.
+C01229,T31,2026-03,Development support,Concern,I asked about development but there has not been a follow-up. There has been some improvement since spring.
+C01230,T31,2026-03,Resources,Concern,Two people called out and the rest of us absorbed the load. It is more noticeable during peak periods.
+C01231,T31,2026-06,Relationships,Positive,The team meeting gave us a practical way to raise small problems. We have discussed this in the huddle.
+C01232,T31,2026-06,Resources,Concern,The schedule leaves little cover when someone calls out.
+C01233,T31,2026-06,Learning,Concern,It has been months since I could attend a learning session. It affects new starters most.
+C01234,T31,2026-06,Development support,Concern,I would like a clearer path to the next role. It varies depending on who is covering.
+C01235,T31,2026-06,Relationships,Positive,I know who to ask when something needs fixing. I still enjoy working with the team.
+C01236,T31,2026-06,Relationships,Positive,My colleagues step in when a shift gets difficult. The last few weeks have been especially busy.
+C01237,T31,2026-06,Care,Positive,The recent training was useful and immediately applicable. The last few weeks have been especially busy.
+C01238,T31,2026-09,Resources,Concern,"We have the supplies, but getting them to the right place is slow. We have discussed this in the huddle."
+C01239,T31,2026-09,Quality commitment,Positive,Our supervisor follows up on concerns now. It is more noticeable during peak periods.
+C01240,T31,2026-09,Quality commitment,Positive,The recent training was useful and immediately applicable. A small change would make a difference.
+C01241,T32,2024-12,Voice,Concern,Changes arrive before the team has a chance to comment.
+C01242,T32,2024-12,Resources,Concern,Two people called out and the rest of us absorbed the load. It affects new starters most.
+C01243,T32,2024-12,Recognition,Concern,I hear when something goes wrong more often than when it goes well. The last few weeks have been especially busy.
+C01244,T32,2024-12,Voice,Concern,We raise workflow ideas but rarely hear what happened to them. The last few weeks have been especially busy.
+C01245,T32,2025-03,Resources,Concern,"We have the supplies, but getting them to the right place is slow. We have discussed this in the huddle."
+C01246,T32,2025-03,Resources,Concern,The schedule leaves little cover when someone calls out. There has been some improvement since spring.
+C01247,T32,2025-03,Resources,Concern,The schedule leaves little cover when someone calls out. It affects new starters most.
+C01248,T32,2025-03,Care,Positive,The handoff checklist has reduced confusion for new staff.
+C01249,T32,2025-03,Quality commitment,Positive,I appreciate having a say in our scheduling arrangements. The last few weeks have been especially busy.
+C01250,T32,2025-03,Quality commitment,Positive,The team meeting gave us a practical way to raise small problems. It is more noticeable during peak periods.
+C01251,T32,2025-06,Care,Positive,I appreciate having a say in our scheduling arrangements. We have discussed this in the huddle.
+C01252,T32,2025-06,Recognition,Concern,I hear when something goes wrong more often than when it goes well.
+C01253,T32,2025-06,Quality commitment,Positive,Our supervisor follows up on concerns now. It varies depending on who is covering.
+C01254,T32,2025-06,Resources,Concern,The schedule leaves little cover when someone calls out. It affects new starters most.
+C01255,T32,2025-06,Care,Positive,I know who to ask when something needs fixing. We have discussed this in the huddle.
+C01256,T32,2025-06,Recognition,Concern,Small wins on the evening shift rarely get noticed. I still enjoy working with the team.
+C01257,T32,2025-06,Voice,Concern,I would speak up more if I knew the feedback would be acted on. I still enjoy working with the team.
+C01258,T32,2025-09,Resources,Concern,"We have the supplies, but getting them to the right place is slow. A small change would make a difference."
+C01259,T32,2025-09,Recognition,Concern,Small wins on the evening shift rarely get noticed.
+C01260,T32,2025-09,Resources,Concern,Finding a working workstation takes too much time at shift change. A small change would make a difference.
+C01261,T32,2025-09,Resources,Concern,Finding a working workstation takes too much time at shift change. It affects new starters most.
+C01262,T32,2025-12,Quality commitment,Positive,The team meeting gave us a practical way to raise small problems. I still enjoy working with the team.
+C01263,T32,2025-12,Quality commitment,Positive,Our supervisor follows up on concerns now. It is more noticeable during peak periods.
+C01264,T32,2025-12,Recognition,Concern,Small wins on the evening shift rarely get noticed. There has been some improvement since spring.
+C01265,T32,2025-12,Recognition,Concern,Small wins on the evening shift rarely get noticed. It varies depending on who is covering.
+C01266,T32,2026-03,Resources,Concern,Two people called out and the rest of us absorbed the load. We have discussed this in the huddle.
+C01267,T32,2026-03,Relationships,Positive,The team meeting gave us a practical way to raise small problems. A small change would make a difference.
+C01268,T32,2026-03,Quality commitment,Positive,Our supervisor follows up on concerns now.
+C01269,T32,2026-03,Resources,Concern,Finding a working workstation takes too much time at shift change. It affects new starters most.
+C01270,T32,2026-03,Recognition,Concern,Small wins on the evening shift rarely get noticed. It affects new starters most.
+C01271,T32,2026-06,Resources,Concern,"We have the supplies, but getting them to the right place is slow. It is more noticeable during peak periods."
+C01272,T32,2026-06,Recognition,Concern,Recognition tends to go to the same few people.
+C01273,T32,2026-06,Voice,Concern,Changes arrive before the team has a chance to comment. We have discussed this in the huddle.
+C01274,T32,2026-06,Relationships,Positive,The team meeting gave us a practical way to raise small problems. I still enjoy working with the team.
+C01275,T32,2026-09,Recognition,Concern,Recognition tends to go to the same few people. I still enjoy working with the team.
+C01276,T32,2026-09,Quality commitment,Positive,The team meeting gave us a practical way to raise small problems.
+C01277,T32,2026-09,Voice,Concern,We raise workflow ideas but rarely hear what happened to them. The last few weeks have been especially busy.
+C01278,T32,2026-09,Voice,Concern,Changes arrive before the team has a chance to comment. It is more noticeable during peak periods.
+C01279,T32,2026-09,Resources,Concern,Finding a working workstation takes too much time at shift change.
+C01280,T32,2026-09,Relationships,Positive,The handoff checklist has reduced confusion for new staff.
+C01281,T33,2024-12,Voice,Concern,The team sees the handoff problems but has little input into the fix.
+C01282,T33,2024-12,Recognition,Concern,I hear when something goes wrong more often than when it goes well. It affects new starters most.
+C01283,T33,2024-12,Recognition,Concern,Recognition tends to go to the same few people. A small change would make a difference.
+C01284,T33,2024-12,Recognition,Concern,Recognition tends to go to the same few people. It affects new starters most.
+C01285,T33,2024-12,Relationships,Positive,I appreciate having a say in our scheduling arrangements. There has been some improvement since spring.
+C01286,T33,2024-12,Voice,Concern,The team sees the handoff problems but has little input into the fix. It is more noticeable during peak periods.
+C01287,T33,2025-03,Voice,Concern,The team sees the handoff problems but has little input into the fix. It varies depending on who is covering.
+C01288,T33,2025-03,Voice,Concern,The team sees the handoff problems but has little input into the fix. It affects new starters most.
+C01289,T33,2025-03,Recognition,Concern,The difficult shifts pass without much acknowledgement. I still enjoy working with the team.
+C01290,T33,2025-03,Voice,Concern,The team sees the handoff problems but has little input into the fix. The last few weeks have been especially busy.
+C01291,T33,2025-06,Recognition,Concern,The difficult shifts pass without much acknowledgement. A small change would make a difference.
+C01292,T33,2025-06,Relationships,Positive,I know who to ask when something needs fixing. A small change would make a difference.
+C01293,T33,2025-06,Development support,Concern,I would like a clearer path to the next role. We have discussed this in the huddle.
+C01294,T33,2025-06,Voice,Concern,I would speak up more if I knew the feedback would be acted on. I still enjoy working with the team.
+C01295,T33,2025-06,Voice,Concern,I would speak up more if I knew the feedback would be acted on. We have discussed this in the huddle.
+C01296,T33,2025-09,Relationships,Positive,My colleagues step in when a shift gets difficult. The last few weeks have been especially busy.
+C01297,T33,2025-09,Development support,Concern,I asked about development but there has not been a follow-up. A small change would make a difference.
+C01298,T33,2025-09,Development support,Concern,Training gets cancelled when we are short staffed. There has been some improvement since spring.
+C01299,T33,2025-12,Recognition,Concern,Small wins on the evening shift rarely get noticed. We have discussed this in the huddle.
+C01300,T33,2025-12,Quality commitment,Positive,My colleagues step in when a shift gets difficult. It affects new starters most.
+C01301,T33,2025-12,Quality commitment,Positive,My colleagues step in when a shift gets difficult. We have discussed this in the huddle.
+C01302,T33,2025-12,Relationships,Positive,I know who to ask when something needs fixing. The last few weeks have been especially busy.
+C01303,T33,2025-12,Relationships,Positive,I appreciate having a say in our scheduling arrangements.
+C01304,T33,2025-12,Relationships,Positive,I appreciate having a say in our scheduling arrangements.
+C01305,T33,2025-12,Recognition,Concern,Recognition tends to go to the same few people.
+C01306,T33,2026-03,Development support,Concern,I would like a clearer path to the next role. There has been some improvement since spring.
+C01307,T33,2026-03,Care,Positive,My colleagues step in when a shift gets difficult. We have discussed this in the huddle.
+C01308,T33,2026-03,Development support,Concern,I would like a clearer path to the next role. The last few weeks have been especially busy.
+C01309,T33,2026-03,Voice,Concern,I would speak up more if I knew the feedback would be acted on. A small change would make a difference.
+C01310,T33,2026-06,Development support,Concern,I asked about development but there has not been a follow-up. There has been some improvement since spring.
+C01311,T33,2026-06,Relationships,Positive,The handoff checklist has reduced confusion for new staff. A small change would make a difference.
+C01312,T33,2026-06,Quality commitment,Positive,The handoff checklist has reduced confusion for new staff. It varies depending on who is covering.
+C01313,T33,2026-06,Voice,Concern,Changes arrive before the team has a chance to comment. It varies depending on who is covering.
+C01314,T33,2026-06,Recognition,Concern,Small wins on the evening shift rarely get noticed. It is more noticeable during peak periods.
+C01315,T33,2026-06,Voice,Concern,Changes arrive before the team has a chance to comment. It varies depending on who is covering.
+C01316,T33,2026-06,Care,Positive,People here care about doing good work. The last few weeks have been especially busy.
+C01317,T33,2026-09,Recognition,Concern,Small wins on the evening shift rarely get noticed.
+C01318,T33,2026-09,Quality commitment,Positive,The recent training was useful and immediately applicable. The last few weeks have been especially busy.
+C01319,T33,2026-09,Recognition,Concern,The difficult shifts pass without much acknowledgement. It affects new starters most.
+C01320,T33,2026-09,Quality commitment,Positive,The handoff checklist has reduced confusion for new staff. It is more noticeable during peak periods.
+C01321,T33,2026-09,Relationships,Positive,The recent training was useful and immediately applicable. We have discussed this in the huddle.
+C01322,T34,2024-12,Resources,Concern,"We have the supplies, but getting them to the right place is slow. The last few weeks have been especially busy."
+C01323,T34,2024-12,Relationships,Positive,Our supervisor follows up on concerns now. A small change would make a difference.
+C01324,T34,2024-12,Resources,Concern,Finding a working workstation takes too much time at shift change. It varies depending on who is covering.
+C01325,T34,2024-12,Quality commitment,Positive,The handoff checklist has reduced confusion for new staff.
+C01326,T34,2024-12,Resources,Concern,"We have the supplies, but getting them to the right place is slow. The last few weeks have been especially busy."
+C01327,T34,2024-12,Care,Positive,People here care about doing good work. I still enjoy working with the team.
+C01328,T34,2024-12,Quality commitment,Positive,My colleagues step in when a shift gets difficult. It affects new starters most.
+C01329,T34,2025-03,Resources,Concern,Finding a working workstation takes too much time at shift change. There has been some improvement since spring.
+C01330,T34,2025-03,Development support,Concern,I would like a clearer path to the next role.
+C01331,T34,2025-03,Quality commitment,Positive,The team meeting gave us a practical way to raise small problems. It affects new starters most.
+C01332,T34,2025-06,Quality commitment,Positive,My colleagues step in when a shift gets difficult. I still enjoy working with the team.
+C01333,T34,2025-06,Resources,Concern,Finding a working workstation takes too much time at shift change. It affects new starters most.
+C01334,T34,2025-06,Development support,Concern,I am not sure which skills would help me progress here. There has been some improvement since spring.
+C01335,T34,2025-06,Recognition,Concern,The difficult shifts pass without much acknowledgement. A small change would make a difference.
+C01336,T34,2025-06,Resources,Concern,Finding a working workstation takes too much time at shift change. It affects new starters most.
+C01337,T34,2025-06,Resources,Concern,Two people called out and the rest of us absorbed the load. The last few weeks have been especially busy.
+C01338,T34,2025-09,Care,Positive,I know who to ask when something needs fixing. It affects new starters most.
+C01339,T34,2025-09,Development support,Concern,I am not sure which skills would help me progress here. We have discussed this in the huddle.
+C01340,T34,2025-09,Care,Positive,The handoff checklist has reduced confusion for new staff. The last few weeks have been especially busy.
+C01341,T34,2025-09,Recognition,Concern,Small wins on the evening shift rarely get noticed. It is more noticeable during peak periods.
+C01342,T34,2025-09,Resources,Concern,Two people called out and the rest of us absorbed the load. The last few weeks have been especially busy.
+C01343,T34,2025-09,Resources,Concern,"We have the supplies, but getting them to the right place is slow. It varies depending on who is covering."
+C01344,T34,2025-09,Development support,Concern,I would like a clearer path to the next role. A small change would make a difference.
+C01345,T34,2025-12,Care,Positive,I know who to ask when something needs fixing. A small change would make a difference.
+C01346,T34,2025-12,Development support,Concern,I am not sure which skills would help me progress here. It affects new starters most.
+C01347,T34,2025-12,Recognition,Concern,Small wins on the evening shift rarely get noticed. There has been some improvement since spring.
+C01348,T34,2025-12,Quality commitment,Positive,I appreciate having a say in our scheduling arrangements. It affects new starters most.
+C01349,T34,2025-12,Recognition,Concern,The difficult shifts pass without much acknowledgement. There has been some improvement since spring.
+C01350,T34,2026-03,Resources,Concern,Two people called out and the rest of us absorbed the load.
+C01351,T34,2026-03,Quality commitment,Positive,I know who to ask when something needs fixing. The last few weeks have been especially busy.
+C01352,T34,2026-03,Recognition,Concern,The difficult shifts pass without much acknowledgement. It varies depending on who is covering.
+C01353,T34,2026-06,Quality commitment,Positive,People here care about doing good work. It is more noticeable during peak periods.
+C01354,T34,2026-06,Development support,Concern,I am not sure which skills would help me progress here. It varies depending on who is covering.
+C01355,T34,2026-06,Quality commitment,Positive,The handoff checklist has reduced confusion for new staff. It is more noticeable during peak periods.
+C01356,T34,2026-06,Development support,Concern,I asked about development but there has not been a follow-up. The last few weeks have been especially busy.
+C01357,T34,2026-06,Recognition,Concern,I hear when something goes wrong more often than when it goes well. It affects new starters most.
+C01358,T34,2026-09,Relationships,Positive,I appreciate having a say in our scheduling arrangements. It affects new starters most.
+C01359,T34,2026-09,Quality commitment,Positive,Our supervisor follows up on concerns now. It is more noticeable during peak periods.
+C01360,T34,2026-09,Resources,Concern,Finding a working workstation takes too much time at shift change. A small change would make a difference.
+C01361,T34,2026-09,Development support,Concern,I asked about development but there has not been a follow-up. It varies depending on who is covering.
+C01362,T34,2026-09,Recognition,Concern,Small wins on the evening shift rarely get noticed. It varies depending on who is covering.
+C01363,T34,2026-09,Quality commitment,Positive,The handoff checklist has reduced confusion for new staff.
+C01364,T34,2026-09,Development support,Concern,I would like a clearer path to the next role. The last few weeks have been especially busy.
+C01365,T35,2024-12,Learning,Concern,It has been months since I could attend a learning session. There has been some improvement since spring.
+C01366,T35,2024-12,Resources,Concern,The schedule leaves little cover when someone calls out. A small change would make a difference.
+C01367,T35,2024-12,Learning,Concern,I would like more chances to learn from experienced colleagues. It affects new starters most.
+C01368,T35,2024-12,Resources,Concern,The schedule leaves little cover when someone calls out. It affects new starters most.
+C01369,T35,2024-12,Resources,Concern,Two people called out and the rest of us absorbed the load. It affects new starters most.
+C01370,T35,2025-03,Learning,Concern,It has been months since I could attend a learning session. It varies depending on who is covering.
+C01371,T35,2025-03,Relationships,Positive,I appreciate having a say in our scheduling arrangements. I still enjoy working with the team.
+C01372,T35,2025-03,Recognition,Concern,The difficult shifts pass without much acknowledgement. It affects new starters most.
+C01373,T35,2025-06,Recognition,Concern,I hear when something goes wrong more often than when it goes well. We have discussed this in the huddle.
+C01374,T35,2025-06,Care,Positive,I appreciate having a say in our scheduling arrangements. It affects new starters most.
+C01375,T35,2025-06,Recognition,Concern,Recognition tends to go to the same few people. A small change would make a difference.
+C01376,T35,2025-09,Resources,Concern,The schedule leaves little cover when someone calls out. A small change would make a difference.
+C01377,T35,2025-09,Quality commitment,Positive,My colleagues step in when a shift gets difficult. It varies depending on who is covering.
+C01378,T35,2025-09,Development support,Concern,I would like a clearer path to the next role. It is more noticeable during peak periods.
+C01379,T35,2025-12,Care,Positive,Our supervisor follows up on concerns now. A small change would make a difference.
+C01380,T35,2025-12,Relationships,Positive,My colleagues step in when a shift gets difficult. It affects new starters most.
+C01381,T35,2025-12,Relationships,Positive,The team meeting gave us a practical way to raise small problems. It is more noticeable during peak periods.
+C01382,T35,2025-12,Relationships,Positive,Our supervisor follows up on concerns now. A small change would make a difference.
+C01383,T35,2025-12,Care,Positive,I appreciate having a say in our scheduling arrangements. It affects new starters most.
+C01384,T35,2025-12,Quality commitment,Positive,The handoff checklist has reduced confusion for new staff. It varies depending on who is covering.
+C01385,T35,2025-12,Learning,Concern,"Cross-training would help, but there is no time in the schedule."
+C01386,T35,2026-03,Learning,Concern,It has been months since I could attend a learning session. It varies depending on who is covering.
+C01387,T35,2026-03,Care,Positive,I know who to ask when something needs fixing. It is more noticeable during peak periods.
+C01388,T35,2026-03,Resources,Concern,Finding a working workstation takes too much time at shift change. It is more noticeable during peak periods.
+C01389,T35,2026-03,Development support,Concern,Training gets cancelled when we are short staffed.
+C01390,T35,2026-03,Learning,Concern,"Cross-training would help, but there is no time in the schedule."
+C01391,T35,2026-03,Resources,Concern,"We have the supplies, but getting them to the right place is slow. It varies depending on who is covering."
+C01392,T35,2026-06,Resources,Concern,The schedule leaves little cover when someone calls out. There has been some improvement since spring.
+C01393,T35,2026-06,Relationships,Positive,People here care about doing good work. There has been some improvement since spring.
+C01394,T35,2026-06,Learning,Concern,It has been months since I could attend a learning session. We have discussed this in the huddle.
+C01395,T35,2026-06,Quality commitment,Positive,Our supervisor follows up on concerns now.
+C01396,T35,2026-06,Learning,Concern,"Cross-training would help, but there is no time in the schedule. A small change would make a difference."
+C01397,T35,2026-06,Development support,Concern,Training gets cancelled when we are short staffed. It varies depending on who is covering.
+C01398,T35,2026-06,Development support,Concern,I am not sure which skills would help me progress here. There has been some improvement since spring.
+C01399,T35,2026-09,Care,Positive,I appreciate having a say in our scheduling arrangements. It affects new starters most.
+C01400,T35,2026-09,Care,Positive,The handoff checklist has reduced confusion for new staff. It varies depending on who is covering.
+C01401,T35,2026-09,Learning,Concern,Protected learning time is the first thing cut when demand rises. It affects new starters most.
+C01402,T36,2024-12,Quality commitment,Positive,Our supervisor follows up on concerns now. It is more noticeable during peak periods.
+C01403,T36,2024-12,Quality commitment,Positive,The team meeting gave us a practical way to raise small problems. A small change would make a difference.
+C01404,T36,2024-12,Learning,Concern,"Cross-training would help, but there is no time in the schedule. A small change would make a difference."
+C01405,T36,2025-03,Relationships,Positive,Our supervisor follows up on concerns now. It affects new starters most.
+C01406,T36,2025-03,Learning,Concern,I would like more chances to learn from experienced colleagues.
+C01407,T36,2025-03,Care,Positive,The recent training was useful and immediately applicable. It is more noticeable during peak periods.
+C01408,T36,2025-03,Development support,Concern,I would like a clearer path to the next role. There has been some improvement since spring.
+C01409,T36,2025-03,Quality commitment,Positive,I know who to ask when something needs fixing. It affects new starters most.
+C01410,T36,2025-03,Relationships,Positive,People here care about doing good work. The last few weeks have been especially busy.
+C01411,T36,2025-03,Care,Positive,The recent training was useful and immediately applicable. There has been some improvement since spring.
+C01412,T36,2025-06,Learning,Concern,Protected learning time is the first thing cut when demand rises. I still enjoy working with the team.
+C01413,T36,2025-06,Development support,Concern,Training gets cancelled when we are short staffed. A small change would make a difference.
+C01414,T36,2025-06,Recognition,Concern,Small wins on the evening shift rarely get noticed. It varies depending on who is covering.
+C01415,T36,2025-06,Recognition,Concern,Recognition tends to go to the same few people. I still enjoy working with the team.
+C01416,T36,2025-06,Relationships,Positive,I appreciate having a say in our scheduling arrangements. It is more noticeable during peak periods.
+C01417,T36,2025-06,Development support,Concern,I am not sure which skills would help me progress here. We have discussed this in the huddle.
+C01418,T36,2025-06,Learning,Concern,I would like more chances to learn from experienced colleagues. A small change would make a difference.
+C01419,T36,2025-09,Recognition,Concern,The difficult shifts pass without much acknowledgement. A small change would make a difference.
+C01420,T36,2025-09,Quality commitment,Positive,The team meeting gave us a practical way to raise small problems. It is more noticeable during peak periods.
+C01421,T36,2025-09,Development support,Concern,I am not sure which skills would help me progress here. We have discussed this in the huddle.
+C01422,T36,2025-09,Learning,Concern,"Cross-training would help, but there is no time in the schedule. I still enjoy working with the team."
+C01423,T36,2025-09,Care,Positive,People here care about doing good work.
+C01424,T36,2025-09,Relationships,Positive,My colleagues step in when a shift gets difficult. There has been some improvement since spring.
+C01425,T36,2025-09,Care,Positive,Our supervisor follows up on concerns now.
+C01426,T36,2025-12,Recognition,Concern,The difficult shifts pass without much acknowledgement. It is more noticeable during peak periods.
+C01427,T36,2025-12,Learning,Concern,I would like more chances to learn from experienced colleagues. We have discussed this in the huddle.
+C01428,T36,2025-12,Development support,Concern,I am not sure which skills would help me progress here. We have discussed this in the huddle.
+C01429,T36,2025-12,Relationships,Positive,The recent training was useful and immediately applicable. It is more noticeable during peak periods.
+C01430,T36,2026-03,Learning,Concern,Protected learning time is the first thing cut when demand rises. We have discussed this in the huddle.
+C01431,T36,2026-03,Recognition,Concern,Recognition tends to go to the same few people. A small change would make a difference.
+C01432,T36,2026-03,Recognition,Concern,I hear when something goes wrong more often than when it goes well.
+C01433,T36,2026-03,Learning,Concern,"Cross-training would help, but there is no time in the schedule. A small change would make a difference."
+C01434,T36,2026-03,Development support,Concern,Training gets cancelled when we are short staffed. I still enjoy working with the team.
+C01435,T36,2026-03,Quality commitment,Positive,The recent training was useful and immediately applicable. It affects new starters most.
+C01436,T36,2026-03,Development support,Concern,I asked about development but there has not been a follow-up. A small change would make a difference.
+C01437,T36,2026-06,Recognition,Concern,Recognition tends to go to the same few people. It affects new starters most.
+C01438,T36,2026-06,Learning,Concern,Protected learning time is the first thing cut when demand rises. It is more noticeable during peak periods.
+C01439,T36,2026-06,Care,Positive,I know who to ask when something needs fixing. We have discussed this in the huddle.
+C01440,T36,2026-09,Development support,Concern,I asked about development but there has not been a follow-up.
+C01441,T36,2026-09,Recognition,Concern,Small wins on the evening shift rarely get noticed. A small change would make a difference.
+C01442,T36,2026-09,Recognition,Concern,The difficult shifts pass without much acknowledgement. It is more noticeable during peak periods.
+C01443,T36,2026-09,Relationships,Positive,I appreciate having a say in our scheduling arrangements. A small change would make a difference.
+C01444,T36,2026-09,Quality commitment,Positive,The team meeting gave us a practical way to raise small problems. It is more noticeable during peak periods.
+C01445,T36,2026-09,Learning,Concern,"Cross-training would help, but there is no time in the schedule. The last few weeks have been especially busy."
+C01446,T37,2026-09,Resources,Concern,"We have the supplies, but getting them to the right place is slow. It is more noticeable during peak periods."
+C01447,T37,2026-09,Care,Positive,People here care about doing good work. There has been some improvement since spring.
+C01448,T37,2026-09,Relationships,Positive,Our supervisor follows up on concerns now. It varies depending on who is covering.

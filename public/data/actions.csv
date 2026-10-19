@@ -1,0 +1,13 @@
+id,plan_id,team_id,plan_title,theme,task,owner,created_date,due_date,status,budget,measure
+A-T08-1,P-T08,T08,Shift recognition routine,Recognition,Listen to the team and agree the priority,Sam Brooks,2026-03-02,2026-03-13,Done,0,Meeting and priority recorded
+A-T08-2,P-T08,T08,Shift recognition routine,Recognition,Launch the agreed management routine,Shift leads,2026-03-02,2026-03-27,Done,1200,Weekly routine logged
+A-T08-3,P-T08,T08,Shift recognition routine,Recognition,Review completion and team feedback,Sam Brooks,2026-03-02,2026-06-12,Done,0,Staff pulse and completion review
+A-T08-4,P-T08,T08,Shift recognition routine,Recognition,Compare engagement and operational outcomes,Sam Brooks,2026-03-02,2026-10-09,In progress,0,Quarterly comparison with staffing context
+A-T19-1,P-T19,T19,Resource and handoff review,Resources,Listen to the team and agree the priority,Riley Lewis,2026-03-02,2026-03-13,Done,0,Meeting and priority recorded
+A-T19-2,P-T19,T19,Resource and handoff review,Resources,Launch the agreed management routine,Shift leads,2026-03-02,2026-03-27,Done,1200,Weekly routine logged
+A-T19-3,P-T19,T19,Resource and handoff review,Resources,Review completion and team feedback,Riley Lewis,2026-03-02,2026-06-12,Done,0,Staff pulse and completion review
+A-T19-4,P-T19,T19,Resource and handoff review,Resources,Compare engagement and operational outcomes,Riley Lewis,2026-03-02,2026-10-23,In progress,0,Quarterly comparison with staffing context
+A-T31-1,P-T31,T31,Monthly progress check-ins,Progress conversations,Listen to the team and agree the priority,Riley Reed,2026-03-02,2026-03-13,Done,0,Meeting and priority recorded
+A-T31-2,P-T31,T31,Monthly progress check-ins,Progress conversations,Launch the agreed management routine,Shift leads,2026-03-02,2026-03-27,Done,1200,Weekly routine logged
+A-T31-3,P-T31,T31,Monthly progress check-ins,Progress conversations,Review completion and team feedback,Riley Reed,2026-03-02,2026-06-12,Done,0,Staff pulse and completion review
+A-T31-4,P-T31,T31,Monthly progress check-ins,Progress conversations,Compare engagement and operational outcomes,Riley Reed,2026-03-02,2026-10-23,In progress,0,Quarterly comparison with staffing context

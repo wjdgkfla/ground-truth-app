@@ -1,0 +1,24 @@
+{
+  "seed": 20261014,
+  "provenance": "Purpose-built synthetic capstone data; fictional organization and people.",
+  "tables": {
+    "sites": 6,
+    "teams": 37,
+    "workforce_monthly": 867,
+    "survey_waves": 289,
+    "survey_responses": 9053,
+    "employment_history": 2143,
+    "employee_comments": 1448,
+    "actions": 12,
+    "interventions": 72
+  },
+  "period": "2024-10 to 2026-09",
+  "generation": "Shared latent management, staffing, market and seasonal factors; lagged noisy outcomes.",
+  "limitations": [
+    "No causal interpretation of generated associations",
+    "No Gallup percentile norms or engagement-index classification are fabricated",
+    "Anonymous survey response IDs are not linked to employee identities",
+    "Small-team surveys must be suppressed at five or fewer respondents",
+    "Replacement cost multiplier is an editable planning assumption, not research evidence"
+  ]
+}

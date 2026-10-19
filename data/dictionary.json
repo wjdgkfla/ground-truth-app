@@ -1,0 +1,211 @@
+{
+  "organization": "Meridian Health",
+  "tables": {
+    "sites": {
+      "grain": "One site",
+      "key": "id",
+      "fields": [
+        "id",
+        "name",
+        "region"
+      ]
+    },
+    "teams": {
+      "grain": "One operational team",
+      "key": "id",
+      "joins": {
+        "site_id": "sites.id"
+      },
+      "fields": [
+        "id",
+        "site_id",
+        "name",
+        "unit",
+        "shift",
+        "manager",
+        "budgeted_headcount",
+        "start_month"
+      ]
+    },
+    "workforce_monthly": {
+      "grain": "Team by month",
+      "key": [
+        "team_id",
+        "month"
+      ],
+      "joins": {
+        "team_id": "teams.id"
+      },
+      "rates": "Annualized turnover uses voluntary exits / average headcount \u00d7 12 / months; hours rates use scheduled hours.",
+      "fields": [
+        "team_id",
+        "month",
+        "headcount_start",
+        "hires",
+        "voluntary_exits",
+        "involuntary_exits",
+        "headcount_end",
+        "average_headcount",
+        "budgeted_headcount",
+        "scheduled_hours",
+        "absence_hours",
+        "overtime_hours",
+        "worked_hours",
+        "encounters",
+        "target_encounters_per_hour",
+        "patient_responses",
+        "patient_favorable",
+        "estimated_replacement_cost",
+        "safety_incidents"
+      ]
+    },
+    "survey_waves": {
+      "grain": "Team by quarterly wave",
+      "key": "survey_id",
+      "joins": {
+        "team_id": "teams.id"
+      },
+      "mean": "q12_sum / valid_item_responses; Q00 excluded; five or fewer respondents withheld.",
+      "fields": [
+        "survey_id",
+        "team_id",
+        "month",
+        "eligible",
+        "respondents",
+        "valid_item_responses",
+        "q12_sum",
+        "engagement_mean",
+        "Q01",
+        "Q02",
+        "Q03",
+        "Q04",
+        "Q05",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q09",
+        "Q10",
+        "Q11",
+        "Q12"
+      ]
+    },
+    "survey_responses": {
+      "grain": "Anonymous respondent by wave",
+      "key": "response_id",
+      "joins": {
+        "survey_id": "survey_waves.survey_id",
+        "team_id": "teams.id"
+      },
+      "ratings": "Integer 1\u20135; blank is missing; Q00 satisfaction separate from Q01\u2013Q12; not joinable to employee_id.",
+      "fields": [
+        "response_id",
+        "survey_id",
+        "team_id",
+        "month",
+        "Q00",
+        "Q01",
+        "Q02",
+        "Q03",
+        "Q04",
+        "Q05",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q09",
+        "Q10",
+        "Q11",
+        "Q12"
+      ]
+    },
+    "employment_history": {
+      "grain": "Employee employment episode",
+      "key": "employee_id",
+      "joins": {
+        "team_id": "teams.id"
+      },
+      "salary_unit": "Annual USD; FTE fractional; hire date is organization hire date, including staff of newly opened teams.",
+      "fields": [
+        "employee_id",
+        "team_id",
+        "role",
+        "hire_date",
+        "exit_date",
+        "exit_type",
+        "exit_reason",
+        "annual_salary",
+        "fte"
+      ]
+    },
+    "employee_comments": {
+      "grain": "Anonymous comment",
+      "key": "comment_id",
+      "joins": {
+        "team_id": "teams.id"
+      },
+      "themes": "Authored concern/positive categories, not the result of a validated sentiment model.",
+      "fields": [
+        "comment_id",
+        "team_id",
+        "month",
+        "theme",
+        "sentiment",
+        "text"
+      ]
+    },
+    "actions": {
+      "grain": "Intervention action",
+      "key": "id",
+      "joins": {
+        "team_id": "teams.id"
+      },
+      "status": [
+        "Done",
+        "In progress",
+        "Not started"
+      ],
+      "fields": [
+        "id",
+        "plan_id",
+        "team_id",
+        "plan_title",
+        "theme",
+        "task",
+        "owner",
+        "created_date",
+        "due_date",
+        "status",
+        "budget",
+        "measure"
+      ]
+    },
+    "interventions": {
+      "grain": "One team implementation episode; 72 episodes, all 12 needs and 36 options.",
+      "joins": "team_id \u2192 teams.id; team_id + baseline_month / followup_month \u2192 survey_waves and workforce_monthly. Item code selects the surveyed need.",
+      "units": "Manager minutes per week; approved budget in USD; delivered/planned sessions over the implementation period.",
+      "interpretation": "Baseline and follow-up waves are separate quarters; implementation is not assigned experimentally. No estimated causal effect. Same-team episodes occur in separate periods.",
+      "fields": [
+        "id",
+        "team_id",
+        "team_name",
+        "unit",
+        "headcount",
+        "item_code",
+        "theme",
+        "option_id",
+        "title",
+        "baseline_month",
+        "start_date",
+        "followup_month",
+        "change",
+        "manager_minutes_week",
+        "approved_budget",
+        "authority",
+        "planned_sessions",
+        "delivered_sessions",
+        "status",
+        "barrier",
+        "followup_decision"
+      ]
+    }
+  }
+}

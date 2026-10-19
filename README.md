@@ -1,0 +1,249 @@
+# Engage — Meridian Health
+
+A capstone demo that connects workforce analysis to a manager's next action.
+The primary workflow is review a team → investigate evidence → agree
+a feasible intervention → record the decision → assign owners/dates → review delivery and outcomes.
+
+- [Presentation walkthrough](DEMO_GUIDE.md)
+
+## Run
+
+Node 22.13+ is required for native read-only SQLite. Vercel uses Node 22.
+
+```sh
+npm install
+npm run dev
+npm test
+npm run build
+npm run start
+```
+
+To rebuild and validate the dataset:
+
+```sh
+python3 scripts/generate_data.py
+python3 scripts/validate_data.py
+```
+
+Python uses only the standard library. Data generation uses seed `20261014`.
+Regeneration replaces the data assets; it does not change browser-saved plans.
+
+## Demo capabilities
+
+- Site and period comparisons, weighted engagement, operating trends, team
+  drilldowns, anonymous feedback, and descriptive item-level correlations.
+- A guided analyst routes natural-language questions into read-only,
+  parameterized SQLite tools and retrieves relevant source passages. Answers
+  expose the SQL, bound scope and source references.
+- Managers assess employee concerns, operating changes, time, budget and
+  authority before comparing three concrete options for any of the 12 needs.
+  The 36 Meridian playbooks expose estimated requirements and fit constraints;
+  they do not predict a score increase. Each decision retains the team agreement,
+  goal, rationale and alternatives considered.
+- 72 implementation histories cover every playbook, with context, delivery,
+  barriers and continue/adapt/stop decisions. Baseline and follow-up item means
+  and annualized quarterly turnover are joined from the existing survey and
+  workforce tables. Both favorable and unfavorable changes are present.
+- Plans retain four editable tasks, owners, dates and measures. Implementation
+  reviews separately record delivered/planned sessions, task completion at review,
+  employee feedback, barriers and the next review date. Overdue work is visible;
+  a champion support request downloads as a draft for the manager to review.
+  Nothing is sent automatically. See [persistence and import behavior](#architecture-and-persistence).
+- Plans can be exported/imported as JSON. Pending action and implementation review dates export to ICS.
+- A retention calculator uses editable assumptions and reports gross/net
+  benefit, break-even reduction and a sensitivity chart.
+- A standalone leadership brief exports to HTML and can be printed to PDF.
+- A reference library accepts text/Markdown files up to 50 KB for session-only
+  retrieval. Uploaded passages are sent to the server only with a question.
+- The full dataset downloads as CSV tables and SQLite in one ZIP package.
+
+## Optional language model
+
+Without a key, the guided analyst works immediately and identifies itself as
+guided analysis. It is not presented as a live LLM conversation.
+
+Open **AI settings** from the dashboard (or the `/settings` page)
+to enter a personal or school key. Select the matching provider:
+
+- **Azure OpenAI** is selected for new connections. The school resource endpoint
+  is pre-filled as `https://gw-sb-12.openai.azure.com/` and **Deployment name** as
+  `gpt-5-mini`, following the
+  [course Responses example](https://github.com/jphall663/GWU_LLM_examples/blob/main/basic_config_connect.ipynb)
+  with only the sample resource replaced by the assigned `gw-sb-12`.
+  Enter your Azure key and use **Test & connect** to confirm access on this
+  resource; portal access is not required. The deployment remains editable if
+  your school assigned a different name. Deployment names can differ from model
+  names; ask the key supplier for the exact name when needed.
+- **OpenAI** uses the direct API and a model name (default: `gpt-4.1-mini`).
+
+Use a deployment/model supporting the Responses API and structured outputs,
+then **Test & connect**. This makes one small classification
+request; only a completed response with valid classification output creates a
+connection. Empty or incomplete responses, invalid keys,
+model-access errors, quota/rate limits and unavailable services show a safe
+error without exposing the key or upstream response body.
+To change the key or model, enter a key and select **Test & replace key**;
+a failed replacement preserves the current connection.
+
+The key is cleared from the password field on submission and encrypted with
+AES-256-GCM in an HttpOnly, SameSite=Strict cookie scoped to `/api` (Secure on
+production HTTPS). The session lasts eight hours, survives refresh, and applies
+only to that browser. Page scripts cannot read the cookie. Keys are not stored
+in localStorage, plans, exports, logs or a shared user database. **Disconnect**
+clears the browser cookie; it does not revoke the provider key. A copied session
+cookie remains usable until expiry, so revoke or rotate a compromised key through
+its provider or school resource owner.
+API requests consume the connected account's allowance.
+
+Azure requests go to `<validated-resource-root>openai/responses?api-version=2025-03-01-preview`
+with an `api-key` header and the exact deployment name as `model`, matching the
+course's `AzureOpenAI` Responses client. Azure uses `max_output_tokens: 1600`
+and sends `reasoning: {effort: 'minimal'}` only for the `gpt-5-mini` deployment;
+other deployment names receive no reasoning setting. Direct OpenAI keeps
+`https://api.openai.com/v1/responses`, Bearer authentication, a 250-token output
+budget and no reasoning setting. Only HTTPS resource roots
+under `*.openai.azure.com` are accepted; arbitrary hosts, credentials, custom
+ports, query strings and unrelated paths are rejected. Redirects are not followed.
+Only the resource-root pathname `/` is accepted. Existing encrypted OpenAI
+sessions remain valid and retain their original provider until expiry.
+Changing provider clears the key-entry field and requires a new verified connection;
+editing the form does not switch an active connection by itself.
+
+For deployment, set `AI_SESSION_SECRET` to a cryptographically random 32-byte
+value encoded as 64 hexadecimal characters, independently for Preview and
+Production, then redeploy. Generate it with Node's
+`crypto.randomBytes(32).toString('hex')`; never commit the value. Set it in
+`.env.local` for local development. Rotating it invalidates existing sessions.
+Without it, personal connections fail closed and the guided analyst still works.
+
+Alternatively, configure a project-wide `OPENAI_API_KEY` on the server.
+`OPENAI_MODEL` sets its model and the direct OpenAI form's default. A valid personal
+session takes precedence without changing the project environment. After expiry
+or disconnect, requests use the project key if present, otherwise guided mode.
+The health endpoint's `ai-enabled` flag only indicates a project key is present;
+it does not test OpenAI or describe a browser's personal connection.
+
+The model produces only an allowlisted intent and valid data scope. Analytics
+and answers are computed by deterministic functions. A failed or unavailable
+model falls back to guided interpretation and returns an explicit notice.
+Questions, current scope and the fictional team/site catalog go to the selected
+Azure OpenAI resource or OpenAI;
+employee records and uploaded source passages are not part of the model request.
+Tests exercise both providers, endpoint validation, legacy-session compatibility,
+connection isolation, expiry, errors and API behavior with
+controlled provider responses. No live school Azure authentication has been
+verified; a successful live call with the school key must still
+be verified using **Test & connect**, then an analyst question whose evidence
+trace says it was interpreted with a language model. A 200 response alone can
+also indicate a guided fallback.
+
+Documentation: https://developers.openai.com/api/docs/guides/structured-outputs
+
+Azure SDK endpoint and API-version routing:
+https://github.com/openai/openai-python/blob/main/src/openai/lib/azure.py
+
+Finding existing deployments:
+https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/deploy-foundry-models#manage-models
+
+## Data provenance and realism
+
+Meridian Health, its sites, managers, records and operating policies are
+fictional. This is purpose-built synthetic capstone data, not Gallup client
+data. The demo interface does not repeat a synthetic-data label, as requested.
+
+The data covers October 2024–September 2026, with planning dated October 16,
+2026. Six sites contain 36 established teams and one newly opened small team.
+Shared latent management, staffing, demand, local labour-market and seasonal
+factors create noisy outcomes. Examples include deteriorating resources,
+improving management routines, high engagement with high turnover, and low
+engagement with stable tenure. Generated associations are not causal evidence. Historical implementation episodes
+were added deterministically without changing the original workforce or survey RNG.
+Each established team has two episodes in separate periods. Implementation was
+not assigned experimentally; descriptive before/after differences cannot establish
+effectiveness. Similarity flags use matching unit type and headcount within the
+larger of 10 staff or 30% of the selected team; examples from other contexts
+remain visible and are explicitly identified.
+
+Employment histories reconcile to team-level monthly hires, departures,
+headcount and salary-based replacement costs. Survey responses use anonymous
+response IDs that cannot be linked to employment IDs. There are incomplete
+item responses and a team with only four respondents. The source's satisfaction
+item Q00 is separate from Q01–Q12.
+
+The replacement cost of 35% of salary, reporting minimum of five respondents,
+attention thresholds and scenario assumptions are Meridian conventions, not
+external benchmarks. No Gallup percentile norms or engagement-index categories
+are invented. See `data/manifest.json` and `data/dictionary.json`.
+
+## Architecture and persistence
+
+Next.js App Router serves a React/Recharts UI and a Node API. Structured
+analytical records are read from `public/data/meridian.db` using native SQLite
+in read-only mode. Query templates bind filters as parameters. Source summaries
+and operating guidance are retrieved using transparent lexical scoring.
+
+API endpoints:
+
+- `GET /api/health`: runtime/database check and
+  [project-key availability](#optional-language-model).
+- `POST /api/analyst`: message, site/team scope, time window, optional uploaded
+  text passages; computed answer, result table, sources and query evidence.
+- `GET`, `POST`, `DELETE /api/ai-settings`:
+  [browser AI connection](#optional-language-model).
+
+Plans are browser-local. Existing saved notes, action titles, owners and measures
+retain their full text. If saved data cannot be parsed or validated, browser
+saving pauses and the original stored data stays untouched; export session
+plans before leaving.
+
+Export/import enables sharing. Imports merge with the latest session state;
+imported plans replace matching IDs and leave other plans intact. Rejected
+imports leave the current plans intact. The browser supports up to 200 plans,
+each with up to 200 reviews; imported JSON files must be no larger than 2 MB.
+
+The plan view shows reviews newest first. The latest review date determines the
+next review and the barrier in the champion support draft; the last saved entry
+wins for reviews on the same date. Backdated reviews remain in the history.
+When recording a review, its date must fall between plan creation and the demo
+planning date, with a later next-review date. Imports also use the latest dated
+review to restore the next-review date.
+
+Reference uploads are session-only and do not modify server files.
+Company data is bundled for the demo; real production data would require
+authentication, authorization, managed storage and durable audit records.
+
+## Supplied-source grounding
+
+Reference passages faithfully summarize the four numbered Gallup PDFs supplied
+with the assignment, with document title and page. The original
+PDFs are not republished. The full case brief and rubric guided feature scope;
+the narrower consulting exercise informed the engagement-to-outcome workflow.
+Paraphrased judge Q&A informed concern assessment, option comparison, decision
+capture and implementation follow-through.
+
+## Validation
+
+- `npm test`: independent worked examples for metric formulas and scenarios,
+  missing/zero boundaries, survey suppression, SQL/aggregation reconciliation,
+  parameter binding and read-only execution, question routing, retrieval, plan
+  dates, fit constraints, decision capture, review validation and ordering,
+  legacy browser-storage preservation, delayed imports, historical result
+  windows, calendar output and export escaping.
+- `scripts/validate_data.py`: workforce roll-forwards, employment-event counts,
+  replacement-cost reconciliation, survey/raw-response reconciliation, unique
+  keys, dates, hours, outcome bounds and SQLite integrity.
+- `npm run build`: production compilation.
+- Browser verification covers live UI workflows and responsive layouts.
+
+## Deploy
+
+```sh
+vercel deploy --prod
+```
+
+GitHub Actions validates data, runs behavioral tests and builds the application
+on pushes to `main` and pull requests.
+
+Environment variables belong in Vercel or ignored local `.env` files. Commit
+only `.env.example`. Vercel credentials and checkout-local project identity in
+`.vercel/` are excluded from Git.
