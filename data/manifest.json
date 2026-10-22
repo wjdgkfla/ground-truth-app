@@ -1,14 +1,14 @@
 {
   "seed": 20261014,
-  "provenance": "Purpose-built synthetic capstone data; fictional organization and people.",
+  "provenance": "Purpose-built synthetic capstone data; real district names used for illustration only; all workforce records and people are synthetic, not official district statistics.",
   "tables": {
-    "sites": 6,
+    "sites": 3,
     "teams": 37,
     "workforce_monthly": 867,
     "survey_waves": 289,
-    "survey_responses": 9053,
-    "employment_history": 2143,
-    "employee_comments": 1448,
+    "survey_responses": 9141,
+    "employment_history": 2132,
+    "employee_comments": 1392,
     "actions": 12,
     "interventions": 72
   },

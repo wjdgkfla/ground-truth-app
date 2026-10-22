@@ -1,5 +1,5 @@
 {
-  "organization": "Meridian Health",
+  "organization": "Virginia School Workforce",
   "tables": {
     "sites": {
       "grain": "One site",
@@ -7,6 +7,7 @@
       "fields": [
         "id",
         "name",
+        "abbreviation",
         "region"
       ]
     },
@@ -51,10 +52,10 @@
         "absence_hours",
         "overtime_hours",
         "worked_hours",
-        "encounters",
-        "target_encounters_per_hour",
-        "patient_responses",
-        "patient_favorable",
+        "service_tasks",
+        "target_service_tasks_per_hour",
+        "family_responses",
+        "family_favorable",
         "estimated_replacement_cost",
         "safety_incidents"
       ]

@@ -8,10 +8,10 @@ function request(message,extra={},headers={}){
 test('Browser origin is matched against the requested host behind the runtime proxy',async()=>{
   // Regression: Next internally reports localhost while the browser's Host and
   // Origin both identify the requested public site. This must be accepted.
-  const response=await POST(request('Recommend an action plan for North Emergency'));
+  const response=await POST(request('Recommend an action plan for FCPS Elementary Teachers'));
   assert.equal(response.status,200);const body=await response.json();
   assert.equal(body.focusTeamId,'T01');assert.equal(body.evidence.resultCount,1);
-  assert.equal(body.rows[0].team,'North Emergency');assert.ok(body.evidence.preview[0].voluntary_exits>0);
+  assert.equal(body.rows[0].team,'FCPS Elementary Teachers');assert.ok(body.evidence.preview[0].voluntary_exits>0);
 });
 test('Cross-site requests and unknown scopes are rejected',async()=>{
   assert.equal((await POST(request('Show turnover',{}, {origin:'https://other.example'}))).status,403);

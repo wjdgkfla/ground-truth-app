@@ -12,15 +12,16 @@ const require=createRequire(componentUrl);
 const {code}=transformSync(readFileSync(componentUrl,'utf8'),{filename:componentUrl.pathname,jsc:{target:'es2022',parser:{syntax:'ecmascript',jsx:true},transform:{react:{runtime:'automatic'}}},module:{type:'commonjs'}});
 const reviewUrl=new URL('../components/PlanFollowThrough.jsx',import.meta.url);
 const {code:reviewCode}=transformSync(readFileSync(reviewUrl,'utf8'),{filename:reviewUrl.pathname,jsc:{target:'es2022',parser:{syntax:'ecmascript',jsx:true},transform:{react:{runtime:'automatic'}}},module:{type:'commonjs'}});
-const data=loadData(),key='meridian-engage-plans-v1';
+const data=loadData(),key='groundtruth-education-plans-v1';
 const elements=node=>Array.isArray(node)?node.flatMap(elements):node&&typeof node==='object'?[node,...elements(node.props?.children)]:[];
 const text=node=>Array.isArray(node)?node.map(text).join(''):node&&typeof node==='object'?text(node.props?.children):String(node??'');
 
 function mount(t,raw,source=code,props={data,knowledge:[]}){
   let stored=raw,writes=0,cursor=0,dirty=true,tree;
+  const backups=new Map();
   const values=[],dependencies=[],cleanups=[],pending=[],updates=[];
   t.after(()=>cleanups.forEach(cleanup=>cleanup?.()));
-  for(const [name,value] of Object.entries({localStorage:{getItem:name=>{assert.equal(name,key);return stored;},setItem:(name,value)=>{assert.equal(name,key);stored=value;writes++;}},window:{addEventListener(){},removeEventListener(){}},document:{querySelector:()=>null}})){
+  for(const [name,value] of Object.entries({localStorage:{getItem:name=>name===key?stored:(backups.get(name)??null),setItem:(name,value)=>{if(name===key){stored=value;writes++;}else backups.set(name,value);}},window:{addEventListener(){},removeEventListener(){}},document:{querySelector:()=>null}})){
     const original=Object.getOwnPropertyDescriptor(globalThis,name);
     Object.defineProperty(globalThis,name,{value,writable:true,configurable:true});
     t.after(()=>original?Object.defineProperty(globalThis,name,original):delete globalThis[name]);
@@ -37,7 +38,7 @@ function mount(t,raw,source=code,props={data,knowledge:[]}){
   function render(){for(let i=0;dirty;i++){assert.ok(i<20,'Component effects should settle');dirty=false;updates.splice(0).forEach(update=>update());cursor=0;tree=Component(props);pending.splice(0).forEach(effect=>effect());}return tree;}
   function click(find){const button=elements(render()).find(node=>node.type==='button'&&find(node));assert.ok(button);button.props.onClick();render();}
   render();
-  return {render,click,get stored(){return stored;},get writes(){return writes;}};
+  return {render,click,backups,get stored(){return stored;},get writes(){return writes;}};
 }
 
 function delayedImport(view,plans){
@@ -61,7 +62,7 @@ test('Dashboard reloads and edits long legacy text without replacing saved plans
   p.notes=long;p.actions=p.actions.map(a=>({...a,task:long,owner:long,measure:long}));
   const plans=[p,{...p,id:'another-legacy-plan',teamName:'Another team plan'}],view=mount(t,JSON.stringify(plans));
   assert.deepEqual(JSON.parse(view.stored),plans);
-  view.click(node=>node.props['aria-label']==='Action plans');
+  view.click(node=>node.props['aria-label']==='Staff action plans');
   view.click(node=>text(node).includes(p.teamName));
   const notes=elements(view.render()).find(node=>node.type==='textarea'&&node.props.value===long);
   assert.ok(notes);notes.props.onChange({target:{value:long+' Added note.'}});view.render();
@@ -72,7 +73,7 @@ test('Dashboard reloads and edits long legacy text without replacing saved plans
 test('Dashboard retains original saved bytes after parse or validation failure',async t=>{
   for(const raw of ['{broken JSON',' {"saved":"original bytes"}\n',''])await t.test(JSON.stringify(raw),t=>{
     const view=mount(t,raw);
-    view.click(node=>node.props['aria-label']==='Action plans');
+    view.click(node=>node.props['aria-label']==='Staff action plans');
     assert.match(text(view.render()),/Browser saving is paused/);
     assert.equal(view.stored,raw);assert.equal(view.writes,0);
   });
@@ -84,11 +85,26 @@ test('Dashboard seeds and saves plans only when browser storage is empty',t=>{
   assert.ok(view.writes>0);
 });
 
+test('Saved healthcare seed plans migrate to education without losing edits and keep a backup',t=>{
+  const seed={...createPlan(teamSummaries(data).find(t=>t.id==='T08'),'Recognition','2026-03-02'),id:'P-T08'};
+  const legacy={...seed,teamName:'Capitol Medical-Surgical',title:'Shift recognition routine',notes:'Keep my edited discussion notes.'};
+  legacy.actions[0].status='In progress';
+  const raw=JSON.stringify([legacy]),view=mount(t,raw);
+  const saved=JSON.parse(view.stored)[0];
+  assert.equal(saved.teamName,'FCPS School Nutrition');
+  assert.equal(saved.title,'Staff recognition routine');
+  assert.equal(saved.notes,legacy.notes);
+  assert.deepEqual(saved.actions,legacy.actions);
+  assert.ok([...view.backups.values()].includes(raw));
+  view.click(node=>node.props['aria-label']==='Staff action plans');
+  assert.doesNotMatch(text(view.render()),/Medical-Surgical|Shift recognition/);
+});
+
 test('Delayed and overlapping imports retain intervening edits, reviews and new plans',async t=>{
   const p={...createPlan(teamSummaries(data).find(t=>t.id==='T01'),'Resources','2026-03-01'),id:'original-plan'};
   const incoming={...p,id:'imported-plan'},other={...p,id:'other-import'},created={...p,id:'new-plan'};
   const view=mount(t,JSON.stringify([p]));
-  view.click(node=>node.props['aria-label']==='Action plans');
+  view.click(node=>node.props['aria-label']==='Staff action plans');
   const finishFirst=delayedImport(view,[incoming]),finishSecond=delayedImport(view,[other]);
   view.click(node=>text(node).includes(p.teamName));
   elements(view.render()).find(node=>node.type==='input'&&node.props['aria-label']==='Action 1 title').props.onChange({target:{value:'Edited while importing'}});
@@ -110,7 +126,7 @@ test('Delayed and overlapping imports retain intervening edits, reviews and new 
 test('Overlapping imports enforce the latest 200-plan limit without losing edits',async t=>{
   const p=createPlan(teamSummaries(data).find(t=>t.id==='T01'),'Resources','2026-03-01');
   const plans=Array.from({length:199},(_,i)=>({...p,id:`plan-${i}`})),view=mount(t,JSON.stringify(plans));
-  view.click(node=>node.props['aria-label']==='Action plans');
+  view.click(node=>node.props['aria-label']==='Staff action plans');
   const finishFirst=delayedImport(view,[{...p,id:'first-import'}]),finishSecond=delayedImport(view,[{...p,id:'second-import'}]);
   view.click(node=>text(node).includes(p.teamName));
   elements(view.render()).find(node=>node.type==='textarea').props.onChange({target:{value:'Retain this latest note'}});view.render();
@@ -124,7 +140,7 @@ test('Overlapping imports enforce the latest 200-plan limit without losing edits
 
 test('Delayed imports validate the latest edited actions and leave rejected merges intact',async t=>{
   const p=createPlan(teamSummaries(data).find(t=>t.id==='T01'),'Resources','2026-03-01'),view=mount(t,JSON.stringify([p]));
-  view.click(node=>node.props['aria-label']==='Action plans');
+  view.click(node=>node.props['aria-label']==='Staff action plans');
   const finish=delayedImport(view,[{...p,id:'imported-plan'}]);
   view.click(node=>text(node).includes(p.teamName));
   elements(view.render()).find(node=>node.type==='input'&&node.props.type==='date').props.onChange({target:{value:''}});view.render();
@@ -136,7 +152,7 @@ test('Delayed imports validate the latest edited actions and leave rejected merg
 test('A new plan created during a delayed import is included in capacity validation',async t=>{
   const p=createPlan(teamSummaries(data).find(t=>t.id==='T01'),'Resources','2026-03-01');
   const plans=Array.from({length:199},(_,i)=>({...p,id:`plan-${i}`})),view=mount(t,JSON.stringify(plans));
-  view.click(node=>node.props['aria-label']==='Action plans');
+  view.click(node=>node.props['aria-label']==='Staff action plans');
   const finish=delayedImport(view,[{...p,id:'imported-plan'}]);
   addPlan(view,{...p,id:'new-plan'});
   const saved=view.stored;

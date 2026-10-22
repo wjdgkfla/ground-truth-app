@@ -39,7 +39,7 @@ for t in d['teams']:
         assert expected_cost==r['estimated_replacement_cost']
         assert 0<=r['absence_hours']<r['scheduled_hours']
         assert r['scheduled_hours']-r['absence_hours']+r['overtime_hours']==r['worked_hours']
-        assert 0<=r['patient_favorable']<=r['patient_responses']
+        assert 0<=r['family_favorable']<=r['family_responses']
         previous=r['headcount_end']
 for sid,wave in waves.items():
     raw=[r for r in responses if r['survey_id']==sid]
@@ -64,7 +64,7 @@ for h in history:
         wave=next(w for w in d['surveys'] if w['team_id']==h['team_id'] and w['month']==month)
         assert wave['respondents']>d['organization']['minimum_respondents']
     if h['option_id'].endswith('-3'):
-        assert h['authority']=='Site sponsor' and h['approved_budget']>=1800
+        assert h['authority']=='District sponsor' and h['approved_budget']>=1800
 for team_id in team_ids:
     episodes=sorted([h for h in history if h['team_id']==team_id],key=lambda h:h['start_date'])
     assert all(a['followup_month']<b['start_date'][:7] for a,b in zip(episodes,episodes[1:]))

@@ -76,7 +76,7 @@ export default function AISettings(){
         {error&&<p className="settings-feedback error" role="alert">{error}</p>}
         {message&&<p className="settings-feedback" role="status">{message}</p>}
       </section>
-      <section className="settings-explainer" aria-labelledby="privacy-heading"><ShieldCheck size={22}/><div><h2 id="privacy-heading">Private to your session</h2><p>Your key is encrypted in a secure cookie that page scripts cannot read. It expires after eight hours and is never included in plan exports. Disconnect removes the cookie from this browser.</p><p>Test & connect makes one small request to your selected provider. Analyst questions then use that account’s API allowance. Questions and team/site names go to Azure OpenAI or OpenAI; workforce calculations stay in the app.</p></div></section>
+      <section className="settings-explainer" aria-labelledby="privacy-heading"><ShieldCheck size={22}/><div><h2 id="privacy-heading">Private to your session</h2><p>Your key is encrypted in a secure cookie that page scripts cannot read. It expires after eight hours and is never included in plan exports. Disconnect removes the cookie from this browser.</p><p>Test & connect makes one small request to your selected provider. Analyst questions then use that account’s API allowance. Questions and team/district names go to Azure OpenAI or OpenAI; workforce calculations stay in the app.</p></div></section>
       <p className="settings-footnote">OpenAI helps interpret your question. All reported metrics still come from the workforce dataset.</p>
     </main>
   </div>;

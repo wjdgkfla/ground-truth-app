@@ -13,3 +13,4 @@
 
 .settings-form select{margin-bottom:23px}.connection-status p{overflow-wrap:anywhere}.settings-form>p a{text-decoration:underline;text-underline-offset:3px}
 .ground-truth-evidence{display:flex;align-items:center;gap:6px;margin-bottom:6px;color:var(--green);font-family:'Manrope',sans-serif;font-size:10px}.ground-truth-evidence-logo{display:grid;place-items:center;width:18px;height:18px;flex-shrink:0;background:var(--green);color:#fff;border-radius:5px}.ground-truth-evidence-logo svg{width:12px;height:12px;margin-top:0}
+.main-footer .education-data-note{font-size:10px;color:#596c60;line-height:1.6}.workspace strong{font-size:12px}.filter-group select{max-width:300px}

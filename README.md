@@ -1,4 +1,4 @@
-# Ground Truth — Meridian Health
+# Ground Truth — Virginia School Workforce
 
 A capstone demo that connects workforce analysis to a manager's next action.
 The primary workflow is review a team → investigate evidence → agree
@@ -37,7 +37,7 @@ Regeneration replaces the data assets; it does not change browser-saved plans.
   expose the SQL, bound scope and source references.
 - Managers assess employee concerns, operating changes, time, budget and
   authority before comparing three concrete options for any of the 12 needs.
-  The 36 Meridian playbooks expose estimated requirements and fit constraints;
+  The 36 school-workforce playbooks expose estimated requirements and fit constraints;
   they do not predict a score increase. Each decision retains the team agreement,
   goal, rationale and alternatives considered.
 - 72 implementation histories cover every playbook, with context, delivery,
@@ -147,12 +147,10 @@ https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/deploy-fou
 
 ## Data provenance and realism
 
-Meridian Health, its sites, managers, records and operating policies are
-fictional. This is purpose-built synthetic capstone data, not Gallup client
-data. The demo interface does not repeat a synthetic-data label, as requested.
+Fairfax County Public Schools, Loudoun County Public Schools and Prince William County Public Schools are real district names used for illustration. All staff groups, managers, workforce records and operating policies are synthetic, not official district data or Gallup client data. The interface retains a discreet synthetic-data footer note.
 
 The data covers October 2024–September 2026, with planning dated October 16,
-2026. Six sites contain 36 established teams and one newly opened small team.
+2026. Three districts contain 36 established teams and one newly opened small team.
 Shared latent management, staffing, demand, local labour-market and seasonal
 factors create noisy outcomes. Examples include deteriorating resources,
 improving management routines, high engagement with high turnover, and low
@@ -167,11 +165,11 @@ remain visible and are explicitly identified.
 Employment histories reconcile to team-level monthly hires, departures,
 headcount and salary-based replacement costs. Survey responses use anonymous
 response IDs that cannot be linked to employment IDs. There are incomplete
-item responses and a team with only four respondents. The source's satisfaction
+item responses; small-sample suppression is exercised with dedicated test fixtures. The source's satisfaction
 item Q00 is separate from Q01–Q12.
 
 The replacement cost of 35% of salary, reporting minimum of five respondents,
-attention thresholds and scenario assumptions are Meridian conventions, not
+attention thresholds and scenario assumptions are demo conventions, not
 external benchmarks. No Gallup percentile norms or engagement-index categories
 are invented. See `data/manifest.json` and `data/dictionary.json`.
 

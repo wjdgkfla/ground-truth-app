@@ -13,13 +13,13 @@ test('All twelve needs offer distinct concrete actions and enforce capacity and 
   assert.equal(needs.length,12);assert.equal(new Set(needs.flatMap(n=>optionsFor(n.theme).map(o=>o.task))).size,36);
   const low=compareOptions('Resources',{...context,minutes:10,budget:0});
   assert.deepEqual(low.map(o=>o.feasible),[true,false,false]);
-  assert.ok(low[2].reasons.includes('Needs site sponsor approval'));
+  assert.ok(low[2].reasons.includes('Needs district sponsor approval'));
   assert.deepEqual(compareOptions('Resources',{...context,minutes:60,budget:1800,authority:'site'}).map(o=>o.feasible),[true,true,true]);
   assert.equal(compareOptions('Resources',{...context,minutes:''})[0].feasible,false);
 });
 test('Decisions preserve employee context, tradeoffs and dated reviews; reject invalid choices',()=>{
   const p=make();assert.equal(p.title,'Supply access pilot');assert.equal(p.actions[1].dueDate,'2026-10-30');assert.equal(p.reviewDue,'2026-11-15');assert.equal(p.actions[3].dueDate,'2026-12-15');
-  assert.equal(p.assessment.goal,context.goal);assert.equal(p.decision.alternatives.length,2);assert.match(p.decision.alternatives[1].reason,/site sponsor/);
+  assert.equal(p.assessment.goal,context.goal);assert.equal(p.decision.alternatives.length,2);assert.match(p.decision.alternatives[1].reason,/district sponsor/);
   assert.throws(()=>createDecisionPlan(team,'Resources',context,'Q02-3','Reason','2026-10-16'),/authority/);
   assert.throws(()=>createDecisionPlan(team,'Resources',{...context,teamAgreed:false},'Q02-1','Reason','2026-10-16'),/agreement/);
   assert.throws(()=>createDecisionPlan(team,'Resources',context,'Q02-1','  ','2026-10-16'),/rationale/);

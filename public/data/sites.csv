@@ -1,7 +1,4 @@
-id,name,region
-S01,North Medical Center,Northern Virginia
-S02,Capitol Medical Center,"Washington, DC"
-S03,Riverbend Hospital,Maryland
-S04,Lakeside Medical Center,Maryland
-S05,Westbridge Hospital,Northern Virginia
-S06,South Regional Hospital,Virginia
+id,name,abbreviation,region
+S01,Fairfax County Public Schools,FCPS,Virginia
+S02,Loudoun County Public Schools,LCPS,Virginia
+S03,Prince William County Public Schools,PWCS,Virginia

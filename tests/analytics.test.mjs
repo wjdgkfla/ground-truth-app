@@ -15,10 +15,10 @@ const db=new DatabaseSync(fileURLToPath(new URL('../public/data/meridian.db',imp
 test('Annualized rates use summed headcount by month, not number of team rows',()=>{
   // Independent worked example: 2 months, 100+200 staff each month,
   // 10 departures total. 10/300*(12/2)=20%, not 40%.
-  const rows=[['2026-01',100,2],['2026-01',200,3],['2026-02',100,1],['2026-02',200,4]].map(([month,h,exits])=>({month,average_headcount:h,headcount_end:h,voluntary_exits:exits,scheduled_hours:1000,absence_hours:40,overtime_hours:60,worked_hours:1020,target_encounters_per_hour:2,encounters:2040,patient_responses:100,patient_favorable:80,budgeted_headcount:h,estimated_replacement_cost:exits*10000}));
+  const rows=[['2026-01',100,2],['2026-01',200,3],['2026-02',100,1],['2026-02',200,4]].map(([month,h,exits])=>({month,average_headcount:h,headcount_end:h,voluntary_exits:exits,scheduled_hours:1000,absence_hours:40,overtime_hours:60,worked_hours:1020,target_service_tasks_per_hour:2,service_tasks:2040,family_responses:100,family_favorable:80,budgeted_headcount:h,estimated_replacement_cost:exits*10000}));
   const m=aggregate(rows);
   assert.equal(m.months,2);assert.equal(m.headcount,300);assert.equal(m.averageHeadcount,300);
-  assert.equal(m.turnover,.2);assert.equal(m.absence,.04);assert.equal(m.overtime,.06);assert.equal(m.patientExperience,.8);assert.equal(m.productivity,100);assert.equal(m.costPerExit,10000);
+  assert.equal(m.turnover,.2);assert.equal(m.absence,.04);assert.equal(m.overtime,.06);assert.equal(m.familyExperience,.8);assert.equal(m.productivity,100);assert.equal(m.costPerExit,10000);
 });
 test('Zero events remain zero while missing denominators are unavailable',()=>{
   assert.equal(aggregate([]).turnover,null);
@@ -47,7 +47,7 @@ test('Correlation has an independent perfectly inverse oracle and handles consta
 test('SQL tool returns the same business rates as independently aggregated records',()=>{
   const result=runQuery(db,'turnover',{siteId:'S01',months:12},'2026-09');
   const teams=teamSummaries(data,{siteId:'S01',months:12});
-  assert.equal(result.rows.length,6);
+  assert.equal(result.rows.length,12);
   for(const row of result.rows){const t=teams.find(t=>t.id===row.id);assert.equal(row.voluntary_exits,t.exits);assert.ok(Math.abs(row.annualized_turnover_pct-t.turnover*100)<.006);}
 });
 test('Query compiler binds malicious filter strings instead of executing them',()=>{
@@ -60,12 +60,23 @@ test('Query compiler binds malicious filter strings instead of executing them',(
   assert.throws(()=>db.prepare('DELETE FROM teams').run());
 });
 test('Small team exposes no engagement scores, item ranks, or feedback',()=>{
-  const small=teamSummaries(data,{teamId:'T37',months:12})[0];
-  assert.equal(small.suppressed,true);assert.equal(small.engagement,null);assert.equal(small.gaps.length,0);assert.equal(commentSummary(data,'T37').length,0);
-  assert.equal(runQuery(db,'engagement',{teamId:'T37',months:12},'2026-09').rows.length,0);
+  const fixture={...data,surveys:data.surveys.map(s=>s.team_id==='T37'?{...s,respondents:4}:s)};
+  const small=teamSummaries(fixture,{teamId:'T37',months:12})[0];
+  assert.equal(small.suppressed,true);assert.equal(small.engagement,null);assert.equal(small.gaps.length,0);assert.equal(commentSummary(fixture,'T37').length,0);
+  const privacyDb=new DatabaseSync(':memory:');
+  try {
+    for(const table of ['teams','workforce_monthly','survey_waves']){
+      privacyDb.exec(db.prepare('SELECT sql FROM sqlite_master WHERE name=?').get(table).sql);
+      for(const row of db.prepare(`SELECT * FROM ${table}`).all()){
+        privacyDb.prepare(`INSERT INTO ${table} VALUES (${Object.keys(row).map(()=>'?').join(',')})`).run(...Object.values(row));
+      }
+    }
+    privacyDb.exec("UPDATE survey_waves SET respondents=4 WHERE team_id='T37'");
+    assert.equal(runQuery(privacyDb,'engagement',{teamId:'T37',months:12},'2026-09').rows.length,0);
+  } finally {privacyDb.close();}
 });
 test('Guided analyst interprets explicit teams and refuses individual causal claims',()=>{
-  const plan=answerQuestion('Recommend an action plan for North Emergency',data,docs,{months:12});
+  const plan=answerQuestion('Recommend an action plan for FCPS Elementary Teachers',data,docs,{months:12});
   assert.equal(plan.intent,'plan');assert.equal(plan.focusTeamId,'T01');assert.equal(plan.nextAction,'plan');assert.ok(plan.sources.some(s=>s.kind==='Gallup guidance'));
   assert.equal(interpretQuestion('Which individual is guaranteed to leave?',data,{}).intent,'limits');
   const unknown=answerQuestion('What is our revenue?',data,docs,{});assert.equal(unknown.intent,'unsupported');assert.equal(unknown.rows.length,0);

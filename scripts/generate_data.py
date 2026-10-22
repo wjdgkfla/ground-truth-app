@@ -1,4 +1,4 @@
-"""Reproducible fictional hospital workforce data; no real people or patients.
+"""Reproducible synthetic school workforce data; real district names, no real staff or students.
 
 Latent management, demand, labour-market and staffing factors jointly influence
 survey ratings and outcomes. They intentionally do not imply a causal estimate.
@@ -31,20 +31,23 @@ def date_in_month(month):
     return f'{month}-{rng.randint(1, calendar.monthrange(y, m)[1]):02}'
 
 sites = [
-    {'id': 'S01', 'name': 'North Medical Center', 'region': 'Northern Virginia'},
-    {'id': 'S02', 'name': 'Capitol Medical Center', 'region': 'Washington, DC'},
-    {'id': 'S03', 'name': 'Riverbend Hospital', 'region': 'Maryland'},
-    {'id': 'S04', 'name': 'Lakeside Medical Center', 'region': 'Maryland'},
-    {'id': 'S05', 'name': 'Westbridge Hospital', 'region': 'Northern Virginia'},
-    {'id': 'S06', 'name': 'South Regional Hospital', 'region': 'Virginia'},
+    {'id': 'S01', 'name': 'Fairfax County Public Schools', 'abbreviation': 'FCPS', 'region': 'Virginia'},
+    {'id': 'S02', 'name': 'Loudoun County Public Schools', 'abbreviation': 'LCPS', 'region': 'Virginia'},
+    {'id': 'S03', 'name': 'Prince William County Public Schools', 'abbreviation': 'PWCS', 'region': 'Virginia'},
 ]
 units = [
-    ('Emergency', 'Night', 48, 89000, 'Registered nurse', .28),
-    ('Medical-Surgical', 'Rotating', 58, 81000, 'Registered nurse', .23),
-    ('Critical Care', 'Day', 38, 97000, 'Registered nurse', .18),
-    ('Outpatient', 'Day', 32, 72000, 'Clinical specialist', .16),
-    ('Patient Access', 'Rotating', 35, 49000, 'Patient access specialist', .26),
-    ('Laboratory', 'Evening', 26, 67000, 'Laboratory technologist', .17),
+    ('Elementary Teachers', 'School day', 48, 79000, 'Elementary teacher', .18),
+    ('Secondary Teachers', 'School day', 58, 81000, 'Secondary teacher', .17),
+    ('Special Education', 'School day', 38, 83000, 'Special education teacher', .22),
+    ('Student Support', 'School day', 32, 76000, 'School counselor', .16),
+    ('School Operations', 'School day', 35, 49000, 'School administrative assistant', .20),
+    ('Instructional Assistants', 'School day', 26, 39000, 'Instructional assistant', .23),
+    ('Transportation', 'Split day', 48, 46000, 'School bus driver', .24),
+    ('School Nutrition', 'School day', 58, 38000, 'School nutrition assistant', .23),
+    ('Technology Support', 'School day', 38, 74000, 'Instructional technology specialist', .18),
+    ('Facilities', 'Evening', 32, 52000, 'Facilities technician', .16),
+    ('English Learner Support', 'School day', 35, 77000, 'English learner teacher', .19),
+    ('Library Services', 'School day', 26, 75000, 'School librarian', .17),
 ]
 first = ['Morgan', 'Avery', 'Jordan', 'Taylor', 'Casey', 'Alex', 'Riley', 'Sam', 'Jamie', 'Cameron', 'Drew', 'Robin']
 last = ['Bennett', 'Nguyen', 'Patel', 'Reed', 'Brooks', 'Chen', 'Ortiz', 'Walker', 'Shah', 'Lewis', 'Kim', 'Rivera']
@@ -78,21 +81,21 @@ def hire(team, month, initial=False):
     return e
 
 negative = {
-    'Resources': ['Finding a working workstation takes too much time at shift change.', 'The schedule leaves little cover when someone calls out.', 'We have the supplies, but getting them to the right place is slow.', 'Two people called out and the rest of us absorbed the load.'],
-    'Recognition': ['The difficult shifts pass without much acknowledgement.', 'I hear when something goes wrong more often than when it goes well.', 'Recognition tends to go to the same few people.', 'Small wins on the evening shift rarely get noticed.'],
+    'Resources': ['Finding a working workstation takes too much time at the start of the school day.', 'The schedule leaves little cover when someone calls out.', 'We have the supplies, but getting them to the right place is slow.', 'Two people called out and the rest of us absorbed the load.'],
+    'Recognition': ['The difficult school days pass without much acknowledgement.', 'I hear when something goes wrong more often than when it goes well.', 'Recognition tends to go to the same few people.', 'Small wins on the support teams rarely get noticed.'],
     'Development support': ['I would like a clearer path to the next role.', 'Training gets cancelled when we are short staffed.', 'I am not sure which skills would help me progress here.', 'I asked about development but there has not been a follow-up.'],
-    'Voice': ['We raise workflow ideas but rarely hear what happened to them.', 'I would speak up more if I knew the feedback would be acted on.', 'Changes arrive before the team has a chance to comment.', 'The team sees the handoff problems but has little input into the fix.'],
-    'Expectations': ['Priorities change between shifts without much explanation.', 'Different supervisors give different answers about what comes first.', 'We need a clearer handoff about unfinished work.', 'I know my role but not always what matters most on a busy day.'],
+    'Voice': ['We raise workflow ideas but rarely hear what happened to them.', 'I would speak up more if I knew the feedback would be acted on.', 'Changes arrive before the team has a chance to comment.', 'The team sees the coordination problems but has little input into the fix.'],
+    'Expectations': ['Priorities change between school days without much explanation.', 'Different supervisors give different answers about what comes first.', 'We need a clearer coordination about unfinished work.', 'I know my role but not always what matters most on a busy day.'],
     'Learning': ['Protected learning time is the first thing cut when demand rises.', 'Cross-training would help, but there is no time in the schedule.', 'I would like more chances to learn from experienced colleagues.', 'It has been months since I could attend a learning session.'],
 }
-positive = ['My colleagues step in when a shift gets difficult.', 'Our supervisor follows up on concerns now.', 'The handoff checklist has reduced confusion for new staff.', 'I know who to ask when something needs fixing.', 'People here care about doing good work.', 'The team meeting gave us a practical way to raise small problems.', 'The recent training was useful and immediately applicable.', 'I appreciate having a say in our scheduling arrangements.']
-contexts = ['', ' It is more noticeable during peak periods.', ' It affects new starters most.', ' The last few weeks have been especially busy.', ' We have discussed this in the huddle.', ' There has been some improvement since spring.', ' It varies depending on who is covering.', ' I still enjoy working with the team.', ' A small change would make a difference.']
+positive = ['My colleagues step in when a school day gets difficult.', 'Our supervisor follows up on concerns now.', 'The coordination checklist has reduced confusion for new staff.', 'I know who to ask when something needs fixing.', 'People here care about doing good work.', 'The team meeting gave us a practical way to raise small problems.', 'The recent training was useful and immediately applicable.', 'I appreciate having a say in our scheduling arrangements.']
+contexts = ['', ' It is more noticeable during peak periods.', ' It affects new starters most.', ' The last few weeks have been especially busy.', ' We have discussed this in the staff meeting.', ' There has been some improvement since spring.', ' It varies depending on who is covering.', ' I still enjoy working with the team.', ' A small change would make a difference.']
 
 for si, site in enumerate(sites):
     for ui, (unit, shift, target, salary, role, turnover) in enumerate(units):
-        team = {'id': f'T{si * 6 + ui + 1:02}', 'site_id': site['id'],
-                'name': f'{site["name"].split()[0]} {unit}', 'unit': unit, 'shift': shift,
-                'manager': f'{first[(si * 6 + ui) % len(first)]} {last[(si * 3 + ui) % len(last)]}',
+        team = {'id': f'T{si * len(units) + ui + 1:02}', 'site_id': site['id'],
+                'name': f'{site["abbreviation"]} {unit}', 'unit': unit, 'shift': shift,
+                'manager': f'{first[(si * len(units) + ui) % len(first)]} {last[(si * 3 + ui) % len(last)]}',
                 'budgeted_headcount': target + rng.randint(-4, 7), 'start_month': '2024-10',
                 '_salary': salary, '_role': role, '_turnover': turnover,
                 '_culture': rng.normalvariate(0, .34), '_market': rng.normalvariate(0, .04),
@@ -106,9 +109,9 @@ teams[0].update(_culture=-.3, _resources=-.45)
 teams[7].update(_culture=-.36, _recognition=-.6)
 teams[14].update(_culture=.44, _market=.14)
 teams[23].update(_culture=-.36, _market=-.13)
-teams.append({'id':'T37', 'site_id':'S05', 'name':'Westbridge Infusion', 'unit':'Outpatient',
-              'shift':'Day', 'manager':'Dana Ellis', 'budgeted_headcount':7, 'start_month':'2026-07',
-              '_salary':76000, '_role':'Clinical specialist', '_turnover':.14,
+teams.append({'id':'T37', 'site_id':'S03', 'name':'PWCS New Educator Support', 'unit':'Student Support',
+              'shift':'School day', 'manager':'Dana Ellis', 'budgeted_headcount':24, 'start_month':'2026-07',
+              '_salary':76000, '_role':'Teacher mentor', '_turnover':.14,
               '_culture':.2, '_market':0, '_resources':0, '_recognition':0, '_growth':0})
 
 for team in teams:
@@ -118,7 +121,7 @@ for team in teams:
     for mi in range(start_i, 24):
         month = month_string(mi)
         number = int(month[-2:])
-        season = .22 if number in [12, 1, 2] else (-.08 if number in [6, 7] else 0)
+        season = .22 if number in [8, 9, 5] else (-.08 if number in [6, 7] else 0)
         pressure = season + rng.normalvariate(0, .16)
         if team['id'] == 'T01' and mi >= 11:
             pressure += .38
@@ -166,9 +169,9 @@ for team in teams:
         absent = round(scheduled * clamp(.039+.015*pressure+.009*(3.8-need)+rng.normalvariate(0,.006),.016,.088))
         overtime = round(scheduled * clamp(.045+.13*max(0,1-avg/team['budgeted_headcount'])+.07*max(0,pressure)+rng.normalvariate(0,.012),.012,.16))
         worked = scheduled - absent + overtime
-        nominal_rate = {'Emergency':.75,'Medical-Surgical':.52,'Critical Care':.34,'Outpatient':1.9,'Patient Access':3.3,'Laboratory':4.2}[team['unit']]
+        nominal_rate = 1.0  # Synthetic service-task index; not student achievement or teacher effectiveness.
         prod = clamp(98+5.2*(need-3.8)-6*pressure+rng.normalvariate(0,4),75,118)
-        encounters = round(worked * nominal_rate * prod/100)
+        service_tasks = round(worked * nominal_rate * prod/100)
         answered = rng.randint(45, 130)
         favorable_rate = clamp(.79+.048*(need-3.8)-.035*pressure+rng.normalvariate(0,.035),.60,.96)
         favorable = sum(rng.random()<favorable_rate for _ in range(answered))
@@ -177,8 +180,8 @@ for team in teams:
                         'headcount_end':ending,'average_headcount':avg,
                         'budgeted_headcount':team['budgeted_headcount'],'scheduled_hours':scheduled,
                         'absence_hours':absent,'overtime_hours':overtime,'worked_hours':worked,
-                        'encounters':encounters,'target_encounters_per_hour':nominal_rate,
-                        'patient_responses':answered,'patient_favorable':favorable,
+                        'service_tasks':service_tasks,'target_service_tasks_per_hour':nominal_rate,
+                        'family_responses':answered,'family_favorable':favorable,
                         'estimated_replacement_cost':round(sum(e['annual_salary']*.35 for e in exits if e['exit_type']=='Voluntary')),
                         'safety_incidents':sum(rng.random()<.0014*(1+max(0,pressure)) for _ in range(max(1,round(avg))))})
         if mi % 3 == 2:
@@ -186,8 +189,6 @@ for team in teams:
             eligible = ending
             response_rate = clamp(.79+.07*(need-3.8)+rng.normalvariate(0,.045),.50,.94)
             respondents = min(eligible,max(1,round(eligible*response_rate)))
-            if team['id']=='T37':
-                respondents = 4
             survey_rows = []
             for ri in range(respondents):
                 disposition = rng.normalvariate(0,.37)
@@ -222,12 +223,12 @@ for team in teams:
                                  'month':month,'theme':theme,'sentiment':sentiment,'text':text})
         previous_need = need
 
-seed_plans = [('T08','Recognition','Shift recognition routine'),('T19','Resources','Resource and handoff review'),('T31','Progress conversations','Monthly progress check-ins')]
+seed_plans = [('T08','Recognition','Staff recognition routine'),('T19','Resources','Resource and coordination review'),('T31','Progress conversations','Monthly progress check-ins')]
 for ti, theme, title in seed_plans:
     team=next(t for t in teams if t['id']==ti)
     for ai,task in enumerate(['Listen to the team and agree the priority','Launch the agreed management routine','Review completion and team feedback','Compare engagement and operational outcomes']):
         actions.append({'id':f'A-{ti}-{ai+1}','plan_id':f'P-{ti}','team_id':ti,'plan_title':title,
-                        'theme':theme,'task':task,'owner':team['manager'] if ai!=1 else 'Shift leads',
+                        'theme':theme,'task':task,'owner':team['manager'] if ai!=1 else 'Team leads',
                         'created_date':'2026-03-02','due_date':['2026-03-13','2026-03-27','2026-06-12','2026-10-09' if ti=='T08' else '2026-10-23'][ai],
                         'status':'Done' if ai<3 else 'In progress','budget':1200 if ai==1 else 0,
                         'measure':['Meeting and priority recorded','Weekly routine logged','Staff pulse and completion review','Quarterly comparison with staffing context'][ai]})
@@ -247,27 +248,29 @@ for ni,need in enumerate(catalog):
         # Independent deterministic implementation records; no changes to existing workforce RNG.
         status=['Completed','Completed','Adapted','Stalled','Stopped'][idx%5]
         delivered={'Completed':12,'Adapted':8,'Stalled':3,'Stopped':5}[status]
-        barrier={'Completed':'One session rescheduled around service demand; all shifts reached.',
-                 'Adapted':'Attendance fell on rotating shifts; moved the routine to handoff overlap.',
-                 'Stalled':'Coverage vacancies prevented protected time; site champion support requested.',
+        barrier={'Completed':'One session rescheduled around service demand; all staff groups reached.',
+                 'Adapted':'Attendance fell on split schedules; moved the routine to coordination overlap.',
+                 'Stalled':'Coverage vacancies prevented protected time; district champion support requested.',
                  'Stopped':'Team reported added workload; paused the routine and agreed a simpler approach.'}[status]
         workforce=next(r for r in monthly if r['team_id']==team['id'] and r['month']==before)
         interventions.append({'id':f'I{idx+1:03}','team_id':team['id'],'team_name':team['name'],
             'unit':team['unit'],'headcount':workforce['headcount_end'],'item_code':need['code'],
             'theme':need['theme'],'option_id':f'{need["code"]}-{oi+1}','title':need['options'][oi][0],
             'baseline_month':before,'start_date':launch,'followup_month':following,
-            'change':['Team turnover or new hires','Higher service demand','New manager','Shift or workflow change'][idx%4],
+            'change':['Team turnover or new hires','Higher service demand','New manager','Schedule or workflow change'][idx%4],
             'manager_minutes_week':[10,30,60][oi],'approved_budget':[0,350,1800][oi],
-            'authority':'Site sponsor' if oi==2 else 'Team manager','planned_sessions':12,
+            'authority':'District sponsor' if oi==2 else 'Team manager','planned_sessions':12,
             'delivered_sessions':delivered,'status':status,'barrier':barrier,
             'followup_decision':{'Completed':'Continue with monthly checks','Adapted':'Adapt timing and review in 30 days','Stalled':'Escalate coverage barrier before restarting','Stopped':'Stop and discuss a lower-burden alternative'}[status]})
 
 public_teams=[{k:v for k,v in t.items() if not k.startswith('_')} for t in teams]
-dataset={'organization':{'name':'Meridian Health','description':'Regional hospital and outpatient network',
+dataset={'organization':{'name':'Virginia School Workforce','description':'Synthetic public-school workforce demonstration',
+                         'disclaimer':'Demonstration only — synthetic workforce data; not official district statistics or an endorsement. Staff groups are fictional samples, not district-wide totals.',
                          'as_of':'2026-09-30','planning_date':'2026-10-16','start_month':'2024-10','end_month':'2026-09',
                          'minimum_respondents':5,'replacement_cost_salary_fraction':.35},
          'sites':sites,'items':[{'code':c,'label':l,'level':v} for c,l,v in items],
          'teams':public_teams,'monthly':monthly,'surveys':surveys,'comments':comments,'actions':actions,'interventions':interventions}
+dataset['organization']['record_counts']={'employment_history':len(employees)}
 (OUT/'demo.json').write_text(json.dumps(dataset,separators=(',',':')))
 (OUT/'employees.json').write_text(json.dumps(employees,separators=(',',':')))
 (OUT/'responses.json').write_text(json.dumps(responses,separators=(',',':')))
@@ -300,7 +303,7 @@ connection.commit()
 connection.close()
 build_path.replace(db_path)
 
-manifest={'seed':20261014,'provenance':'Purpose-built synthetic capstone data; fictional organization and people.',
+manifest={'seed':20261014,'provenance':'Purpose-built synthetic capstone data; real district names used for illustration only; all workforce records and people are synthetic, not official district statistics.',
           'tables':{k:len(v) for k,v in tables.items()},'period':'2024-10 to 2026-09',
           'generation':'Shared latent management, staffing, market and seasonal factors; lagged noisy outcomes.',
           'limitations':['No causal interpretation of generated associations','No Gallup percentile norms or engagement-index classification are fabricated','Anonymous survey response IDs are not linked to employee identities','Small-team surveys must be suppressed at five or fewer respondents','Replacement cost multiplier is an editable planning assumption, not research evidence']}
@@ -317,5 +320,5 @@ with zipfile.ZipFile(PUBLIC/'meridian-data-package.zip','w',zipfile.ZIP_DEFLATED
     package.write(db_path,'meridian.db')
     package.write(OUT/'manifest.json','manifest.json')
     package.write(dictionary_path,'dictionary.json')
-    package.writestr('README.txt','Meridian Health capstone data package. Fictional, reproducibly generated records.\nSee manifest.json for provenance and dictionary.json for grains, joins and units.\nNo real employees, patients or Gallup client data.\n')
+    package.writestr('README.txt','Virginia School Workforce capstone data package. Fictional, reproducibly generated records.\nSee manifest.json for provenance and dictionary.json for grains, joins and units.\nNo real employees, students or Gallup client data.\n')
 print(json.dumps(manifest,indent=2))
