@@ -183,6 +183,28 @@ test('Azure connection uses the resource endpoint, api-key header and exact depl
   const sent=JSON.parse(calls.at(-1).body);assert.equal(sent.model,'gpt-4.1-mini');assert.equal(sent.max_output_tokens,250);assert.equal(sent.reasoning,undefined);
 });
 
+for(const deployment of ['gpt-5.1','gpt-5.4'])test(`${deployment} connection retains its deployment for analyst requests without mini-only reasoning`,async t=>{
+  configure(t);
+  const calls=[];
+  t.mock.method(globalThis,'fetch',async(url,options)=>{calls.push({url,...options});return output();});
+  const response=await POST(request('POST',{provider:'azure',endpoint:SCHOOL_AZURE_ENDPOINT,apiKey:'a'.repeat(32),model:deployment}));
+  assert.equal(response.status,200);
+  assert.equal((await response.json()).model,deployment);
+  const cookie=response.headers.get('set-cookie').split(';')[0];
+  assert.equal(readAISession(request('GET',undefined,{cookie})).model,deployment);
+  const result=await analyst(request('POST',{message:'Show workforce overview',filters},{cookie},'analyst'));
+  assert.equal((await result.json()).mode,'AI question interpretation');
+  assert.equal(calls.length,2);
+  for(const call of calls){
+    assert.equal(call.url,'https://gw-sb-12.openai.azure.com/openai/responses?api-version=2025-03-01-preview');
+    const body=JSON.parse(call.body);
+    assert.equal(body.model,deployment);
+    assert.equal(body.reasoning,undefined);
+    assert.equal(body.max_output_tokens,1600);
+    assert.equal(body.text.format.strict,true);
+  }
+});
+
 test('Azure accepts only HTTPS resource hosts and cannot route credentials to custom hosts or paths',async t=>{
   configure(t);let calls=0;
   t.mock.method(globalThis,'fetch',async()=>{calls++;return output();});
