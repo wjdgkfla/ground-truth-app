@@ -97,7 +97,7 @@ export default function Dashboard({data,knowledge}){
     const q=(text||question).trim();if(!q||busy)return;setQuestion('');setBusy(true);setAnalystOpen(true);
     setMessages(prev=>[...prev,{type:'user',text:q}]);
     try{
-      const response=await fetch('/api/analyst',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:q,filters:{siteId,months,teamId:tab==='teams'?selected.id:''},documents:uploadedDocs})});
+      const response=await fetch('/api/analyst',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:q,filters:{siteId,months,teamId:tab==='teams'&&!evidence?selected.id:''},documents:uploadedDocs})});
       const result=await response.json();if(!response.ok)throw new Error(result.error||'Analysis failed.');setMessages(prev=>[...prev,{type:'assistant',...result}]);followAnswer(result);
     }catch(e){setMessages(prev=>[...prev,{type:'error',text:e.message}]);}finally{setBusy(false);}
   }
