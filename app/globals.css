@@ -34,3 +34,6 @@
 .board-report .report-p{margin-bottom:6px}
 .board-report>.heading-buttons{margin-top:22px;padding:0 23px}
 @media (max-width:900px){.board-report .metrics-grid{grid-template-columns:repeat(2,1fr);padding:0 20px}.board-report .report-h,.board-report .report-p,.board-report .chart-note,.board-report>.heading-buttons{padding-left:20px;padding-right:20px}}
+
+.agent-text p,.agent-text ul{margin:0 0 8px}.agent-text ul{padding-left:18px}.agent-text li{margin-bottom:4px}
+.answer-chart{margin:8px 0 4px;padding:10px 6px 2px;border:1px solid var(--line);border-radius:10px;background:#fbfcfa}.answer-chart>strong{display:block;padding:0 8px 4px;font-size:12px}

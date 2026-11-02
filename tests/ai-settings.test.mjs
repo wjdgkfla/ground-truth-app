@@ -94,7 +94,7 @@ test('Test/connect verifies a Responses call, isolates browser credentials and d
 
   process.env.OPENAI_API_KEY='sk-project-key-1234567890';
   const query=await analyst(request('POST',{message:'Show the workforce overview',filters},{cookie},'analyst'));
-  assert.equal(query.status,200);assert.equal((await query.json()).mode,'AI question interpretation');
+  assert.equal(query.status,200);assert.equal((await query.json()).mode,'AI analyst');
   assert.equal(calls.at(-1).headers.Authorization,`Bearer ${key}`);
   const second=await POST(request('POST',{apiKey:secondKey,model:'gpt-4.1-mini'}));
   const secondCookie=second.headers.get('set-cookie').split(';')[0];
@@ -167,20 +167,21 @@ test('Azure connection uses the resource endpoint, api-key header and exact depl
   assert.equal(calls.length,1);
   process.env.OPENAI_API_KEY=key;
   const analysis=await analyst(request('POST',{message:'Show workforce overview',filters},{cookie},'analyst'));
-  assert.equal((await analysis.json()).mode,'AI question interpretation');
+  assert.equal((await analysis.json()).mode,'AI analyst');
   assert.equal(calls.length,2);
   for(const call of calls){
     assert.equal(call.url,'https://gw-sb-12.openai.azure.com/openai/responses?api-version=2025-03-01-preview');
     assert.equal(call.headers['api-key'],azureKey);assert.equal(call.headers.Authorization,undefined);
     assert.equal(call.redirect,'error');
-    const sent=JSON.parse(call.body);assert.equal(sent.model,'school-analytics-deployment');assert.equal(sent.store,false);assert.equal(sent.text.format.strict,true);
-    assert.equal(sent.max_output_tokens,1600);assert.equal(sent.reasoning,undefined);
+    const sent=JSON.parse(call.body),verify=call===calls[0];assert.equal(sent.model,'school-analytics-deployment');assert.equal(sent.store,false);
+    if(verify){assert.equal(sent.text.format.strict,true);assert.equal(sent.max_output_tokens,1600);}else{assert.equal(sent.tools.length,1);assert.equal(sent.max_output_tokens,12000);}
+    assert.equal(sent.reasoning,undefined);
   }
   assert.equal(process.env.OPENAI_API_KEY,key);
   const direct=await analyst(request('POST',{message:'Show workforce overview',filters},{},'analyst'));
-  assert.equal((await direct.json()).mode,'AI question interpretation');
+  assert.equal((await direct.json()).mode,'AI analyst');
   assert.equal(calls.at(-1).url,'https://api.openai.com/v1/responses');assert.equal(calls.at(-1).headers.Authorization,`Bearer ${key}`);
-  const sent=JSON.parse(calls.at(-1).body);assert.equal(sent.model,'gpt-4.1-mini');assert.equal(sent.max_output_tokens,250);assert.equal(sent.reasoning,undefined);
+  const sent=JSON.parse(calls.at(-1).body);assert.equal(sent.model,'gpt-4.1-mini');assert.equal(sent.max_output_tokens,12000);assert.equal(sent.reasoning,undefined);
 });
 
 for(const deployment of ['gpt-5.1','gpt-5.4'])test(`${deployment} connection retains its deployment for analyst requests without mini-only reasoning`,async t=>{
@@ -193,15 +194,15 @@ for(const deployment of ['gpt-5.1','gpt-5.4'])test(`${deployment} connection ret
   const cookie=response.headers.get('set-cookie').split(';')[0];
   assert.equal(readAISession(request('GET',undefined,{cookie})).model,deployment);
   const result=await analyst(request('POST',{message:'Show workforce overview',filters},{cookie},'analyst'));
-  assert.equal((await result.json()).mode,'AI question interpretation');
+  assert.equal((await result.json()).mode,'AI analyst');
   assert.equal(calls.length,2);
   for(const call of calls){
     assert.equal(call.url,'https://gw-sb-12.openai.azure.com/openai/responses?api-version=2025-03-01-preview');
-    const body=JSON.parse(call.body);
+    const body=JSON.parse(call.body),verify=call===calls[0];
     assert.equal(body.model,deployment);
-    assert.equal(body.reasoning,undefined);
-    assert.equal(body.max_output_tokens,1600);
-    assert.equal(body.text.format.strict,true);
+    assert.deepEqual(body.reasoning,verify?undefined:{effort:'low'});
+    assert.equal(body.max_output_tokens,verify?1600:12000);
+    if(verify)assert.equal(body.text.format.strict,true);
   }
 });
 
@@ -233,14 +234,14 @@ test('Course gpt-5-mini deployment uses the approved Azure request for verificat
   assert.equal(response.status,200);
   const cookie=response.headers.get('set-cookie').split(';')[0];
   const analysis=await analyst(request('POST',{message:'Show workforce overview',filters},{cookie},'analyst'));
-  assert.equal((await analysis.json()).mode,'AI question interpretation');
+  assert.equal((await analysis.json()).mode,'AI analyst');
   assert.equal(calls.length,2);
   for(const call of calls){
     assert.equal(call.url,'https://gw-sb-12.openai.azure.com/openai/responses?api-version=2025-03-01-preview');
     assert.equal(call.headers['api-key'],azureKey);assert.equal(call.headers.Authorization,undefined);assert.equal(call.redirect,'error');
-    const sent=JSON.parse(call.body);
-    assert.equal(sent.model,'gpt-5-mini');assert.equal(sent.max_output_tokens,1600);assert.deepEqual(sent.reasoning,{effort:'minimal'});
-    assert.equal(sent.store,false);assert.equal(sent.text.format.strict,true);
+    const sent=JSON.parse(call.body),verify=call===calls[0];
+    assert.equal(sent.model,'gpt-5-mini');assert.equal(sent.max_output_tokens,verify?1600:12000);assert.deepEqual(sent.reasoning,verify?{effort:'minimal'}:{effort:'low'});
+    assert.equal(sent.store,false);if(verify)assert.equal(sent.text.format.strict,true);
   }
   calls.length=0;
   const result=await modelInterpret('Show overview',loadData(),filters,{provider:'azure',endpoint:SCHOOL_AZURE_ENDPOINT,apiKey:azureKey,model:'gpt-4.1-mini'});
