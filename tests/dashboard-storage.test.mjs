@@ -62,7 +62,7 @@ test('Dashboard reloads and edits long legacy text without replacing saved plans
   p.notes=long;p.actions=p.actions.map(a=>({...a,task:long,owner:long,measure:long}));
   const plans=[p,{...p,id:'another-legacy-plan',teamName:'Another team plan'}],view=mount(t,JSON.stringify(plans));
   assert.deepEqual(JSON.parse(view.stored),plans);
-  view.click(node=>node.props['aria-label']==='Staff action plans');
+  view.click(node=>node.props['aria-label']==='Action Plans');
   view.click(node=>text(node).includes(p.teamName));
   const notes=elements(view.render()).find(node=>node.type==='textarea'&&node.props.value===long);
   assert.ok(notes);notes.props.onChange({target:{value:long+' Added note.'}});view.render();
@@ -73,7 +73,7 @@ test('Dashboard reloads and edits long legacy text without replacing saved plans
 test('Dashboard retains original saved bytes after parse or validation failure',async t=>{
   for(const raw of ['{broken JSON',' {"saved":"original bytes"}\n',''])await t.test(JSON.stringify(raw),t=>{
     const view=mount(t,raw);
-    view.click(node=>node.props['aria-label']==='Staff action plans');
+    view.click(node=>node.props['aria-label']==='Action Plans');
     assert.match(text(view.render()),/Browser saving is paused/);
     assert.equal(view.stored,raw);assert.equal(view.writes,0);
   });
@@ -96,7 +96,7 @@ test('Delayed and overlapping imports retain intervening edits, reviews and new 
   const p={...createPlan(teamSummaries(data).find(t=>t.id==='T036'),'Resources','2026-03-01'),id:'original-plan'};
   const incoming={...p,id:'imported-plan'},other={...p,id:'other-import'},created={...p,id:'new-plan'};
   const view=mount(t,JSON.stringify([p]));
-  view.click(node=>node.props['aria-label']==='Staff action plans');
+  view.click(node=>node.props['aria-label']==='Action Plans');
   const finishFirst=delayedImport(view,[incoming]),finishSecond=delayedImport(view,[other]);
   view.click(node=>text(node).includes(p.teamName));
   elements(view.render()).find(node=>node.type==='input'&&node.props['aria-label']==='Action 1 title').props.onChange({target:{value:'Edited while importing'}});
@@ -118,7 +118,7 @@ test('Delayed and overlapping imports retain intervening edits, reviews and new 
 test('Overlapping imports enforce the latest 200-plan limit without losing edits',async t=>{
   const p=createPlan(teamSummaries(data).find(t=>t.id==='T036'),'Resources','2026-03-01');
   const plans=Array.from({length:199},(_,i)=>({...p,id:`plan-${i}`})),view=mount(t,JSON.stringify(plans));
-  view.click(node=>node.props['aria-label']==='Staff action plans');
+  view.click(node=>node.props['aria-label']==='Action Plans');
   const finishFirst=delayedImport(view,[{...p,id:'first-import'}]),finishSecond=delayedImport(view,[{...p,id:'second-import'}]);
   view.click(node=>text(node).includes(p.teamName));
   elements(view.render()).find(node=>node.type==='textarea').props.onChange({target:{value:'Retain this latest note'}});view.render();
@@ -132,7 +132,7 @@ test('Overlapping imports enforce the latest 200-plan limit without losing edits
 
 test('Delayed imports validate the latest edited actions and leave rejected merges intact',async t=>{
   const p=createPlan(teamSummaries(data).find(t=>t.id==='T036'),'Resources','2026-03-01'),view=mount(t,JSON.stringify([p]));
-  view.click(node=>node.props['aria-label']==='Staff action plans');
+  view.click(node=>node.props['aria-label']==='Action Plans');
   const finish=delayedImport(view,[{...p,id:'imported-plan'}]);
   view.click(node=>text(node).includes(p.teamName));
   elements(view.render()).find(node=>node.type==='input'&&node.props.type==='date').props.onChange({target:{value:''}});view.render();
@@ -144,7 +144,7 @@ test('Delayed imports validate the latest edited actions and leave rejected merg
 test('A new plan created during a delayed import is included in capacity validation',async t=>{
   const p=createPlan(teamSummaries(data).find(t=>t.id==='T036'),'Resources','2026-03-01');
   const plans=Array.from({length:199},(_,i)=>({...p,id:`plan-${i}`})),view=mount(t,JSON.stringify(plans));
-  view.click(node=>node.props['aria-label']==='Staff action plans');
+  view.click(node=>node.props['aria-label']==='Action Plans');
   const finish=delayedImport(view,[{...p,id:'imported-plan'}]);
   addPlan(view,{...p,id:'new-plan'});
   const saved=view.stored;

@@ -16,3 +16,21 @@
 .main-footer .education-data-note{font-size:10px;color:#596c60;line-height:1.6}.workspace strong{font-size:12px}.filter-group select{max-width:300px}
 
 .evidence-banner{display:flex;align-items:center;gap:12px;background:#e4f1ec;border:1px solid #b9dccf;border-radius:10px;padding:8px 14px;margin-bottom:14px;font-size:13px}.evidence-banner button{margin-left:auto;border:0;background:none;color:#157b67;text-decoration:underline;cursor:pointer;font:inherit}.team-table tr.evidence-row td{background:#fff3c4}.team-table tr.evidence-row td:first-child{box-shadow:inset 3px 0 #e0a800}.team-table td{transition:background .6s}
+
+.workspace-wrap{position:relative}.workspace-wrap .workspace{width:100%;text-align:left}
+.role-menu{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:30;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(20,40,35,.12);padding:6px}
+.role-menu button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;padding:9px 10px;border-radius:8px;text-align:left}.role-menu button span{font-size:12px;color:#7d8c87}.role-menu button:hover,.role-menu button.selected{background:#eef6f2}
+.focus-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.text-button.light{color:inherit;opacity:.85}.focus-note{font-size:12px;opacity:.8;margin-top:12px}
+.board-report .report-h{margin:26px 0 10px;font-size:15px}.report-p{font-size:14px}.board-report .heading-buttons{margin-top:18px}
+@media print{.sidebar,.topbar,.filterbar,.heading-buttons,.page-heading{display:none!important}.main-shell{margin:0!important}}
+
+[hidden]{display:none!important}
+.role-menu{display:grid;gap:10px;padding:12px}.role-menu .role-help{font-size:12px;color:#6b7a75}
+.role-menu .radio-row{display:flex;align-items:center;gap:8px;font-size:14px}.role-menu select{width:100%}
+.board-report{padding-bottom:26px}
+.board-report .metrics-grid{padding:0 23px;margin-bottom:10px}
+.board-report .report-h{margin:34px 0 14px;padding:0 23px}
+.board-report .report-p,.board-report .chart-note{padding-left:23px;padding-right:23px}
+.board-report .report-p{margin-bottom:6px}
+.board-report>.heading-buttons{margin-top:22px;padding:0 23px}
+@media (max-width:900px){.board-report .metrics-grid{grid-template-columns:repeat(2,1fr);padding:0 20px}.board-report .report-h,.board-report .report-p,.board-report .chart-note,.board-report>.heading-buttons{padding-left:20px;padding-right:20px}}
