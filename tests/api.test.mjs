@@ -8,10 +8,10 @@ function request(message,extra={},headers={}){
 test('Browser origin is matched against the requested host behind the runtime proxy',async()=>{
   // Regression: Next internally reports localhost while the browser's Host and
   // Origin both identify the requested public site. This must be accepted.
-  const response=await POST(request('Recommend an action plan for FCPS Elementary Teachers'));
+  const response=await POST(request('Recommend an action plan for Garrison Elementary School'));
   assert.equal(response.status,200);const body=await response.json();
-  assert.equal(body.focusTeamId,'T01');assert.equal(body.evidence.resultCount,1);
-  assert.equal(body.rows[0].team,'FCPS Elementary Teachers');assert.ok(body.evidence.preview[0].voluntary_exits>0);
+  assert.equal(body.focusTeamId,'T036');assert.equal(body.evidence.resultCount,1);
+  assert.equal(body.rows[0].team,'Garrison Elementary School');assert.ok(body.evidence.preview[0].voluntary_exits>0);
 });
 test('Cross-site requests and unknown scopes are rejected',async()=>{
   assert.equal((await POST(request('Show turnover',{}, {origin:'https://other.example'}))).status,403);
@@ -29,5 +29,5 @@ test('Unsupported questions do not invent business results',async()=>{
   const body=await response.json();assert.equal(body.intent,'unsupported');assert.equal(body.rows.length,0);
 });
 test('Runtime health proves SQLite data is readable',async()=>{
-  const response=await GET();const body=await response.json();assert.equal(body.status,'ok');assert.equal(body.operatingRecords,867);assert.equal(body.teams,37);
+  const response=await GET();const body=await response.json();assert.equal(body.status,'ok');assert.equal(body.operatingRecords,6540);assert.equal(body.teams,109);
 });

@@ -1,4 +1,8 @@
 id,name,abbreviation,region
-S01,Fairfax County Public Schools,FCPS,Virginia
-S02,Loudoun County Public Schools,LCPS,Virginia
-S03,Prince William County Public Schools,PWCS,Virginia
+S01,District-level units,District-level units,District
+S02,Early learning,Early learning,District
+S03,Elementary,Elementary,District
+S04,Middle,Middle,District
+S05,High,High,District
+S06,Education campus,Education campus,District
+S07,Alternative program,Alternative program,District

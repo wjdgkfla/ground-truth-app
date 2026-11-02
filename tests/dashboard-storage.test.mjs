@@ -58,7 +58,7 @@ function addPlan(view,plan){
 }
 
 test('Dashboard reloads and edits long legacy text without replacing saved plans',t=>{
-  const p=createPlan(teamSummaries(data).find(t=>t.id==='T01'),'Resources','2026-03-01'),long='Legacy team discussion. '.repeat(200);
+  const p=createPlan(teamSummaries(data).find(t=>t.id==='T036'),'Resources','2026-03-01'),long='Legacy team discussion. '.repeat(200);
   p.notes=long;p.actions=p.actions.map(a=>({...a,task:long,owner:long,measure:long}));
   const plans=[p,{...p,id:'another-legacy-plan',teamName:'Another team plan'}],view=mount(t,JSON.stringify(plans));
   assert.deepEqual(JSON.parse(view.stored),plans);
@@ -85,23 +85,15 @@ test('Dashboard seeds and saves plans only when browser storage is empty',t=>{
   assert.ok(view.writes>0);
 });
 
-test('Saved healthcare seed plans migrate to education without losing edits and keep a backup',t=>{
-  const seed={...createPlan(teamSummaries(data).find(t=>t.id==='T08'),'Recognition','2026-03-02'),id:'P-T08'};
-  const legacy={...seed,teamName:'Capitol Medical-Surgical',title:'Shift recognition routine',notes:'Keep my edited discussion notes.'};
-  legacy.actions[0].status='In progress';
-  const raw=JSON.stringify([legacy]),view=mount(t,raw);
-  const saved=JSON.parse(view.stored)[0];
-  assert.equal(saved.teamName,'FCPS School Nutrition');
-  assert.equal(saved.title,'Staff recognition routine');
-  assert.equal(saved.notes,legacy.notes);
-  assert.deepEqual(saved.actions,legacy.actions);
-  assert.ok([...view.backups.values()].includes(raw));
-  view.click(node=>node.props['aria-label']==='Staff action plans');
-  assert.doesNotMatch(text(view.render()),/Medical-Surgical|Shift recognition/);
+test('Saved plans load unchanged and no backup is written',t=>{
+  const plan={...createPlan(teamSummaries(data).find(t=>t.id==='T036'),'Recognition','2026-03-02'),notes:'Keep my edited discussion notes.'};
+  const view=mount(t,JSON.stringify([plan]));
+  assert.deepEqual(JSON.parse(view.stored),[plan]);
+  assert.equal(view.backups.size,0);
 });
 
 test('Delayed and overlapping imports retain intervening edits, reviews and new plans',async t=>{
-  const p={...createPlan(teamSummaries(data).find(t=>t.id==='T01'),'Resources','2026-03-01'),id:'original-plan'};
+  const p={...createPlan(teamSummaries(data).find(t=>t.id==='T036'),'Resources','2026-03-01'),id:'original-plan'};
   const incoming={...p,id:'imported-plan'},other={...p,id:'other-import'},created={...p,id:'new-plan'};
   const view=mount(t,JSON.stringify([p]));
   view.click(node=>node.props['aria-label']==='Staff action plans');
@@ -124,7 +116,7 @@ test('Delayed and overlapping imports retain intervening edits, reviews and new 
 });
 
 test('Overlapping imports enforce the latest 200-plan limit without losing edits',async t=>{
-  const p=createPlan(teamSummaries(data).find(t=>t.id==='T01'),'Resources','2026-03-01');
+  const p=createPlan(teamSummaries(data).find(t=>t.id==='T036'),'Resources','2026-03-01');
   const plans=Array.from({length:199},(_,i)=>({...p,id:`plan-${i}`})),view=mount(t,JSON.stringify(plans));
   view.click(node=>node.props['aria-label']==='Staff action plans');
   const finishFirst=delayedImport(view,[{...p,id:'first-import'}]),finishSecond=delayedImport(view,[{...p,id:'second-import'}]);
@@ -139,7 +131,7 @@ test('Overlapping imports enforce the latest 200-plan limit without losing edits
 });
 
 test('Delayed imports validate the latest edited actions and leave rejected merges intact',async t=>{
-  const p=createPlan(teamSummaries(data).find(t=>t.id==='T01'),'Resources','2026-03-01'),view=mount(t,JSON.stringify([p]));
+  const p=createPlan(teamSummaries(data).find(t=>t.id==='T036'),'Resources','2026-03-01'),view=mount(t,JSON.stringify([p]));
   view.click(node=>node.props['aria-label']==='Staff action plans');
   const finish=delayedImport(view,[{...p,id:'imported-plan'}]);
   view.click(node=>text(node).includes(p.teamName));
@@ -150,7 +142,7 @@ test('Delayed imports validate the latest edited actions and leave rejected merg
 });
 
 test('A new plan created during a delayed import is included in capacity validation',async t=>{
-  const p=createPlan(teamSummaries(data).find(t=>t.id==='T01'),'Resources','2026-03-01');
+  const p=createPlan(teamSummaries(data).find(t=>t.id==='T036'),'Resources','2026-03-01');
   const plans=Array.from({length:199},(_,i)=>({...p,id:`plan-${i}`})),view=mount(t,JSON.stringify(plans));
   view.click(node=>node.props['aria-label']==='Staff action plans');
   const finish=delayedImport(view,[{...p,id:'imported-plan'}]);
@@ -162,7 +154,7 @@ test('A new plan created during a delayed import is included in capacity validat
 });
 
 test('Review rendering tolerates invalid dates and retains native and save-time validation',t=>{
-  const plan=createPlan(teamSummaries(data).find(t=>t.id==='T01'),'Resources','2026-03-01'),saved=[];
+  const plan=createPlan(teamSummaries(data).find(t=>t.id==='T036'),'Resources','2026-03-01'),saved=[];
   const view=mount(t,null,reviewCode,{plan,today:'2026-10-16',onUpdate:p=>saved.push(p),onDownload(){}});
   const dates=()=>elements(view.render()).filter(node=>node.type==='input'&&node.props.type==='date');
   elements(view.render()).find(node=>node.type==='textarea').props.onChange({target:{value:'Employee feedback'}});view.render();

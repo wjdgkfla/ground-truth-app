@@ -29,9 +29,9 @@ test('Month windows cross year boundaries correctly',()=>{
   assert.equal(monthShift('2026-01',-1),'2025-12');assert.equal(monthShift('2026-09',-11),'2025-10');assert.equal(monthShift('2026-09',-23),'2024-10');
 });
 test('Survey means pool valid item responses and exclude small waves',()=>{
-  // 100/25 + 360/90 => 460/115 = 4.0. Small wave must not alter it.
-  const waves=[{respondents:6,eligible:8,q12_sum:100,valid_item_responses:25},{respondents:10,eligible:12,q12_sum:360,valid_item_responses:90},{respondents:5,eligible:6,q12_sum:5,valid_item_responses:5}];
-  const s=surveyAggregate(waves,data);assert.equal(s.engagement,4);assert.equal(s.respondents,16);assert.equal(s.responseRate,.8);assert.equal(s.withheldTeams,1);
+  // 100/25 + 360/90 => 460/115 = 4.0. A wave of 9 respondents is under the 10-person rule and must not alter it.
+  const waves=[{respondents:12,eligible:16,q12_sum:100,valid_item_responses:25},{respondents:18,eligible:24,q12_sum:360,valid_item_responses:90},{respondents:9,eligible:12,q12_sum:5,valid_item_responses:5}];
+  const s=surveyAggregate(waves,data);assert.equal(s.engagement,4);assert.equal(s.respondents,30);assert.equal(s.responseRate,.75);assert.equal(s.withheldTeams,1);
 });
 test('Planning scenario matches a worked business example and exposes invalid assumptions',()=>{
   // 100 staff × 3pp = 3 avoided departures; $20k each minus $15k cost.
@@ -45,9 +45,9 @@ test('Correlation has an independent perfectly inverse oracle and handles consta
   assert.equal(correlation([[1,4],[2,3],[3,2],[4,1]]).r,-1);assert.equal(correlation([[1,2],[1,3],[1,4]]).r,null);assert.equal(correlation([[1,2],[2,3]]).r,null);
 });
 test('SQL tool returns the same business rates as independently aggregated records',()=>{
-  const result=runQuery(db,'turnover',{siteId:'S01',months:12},'2026-09');
+  const result=runQuery(db,'turnover',{siteId:'S01',months:12},'2026-08');
   const teams=teamSummaries(data,{siteId:'S01',months:12});
-  assert.equal(result.rows.length,12);
+  assert.equal(result.rows.length,3);
   for(const row of result.rows){const t=teams.find(t=>t.id===row.id);assert.equal(row.voluntary_exits,t.exits);assert.ok(Math.abs(row.annualized_turnover_pct-t.turnover*100)<.006);}
 });
 test('Query compiler binds malicious filter strings instead of executing them',()=>{
@@ -60,9 +60,9 @@ test('Query compiler binds malicious filter strings instead of executing them',(
   assert.throws(()=>db.prepare('DELETE FROM teams').run());
 });
 test('Small team exposes no engagement scores, item ranks, or feedback',()=>{
-  const fixture={...data,surveys:data.surveys.map(s=>s.team_id==='T37'?{...s,respondents:4}:s)};
-  const small=teamSummaries(fixture,{teamId:'T37',months:12})[0];
-  assert.equal(small.suppressed,true);assert.equal(small.engagement,null);assert.equal(small.gaps.length,0);assert.equal(commentSummary(fixture,'T37').length,0);
+  const fixture={...data,surveys:data.surveys.map(s=>s.team_id==='T001'?{...s,respondents:4}:s)};
+  const small=teamSummaries(fixture,{teamId:'T001',months:12})[0];
+  assert.equal(small.suppressed,true);assert.equal(small.engagement,null);assert.equal(small.gaps.length,0);assert.equal(commentSummary(fixture,'T001').length,0);
   const privacyDb=new DatabaseSync(':memory:');
   try {
     for(const table of ['teams','workforce_monthly','survey_waves']){
@@ -71,13 +71,13 @@ test('Small team exposes no engagement scores, item ranks, or feedback',()=>{
         privacyDb.prepare(`INSERT INTO ${table} VALUES (${Object.keys(row).map(()=>'?').join(',')})`).run(...Object.values(row));
       }
     }
-    privacyDb.exec("UPDATE survey_waves SET respondents=4 WHERE team_id='T37'");
-    assert.equal(runQuery(privacyDb,'engagement',{teamId:'T37',months:12},'2026-09').rows.length,0);
+    privacyDb.exec("UPDATE survey_waves SET respondents=4 WHERE team_id='T001'");
+    assert.equal(runQuery(privacyDb,'engagement',{teamId:'T001',months:12},'2026-08').rows.length,0);
   } finally {privacyDb.close();}
 });
 test('Guided analyst interprets explicit teams and refuses individual causal claims',()=>{
-  const plan=answerQuestion('Recommend an action plan for FCPS Elementary Teachers',data,docs,{months:12});
-  assert.equal(plan.intent,'plan');assert.equal(plan.focusTeamId,'T01');assert.equal(plan.nextAction,'plan');assert.ok(plan.sources.some(s=>s.kind==='Gallup guidance'));
+  const plan=answerQuestion('Recommend an action plan for Garrison Elementary School',data,docs,{months:12});
+  assert.equal(plan.intent,'plan');assert.equal(plan.focusTeamId,'T036');assert.equal(plan.nextAction,'plan');assert.ok(plan.sources.some(s=>s.kind==='Gallup guidance'));
   assert.equal(interpretQuestion('Which individual is guaranteed to leave?',data,{}).intent,'limits');
   const unknown=answerQuestion('What is our revenue?',data,docs,{});assert.equal(unknown.intent,'unsupported');assert.equal(unknown.rows.length,0);
 });
@@ -85,7 +85,7 @@ test('Retrieval grounds action questions in the documented team process',()=>{
   const hits=retrieve('action plan owner goal review',docs,3);assert.ok(hits.some(d=>d.id==='g-plan'||d.id==='g-review'));assert.equal(retrieve('xyzzyquux',docs).length,0);
 });
 test('Editable plan has four different executable steps and valid future due dates',()=>{
-  const t=teamSummaries(data,{teamId:'T01',months:12})[0];const p=createPlan(t,'Resources','2026-10-14');
+  const t=teamSummaries(data,{teamId:'T036',months:12})[0];const p=createPlan(t,'Resources','2026-10-14');
   assert.equal(p.actions.length,4);assert.equal(new Set(p.actions.map(a=>a.task)).size,4);assert.equal(p.actions[0].dueDate,'2026-10-21');assert.equal(p.actions[3].dueDate,'2026-12-13');assert.equal(p.actions[0].owner,t.manager);
   const cal=calendarText(p);assert.equal(cal.split('BEGIN:VEVENT').length-1,4);assert.ok(cal.includes('DTSTART;VALUE=DATE:20261021'));
 });

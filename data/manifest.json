@@ -1,24 +1,20 @@
 {
-  "seed": 20261014,
-  "provenance": "Purpose-built synthetic capstone data; real district names used for illustration only; all workforce records and people are synthetic, not official district statistics.",
+  "provenance": "Built from Staff_with_scores.csv and turnover_5yr.csv (synthetic). Schools and district units stand in for teams.",
   "tables": {
-    "sites": 3,
-    "teams": 37,
-    "workforce_monthly": 867,
-    "survey_waves": 289,
-    "survey_responses": 9141,
-    "employment_history": 2132,
-    "employee_comments": 1392,
-    "actions": 12,
+    "sites": 7,
+    "teams": 109,
+    "workforce_monthly": 6540,
+    "survey_waves": 872,
+    "survey_responses": 8592,
+    "employment_history": 8592,
+    "employee_comments": 0,
+    "actions": 0,
     "interventions": 72
   },
-  "period": "2024-10 to 2026-09",
-  "generation": "Shared latent management, staffing, market and seasonal factors; lagged noisy outcomes.",
+  "period": "2021-09 to 2026-08",
   "limitations": [
-    "No causal interpretation of generated associations",
-    "No Gallup percentile norms or engagement-index classification are fabricated",
-    "Anonymous survey response IDs are not linked to employee identities",
-    "Small-team surveys must be suppressed at five or fewer respondents",
-    "Replacement cost multiplier is an editable planning assumption, not research evidence"
+    "Turnover was generated to move with engagement; it is not measured",
+    "Only the 2026-08 survey wave comes from Staff_with_scores.csv; the seven earlier quarterly waves are illustrative, generated from it",
+    "No hours, absence or family-feedback data; those fields are zero"
   ]
 }

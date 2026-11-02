@@ -129,6 +129,8 @@
         "employee_id",
         "team_id",
         "role",
+        "department",
+        "tenure",
         "hire_date",
         "exit_date",
         "exit_type",
