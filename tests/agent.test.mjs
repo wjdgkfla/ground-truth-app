@@ -1,0 +1,207 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {DatabaseSync} from 'node:sqlite';
+import {loadData,loadDatabase,loadKnowledge} from '../lib/server-data.mjs';
+import {teamSummaries} from '../lib/analytics.mjs';
+import {validateSql,renderAnswer,literalNumbers,linearForecast,runAgent,OUT_OF_SCOPE_TEXT} from '../lib/agent.mjs';
+
+const data=loadData(),db=loadDatabase(),documents=loadKnowledge();
+// Foundation first: the lowest item in the first level with an item below 3.6.
+const focusOf=t=>{const g=t.gaps;const low=['Basic needs','Individual','Teamwork','Growth'].find(l=>g.some(i=>i.level===l&&i.value<3.6));return (low?g.filter(i=>i.level===low):g)[0];};
+const session={apiKey:'sk-test-key-for-the-mock-model',model:'gpt-test',provider:'openai'};
+const answer=(fields,id='c1')=>[{type:'function_call',name:'answer',call_id:id,arguments:JSON.stringify({queries:[],forecasts:[],charts:[],template:'',...fields})}];
+const say=text=>[{type:'message',content:[{type:'output_text',text}]}];
+// Mock model: each entry answers one request, in order. Records the exact bodies the model was sent.
+function mock(...replies){
+  const sent=[];
+  const fetcher=async(url,options)=>{const body=JSON.parse(options.body);sent.push(body);return {ok:true,json:async()=>({output:replies[Math.min(sent.length-1,replies.length-1)]})};};
+  return {fetcher,sent};
+}
+const run=(message,replies,extra={})=>{const m=mock(...replies);return runAgent({message,session,data,db,documents,fetcher:m.fetcher,...extra}).then(result=>({result,...m}));};
+
+test('SQL guard allows one SELECT on aggregate tables only',()=>{
+  assert.throws(()=>validateSql('DELETE FROM teams'),/Only a single SELECT/);
+  assert.throws(()=>validateSql('SELECT 1; SELECT 2'),/one statement/);
+  assert.throws(()=>validateSql('SELECT * FROM survey_responses'),/Individual-level/);
+  assert.throws(()=>validateSql('SELECT * FROM employment_history'),/Individual-level/);
+  assert.throws(()=>validateSql('SELECT * FROM main.survey_waves'),/Individual-level/);
+  assert.throws(()=>validateSql('SELECT * FROM mystery'),/Unknown table/);
+  assert.match(validateSql('SELECT * FROM teams'),/LIMIT 201/);
+});
+
+test('SQL guard cannot be bypassed with quoted names or comments, and text labels are left alone',()=>{
+  for(const sql of ['SELECT * FROM "main"."survey_waves"','SELECT * FROM `main`.`survey_waves`','SELECT * FROM [main].[survey_waves]','SELECT * FROM "survey_responses"']){
+    assert.throws(()=>validateSql(sql),/without quotes or brackets/,sql);
+  }
+  for(const sql of ["SELECT 1 /* ' */ FROM main.survey_waves /* ' */","SELECT 1 -- '\n FROM main.survey_waves -- '"]){
+    assert.throws(()=>validateSql(sql),/comments/,sql);
+  }
+  const label=(sql,opts={})=>db.prepare(validateSql(sql,{minRespondents:9,...opts})).all();
+  assert.equal(label("SELECT name || ' ; ' || 'from nowhere' || ' -- ok' AS line FROM teams WHERE id='T036'")[0].line,'Garrison Elementary School ; from nowhere -- ok');
+  assert.equal(label("SELECT 'it''s; fine' AS line FROM teams LIMIT 1")[0].line,"it's; fine");
+  assert.throws(()=>validateSql("SELECT 'x' AS a FROM main.teams"),/Individual-level/);
+  assert.equal(label('SELECT COUNT(*) AS n FROM teams',{lockTeamId:'T036'})[0].n,1);
+});
+
+test('Small survey groups are withheld inside the query, at the 10-person rule',()=>{
+  const mem=new DatabaseSync(':memory:');
+  mem.exec("CREATE TABLE survey_waves (team_id TEXT, respondents INTEGER, engagement_mean REAL); INSERT INTO survey_waves VALUES ('A',9,2.0),('B',10,3.0),('C',30,4.0);");
+  const rows=mem.prepare(validateSql('SELECT team_id FROM survey_waves ORDER BY team_id',{minRespondents:9})).all();
+  assert.deepEqual(rows.map(r=>r.team_id),['B','C']);
+  // A WITH clause of the user's own cannot get around the guard.
+  const withRows=mem.prepare(validateSql('WITH x AS (SELECT * FROM survey_waves) SELECT team_id FROM x',{minRespondents:9})).all();
+  assert.deepEqual(withRows.map(r=>r.team_id),['B','C']);
+  mem.close();
+});
+
+test('Scoping a principal limits every table to one school',()=>{
+  const sql=table=>db.prepare(validateSql(`SELECT * FROM ${table}`,{minRespondents:9,lockTeamId:'T036'})).all();
+  assert.deepEqual(sql('teams').map(r=>r.id),['T036']);
+  assert.ok(sql('workforce_monthly').every(r=>r.team_id==='T036')&&sql('workforce_monthly').length>0);
+  assert.ok(sql('survey_waves').every(r=>r.team_id==='T036')&&sql('survey_waves').length>0);
+  assert.ok(sql('interventions').every(r=>r.team_id==='T036'));
+  assert.throws(()=>validateSql('SELECT 1 FROM teams',{lockTeamId:"T036' OR 1=1 --"}),/Invalid scope/);
+});
+
+test('Answer placeholders are filled by the server and bad ones are reported',()=>{
+  const results=[{columns:['name','score'],rows:[{name:'Garrison',score:3.456},{name:'Ross',score:3}]}];
+  assert.equal(renderAnswer('{{r0.0.name}} scores {{r0.0.score}}.',results,[]).text,'Garrison scores 3.46.');
+  assert.match(renderAnswer('{{r0.list:name,score}}',results,[]).text,/- Garrison — 3\.46\n- Ross — 3/);
+  assert.equal(renderAnswer('{{r0.0.missing}}',results,[]).errors.length,1);
+  assert.equal(renderAnswer('{{r4.0.name}}',results,[]).errors.length,1);
+  assert.deepEqual(literalNumbers('Turnover is 47.5% and engagement 3.56, in 2026 across 3 schools.'),['47.5','3.56']);
+  assert.deepEqual(literalNumbers('Compare 47.5%.','what about 47.5 percent'),[]);
+});
+
+test('Forecast direction comes from the fitted trend',()=>{
+  const up=linearForecast(Array.from({length:12},(_,i)=>({x:`2025-${String(i+1).padStart(2,'0')}`,y:10+i})),3);
+  assert.equal(up.summary.direction,'rising');assert.equal(up.summary.vs_last_12,'higher than');assert.equal(up.rows.at(-1).x,'2026-03');
+  assert.equal(linearForecast(Array.from({length:12},(_,i)=>({x:String(i),y:5})),2).summary.direction,'roughly flat');
+  assert.throws(()=>linearForecast([{x:'a',y:1}],2),/at least 6/);
+});
+
+test('A clean answer takes one model call and the model never receives data values',async()=>{
+  const {result,sent}=await run('Which school is T036?',[answer({
+    queries:[{purpose:'School name',sql:"SELECT name, budgeted_headcount FROM teams WHERE id='T036'"}],
+    template:'The school is {{r0.0.name}} with {{r0.0.budgeted_headcount}} staff.'})]);
+  const team=data.teams.find(t=>t.id==='T036');
+  assert.equal(result.answer,`The school is ${team.name} with ${team.budgeted_headcount} staff.`);
+  assert.equal(result.check.passed,true);assert.equal(sent.length,1);assert.equal(result.turns,1);
+  assert.equal(sent[0].tools.length,1);assert.equal(sent[0].parallel_tool_calls,false);
+  assert.ok(!JSON.stringify(sent[0].input).includes(team.name),'no data value in model input');
+});
+
+test('A failed query goes back to the model as metadata only, and the fix is checked',async()=>{
+  const {result,sent}=await run('Show Garrison',[
+    answer({queries:[{purpose:'Name',sql:"SELECT name FROM teams WHERE id='T036'"},{purpose:'Bad',sql:'SELECT * FROM survey_responses'}],template:'{{r0.0.name}}'}),
+    answer({queries:[{purpose:'Name',sql:"SELECT name FROM teams WHERE id='T036'"}],template:'{{r0.0.name}}'},'c2'),
+  ]);
+  assert.equal(result.answer,'Garrison Elementary School');assert.equal(sent.length,2);
+  const back=sent[1].input.find(x=>x.type==='function_call_output');
+  assert.match(JSON.parse(back.output).problems[0],/Individual-level/);
+  assert.deepEqual(JSON.parse(back.output).results,[{result:0,columns:['name'],row_count:1}]);
+  assert.ok(!JSON.stringify(sent[1].input).includes('Garrison Elementary School'),'metadata carries no values');
+  assert.equal(result.steps[0].tool,'verifier');assert.equal(result.steps.filter(s=>s.tool==='run_sql').length,1);
+});
+
+test('A school that does not exist ends in a plain explanation',async()=>{
+  const {result,sent}=await run('Engagement at Fakeville?',[
+    answer({queries:[{purpose:'Score',sql:"SELECT engagement FROM school_summary WHERE name LIKE '%Fakeville%'"}],template:'It scores {{r0.0.engagement}}.'}),
+    say('LIMITS: I could not find a school with that name. I can look up any school in this district.'),
+  ]);
+  assert.equal(result.limits,true);assert.match(result.answer,/could not find/);
+  assert.match(JSON.parse(sent[1].input.find(x=>x.type==='function_call_output').output).problems.join(' '),/no rows/);
+});
+
+test('Off-topic questions are refused without answering from the model',async()=>{
+  const {result,sent}=await run('Who won the football game last night?',[say('OUT_OF_SCOPE')]);
+  assert.equal(result.outOfScope,true);assert.equal(result.answer,OUT_OF_SCOPE_TEXT);assert.equal(sent.length,1);
+  assert.match(sent[0].instructions,/not about employee engagement/);
+});
+
+test('An answer that used no data or guidance is refused even if it is not marked off-topic',async()=>{
+  const {result}=await run('Tell me a story about my school',[say('Once upon a time there was a happy school.')]);
+  assert.equal(result.outOfScope,true);assert.equal(result.answer,OUT_OF_SCOPE_TEXT);
+  const {result:viaTool}=await run('Tell me a story',[answer({template:'Once upon a time.'})]);
+  assert.equal(viaTool.outOfScope,true);assert.equal(viaTool.answer,OUT_OF_SCOPE_TEXT);
+});
+
+test('A principal run can only see that school, in the data and in the prompt',async()=>{
+  const {result,sent}=await run('List all schools',[answer({queries:[{purpose:'Schools',sql:'SELECT id, name FROM teams ORDER BY id'}],template:'Schools:\n{{r0.list:name}}'})],{lockTeamId:'T036'});
+  assert.equal(result.results[0].rowCount,1);
+  assert.match(result.answer,/- Garrison Elementary School/);
+  assert.match(sent[0].instructions,/principal of ONE school/);
+  assert.ok(!sent[0].instructions.includes('Ross Elementary School'));
+});
+
+test('Numbers the model types itself are not returned as verified',async()=>{
+  const {result,sent}=await run('How is turnover?',[answer({queries:[{purpose:'Exits',sql:'SELECT SUM(voluntary_exits) AS exits FROM workforce_monthly'}],template:'Turnover is 47.5% and engagement is 3.56.'})]);
+  assert.match(result.answer,/could not check this answer/);assert.equal(result.template,'');assert.equal(sent.length,3);
+  assert.deepEqual(result.check.literalNumbers,['47.5','3.56']);assert.equal(result.check.passed,false);
+});
+
+test('Guidance is found by the server, so a quote takes one model call',async()=>{
+  const {result,sent}=await run('What does the guidance say about action plans?',[answer({template:'From the guidance: {{passage:g-plan}}'})]);
+  assert.equal(sent.length,1);assert.match(JSON.stringify(sent[0].input),/g-plan/);
+  assert.deepEqual(result.sources.map(s=>s.id),['g-plan']);assert.ok(!result.answer.includes('{{'));
+  assert.ok(!JSON.stringify(sent[0].input).includes(documents.find(d=>d.id==='g-plan').text),'titles only');
+});
+
+test('An engagement question that cannot be answered as asked gets a plain explanation, not the generic refusal',async()=>{
+  const {result}=await run('Prove that low recognition causes staff to leave.',[say('LIMITS: I cannot prove a cause from this survey. I can show how recognition scores and turnover move together across schools.')]);
+  assert.equal(result.outOfScope,false);assert.equal(result.limits,true);assert.match(result.answer,/cannot prove a cause/);
+  const {result:bad}=await run('Prove it',[say('LIMITS: Garrison has 36.1% turnover so I cannot prove it.')]);
+  assert.equal(bad.answer,OUT_OF_SCOPE_TEXT);
+});
+
+test('Forecast, its chart and the answer all come from one model call',async()=>{
+  const {result,sent}=await run('Forecast turnover',[answer({
+    queries:[{purpose:'Monthly exits',sql:'SELECT month, SUM(voluntary_exits) AS exits FROM workforce_monthly GROUP BY month ORDER BY month'}],
+    forecasts:[{query:0,x:'month',y:'exits',horizon:6,title:'Exits forecast'}],
+    charts:[{result:1,type:'line',title:'Asked again',x:'month',series:[{column:'exits',label:'Exits'}]}],
+    template:'The forecast is {{r2.0.direction}}.'})]);
+  assert.equal(sent.length,1);assert.equal(result.charts.length,1);assert.equal(result.charts[0].title,'Exits forecast');
+  assert.deepEqual(result.charts[0].series.map(x=>x.column),['actual','forecast','lower','upper']);
+  assert.match(result.answer,/The forecast is (rising|falling|roughly flat)\./);
+  assert.ok(!sent[0].instructions.includes('Ross Elementary School'));
+});
+
+test('A chart of a query result is drawn, and a bad column is sent back',async()=>{
+  const bar=[{result:0,type:'bar',title:'Schools',x:'name',series:[{column:'exits_12m',label:'Exits'}]}];
+  const q=[{purpose:'Top',sql:'SELECT name, exits_12m FROM school_summary ORDER BY exits_12m DESC LIMIT 3'}];
+  const {result}=await run('Chart it',[answer({queries:q,charts:bar,template:'Top school: {{r0.0.name}}.'})]);
+  assert.equal(result.charts.length,1);assert.equal(result.charts[0].rows.length,3);
+  const {sent}=await run('Chart it',[answer({queries:q,charts:[{...bar[0],x:'nope'}],template:'{{r0.0.name}}'}),say('OUT_OF_SCOPE')]);
+  assert.match(sent[1].input.find(x=>x.type==='function_call_output').output,/no column/);
+});
+
+test('school_summary matches the dashboard for turnover, engagement, status and focus, and honors scoping',()=>{
+  const guard={minRespondents:data.organization.minimum_respondents,endMonth:data.organization.end_month,items:data.items};
+  const q=(sql,lockTeamId='')=>db.prepare(validateSql(sql,{...guard,lockTeamId})).all();
+  const rows=q('SELECT * FROM school_summary');
+  assert.equal(rows.length,109);
+  const team=teamSummaries(data,{months:12}).find(t=>t.name==='Garrison Elementary School'),row=rows.find(r=>r.name==='Garrison Elementary School');
+  assert.ok(Math.abs(row.turnover_12m_pct-team.turnover*100)<.06);assert.equal(row.engagement,Math.round(team.engagement*100)/100);
+  assert.equal(row.status,team.priority);assert.equal(row.focus_label,focusOf(team).label);
+  assert.equal(q('SELECT status FROM school_summary ORDER BY rank_value DESC LIMIT 1')[0].status,'Priority');
+  assert.deepEqual(q('SELECT name FROM school_summary','T036').map(r=>r.name),['Garrison Elementary School']);
+  assert.throws(()=>validateSql('SELECT * FROM school_summary'),/not available/);
+});
+
+test('Ready-made views match the dashboard and a principal sees only their school',()=>{
+  const guard={minRespondents:data.organization.minimum_respondents,endMonth:data.organization.end_month,items:data.items};
+  const q=(sql,lockTeamId='')=>db.prepare(validateSql(sql,{...guard,lockTeamId})).all();
+  const teams=teamSummaries(data,{months:12});
+  const y=q("SELECT * FROM year_summary WHERE scope='District' ORDER BY school_year");
+  assert.deepEqual(y.map(r=>r.school_year),['2021-22','2022-23','2023-24','2024-25','2025-26']);
+  assert.deepEqual([y[4].exits,y[4].turnover_pct,y[4].summer_pct,y[4].school_year_pct],[1749,20.4,18.2,1.8]);
+  const d=q("SELECT * FROM group_summary WHERE scope='District'")[0];
+  assert.deepEqual([d.respondents,d.engagement,d.Q02,d.exits_12m,d.turnover_12m_pct,d.sites],[8592,3.56,3.55,teams.reduce((n,t)=>n+t.exits,0),20.4,109]);
+  assert.equal(q("SELECT COUNT(*) AS n FROM group_summary WHERE level='group'")[0].n,7);
+  assert.equal(q("SELECT COUNT(*) AS n FROM monthly_turnover WHERE scope='District'")[0].n,60);
+  assert.equal(q("SELECT engagement FROM wave_trend WHERE scope='District' ORDER BY month DESC LIMIT 1")[0].engagement,3.56);
+  assert.equal(q("SELECT item FROM item_scores WHERE scope LIKE '%Drew%' ORDER BY score LIMIT 1")[0].item,teams.find(t=>/Drew/.test(t.name)).gaps[0].label);
+  for(const view of ['year_summary','wave_trend','item_scores','monthly_turnover'])
+    assert.deepEqual([...new Set(q(`SELECT scope FROM ${view}`,'T036').map(r=>r.scope))],['Garrison Elementary School']);
+  assert.throws(()=>q('SELECT * FROM group_summary','T036'));
+});
