@@ -1,38 +1,110 @@
 id,site_id,name,unit,shift,manager,budgeted_headcount,start_month
-T01,S01,FCPS Elementary Teachers,Elementary Teachers,School day,Morgan Bennett,55,2024-10
-T02,S01,FCPS Secondary Teachers,Secondary Teachers,School day,Avery Nguyen,58,2024-10
-T03,S01,FCPS Special Education,Special Education,School day,Jordan Patel,38,2024-10
-T04,S01,FCPS Student Support,Student Support,School day,Taylor Reed,30,2024-10
-T05,S01,FCPS School Operations,School Operations,School day,Casey Brooks,31,2024-10
-T06,S01,FCPS Instructional Assistants,Instructional Assistants,School day,Alex Chen,33,2024-10
-T07,S01,FCPS Transportation,Transportation,Split day,Riley Ortiz,51,2024-10
-T08,S01,FCPS School Nutrition,School Nutrition,School day,Sam Walker,60,2024-10
-T09,S01,FCPS Technology Support,Technology Support,School day,Jamie Shah,36,2024-10
-T10,S01,FCPS Facilities,Facilities,Evening,Cameron Lewis,32,2024-10
-T11,S01,FCPS English Learner Support,English Learner Support,School day,Drew Kim,40,2024-10
-T12,S01,FCPS Library Services,Library Services,School day,Robin Rivera,26,2024-10
-T13,S02,LCPS Elementary Teachers,Elementary Teachers,School day,Morgan Reed,44,2024-10
-T14,S02,LCPS Secondary Teachers,Secondary Teachers,School day,Avery Brooks,57,2024-10
-T15,S02,LCPS Special Education,Special Education,School day,Jordan Chen,40,2024-10
-T16,S02,LCPS Student Support,Student Support,School day,Taylor Ortiz,31,2024-10
-T17,S02,LCPS School Operations,School Operations,School day,Casey Walker,37,2024-10
-T18,S02,LCPS Instructional Assistants,Instructional Assistants,School day,Alex Shah,27,2024-10
-T19,S02,LCPS Transportation,Transportation,Split day,Riley Lewis,46,2024-10
-T20,S02,LCPS School Nutrition,School Nutrition,School day,Sam Kim,54,2024-10
-T21,S02,LCPS Technology Support,Technology Support,School day,Jamie Rivera,40,2024-10
-T22,S02,LCPS Facilities,Facilities,Evening,Cameron Bennett,38,2024-10
-T23,S02,LCPS English Learner Support,English Learner Support,School day,Drew Nguyen,33,2024-10
-T24,S02,LCPS Library Services,Library Services,School day,Robin Patel,26,2024-10
-T25,S03,PWCS Elementary Teachers,Elementary Teachers,School day,Morgan Ortiz,50,2024-10
-T26,S03,PWCS Secondary Teachers,Secondary Teachers,School day,Avery Walker,65,2024-10
-T27,S03,PWCS Special Education,Special Education,School day,Jordan Shah,41,2024-10
-T28,S03,PWCS Student Support,Student Support,School day,Taylor Lewis,36,2024-10
-T29,S03,PWCS School Operations,School Operations,School day,Casey Kim,36,2024-10
-T30,S03,PWCS Instructional Assistants,Instructional Assistants,School day,Alex Rivera,32,2024-10
-T31,S03,PWCS Transportation,Transportation,Split day,Riley Bennett,55,2024-10
-T32,S03,PWCS School Nutrition,School Nutrition,School day,Sam Nguyen,58,2024-10
-T33,S03,PWCS Technology Support,Technology Support,School day,Jamie Patel,41,2024-10
-T34,S03,PWCS Facilities,Facilities,Evening,Cameron Reed,29,2024-10
-T35,S03,PWCS English Learner Support,English Learner Support,School day,Drew Brooks,33,2024-10
-T36,S03,PWCS Library Services,Library Services,School day,Robin Chen,25,2024-10
-T37,S03,PWCS New Educator Support,Student Support,School day,Dana Ellis,24,2026-07
+T001,S01,Central Administration & Management,District-level units,School day,Unit director,832,2021-09
+T002,S01,Centrally Dispatched School Support,District-level units,School day,Unit director,1148,2021-09
+T003,S01,"Pooled, Roving & Auxiliary Operations",District-level units,School day,Unit director,1290,2021-09
+T004,S03,Aiton Elementary School,Elementary,School day,Principal,33,2021-09
+T005,S04,Alice Deal Middle School,Middle,School day,Principal,119,2021-09
+T006,S03,Amidon-Bowen Elementary School,Elementary,School day,Principal,42,2021-09
+T007,S05,Anacostia High School,High,School day,Principal,60,2021-09
+T008,S05,Ballou High School,High,School day,Principal,72,2021-09
+T009,S05,Ballou STAY High School,High,School day,Principal,47,2021-09
+T010,S03,Bancroft Elementary School,Elementary,School day,Principal,62,2021-09
+T011,S03,Barnard Elementary School,Elementary,School day,Principal,63,2021-09
+T012,S03,Beers Elementary School,Elementary,School day,Principal,44,2021-09
+T013,S05,Benjamin Banneker Academic High School,High,School day,Principal,52,2021-09
+T014,S03,Brent Elementary School,Elementary,School day,Principal,45,2021-09
+T015,S03,Brightwood Elementary School,Elementary,School day,Principal,69,2021-09
+T016,S04,Brookland Middle School,Middle,School day,Principal,47,2021-09
+T017,S06,Browne Education Campus,Education campus,School day,Principal,41,2021-09
+T018,S03,Bruce-Monroe Elementary at Park View,Elementary,School day,Principal,54,2021-09
+T019,S03,Bunker Hill Elementary School,Elementary,School day,Principal,30,2021-09
+T020,S03,Burroughs Elementary School,Elementary,School day,Principal,36,2021-09
+T021,S03,Burrville Elementary School,Elementary,School day,Principal,40,2021-09
+T022,S03,C.W. Harris Elementary School,Elementary,School day,Principal,38,2021-09
+T023,S07,CHOICE Academy,Alternative program,School day,Principal,23,2021-09
+T024,S06,Cardozo Education Campus,Education campus,School day,Principal,80,2021-09
+T025,S03,Cleveland Elementary School,Elementary,School day,Principal,39,2021-09
+T026,S06,Columbia Heights Education Campus (CHEC),Education campus,School day,Principal,129,2021-09
+T027,S05,Coolidge High School,High,School day,Principal,64,2021-09
+T028,S03,Dorothy I. Height Elementary School,Elementary,School day,Principal,50,2021-09
+T029,S03,Drew Elementary School,Elementary,School day,Principal,33,2021-09
+T030,S05,Duke Ellington School of the Arts,High,School day,Principal,78,2021-09
+T031,S05,Dunbar High School,High,School day,Principal,79,2021-09
+T032,S05,Eastern High School,High,School day,Principal,83,2021-09
+T033,S03,Eaton Elementary School,Elementary,School day,Principal,47,2021-09
+T034,S04,Eliot-Hine Middle School,Middle,School day,Principal,44,2021-09
+T035,S03,Garfield Elementary School,Elementary,School day,Principal,38,2021-09
+T036,S03,Garrison Elementary School,Elementary,School day,Principal,36,2021-09
+T037,S03,H.D. Cooke Elementary School,Elementary,School day,Principal,47,2021-09
+T038,S05,H.D. Woodson High School,High,School day,Principal,69,2021-09
+T039,S04,Hardy Middle School,Middle,School day,Principal,53,2021-09
+T040,S04,Hart Middle School,Middle,School day,Principal,52,2021-09
+T041,S03,Hearst Elementary School,Elementary,School day,Principal,41,2021-09
+T042,S03,Hendley Elementary School,Elementary,School day,Principal,41,2021-09
+T043,S03,Houston Elementary School,Elementary,School day,Principal,34,2021-09
+T044,S04,Ida B. Wells Middle School,Middle,School day,Principal,62,2021-09
+T045,S07,Inspiring Youth Program (Youth Services Center),Alternative program,School day,Principal,21,2021-09
+T046,S05,Jackson-Reed High School,High,School day,Principal,159,2021-09
+T047,S03,Janney Elementary School,Elementary,School day,Principal,64,2021-09
+T048,S04,Jefferson Middle School Academy,Middle,School day,Principal,46,2021-09
+T049,S04,John Hayden Johnson Middle School,Middle,School day,Principal,42,2021-09
+T050,S04,Kelly Miller Middle School,Middle,School day,Principal,54,2021-09
+T051,S03,Ketcham Elementary School,Elementary,School day,Principal,40,2021-09
+T052,S03,Key Elementary School,Elementary,School day,Principal,43,2021-09
+T053,S03,Kimball Elementary School,Elementary,School day,Principal,39,2021-09
+T054,S04,Kramer Middle School,Middle,School day,Principal,41,2021-09
+T055,S03,LaSalle-Backus Elementary School,Elementary,School day,Principal,38,2021-09
+T056,S03,Lafayette Elementary School,Elementary,School day,Principal,79,2021-09
+T057,S03,Langdon Elementary School,Elementary,School day,Principal,38,2021-09
+T058,S06,Leckie Education Campus,Education campus,School day,Principal,59,2021-09
+T059,S03,Ludlow-Taylor Elementary School,Elementary,School day,Principal,45,2021-09
+T060,S05,Luke C. Moore High School,High,School day,Principal,41,2021-09
+T061,S04,MacFarland Middle School,Middle,School day,Principal,68,2021-09
+T062,S03,Malcolm X Elementary at Green,Elementary,School day,Principal,34,2021-09
+T063,S03,Mann Elementary School,Elementary,School day,Principal,44,2021-09
+T064,S03,Marie Reed Elementary School,Elementary,School day,Principal,49,2021-09
+T065,S03,Maury Elementary School,Elementary,School day,Principal,49,2021-09
+T066,S05,McKinley Technology High School,High,School day,Principal,78,2021-09
+T067,S02,Military Road Early Learning Center,Early learning,School day,Principal,22,2021-09
+T068,S03,Miner Elementary School,Elementary,School day,Principal,45,2021-09
+T069,S03,Moten Elementary School,Elementary,School day,Principal,39,2021-09
+T070,S03,Murch Elementary School,Elementary,School day,Principal,59,2021-09
+T071,S03,Neval Thomas Elementary School,Elementary,School day,Principal,40,2021-09
+T072,S03,Noyes Elementary School,Elementary,School day,Principal,32,2021-09
+T073,S03,Orr Elementary School,Elementary,School day,Principal,45,2021-09
+T074,S06,Oyster-Adams Bilingual School,Education campus,School day,Principal,72,2021-09
+T075,S03,Patterson Elementary School,Elementary,School day,Principal,44,2021-09
+T076,S03,Payne Elementary School,Elementary,School day,Principal,41,2021-09
+T077,S03,Peabody Elementary School,Elementary,School day,Principal,31,2021-09
+T078,S05,"Phelps Architecture, Construction & Engineering HS",High,School day,Principal,44,2021-09
+T079,S03,Plummer Elementary School,Elementary,School day,Principal,36,2021-09
+T080,S03,Powell Elementary School,Elementary,School day,Principal,61,2021-09
+T081,S03,Randle Highlands Elementary School,Elementary,School day,Principal,40,2021-09
+T082,S06,River Terrace Education Campus,Education campus,School day,Principal,51,2021-09
+T083,S05,Ron Brown College Preparatory High School,High,School day,Principal,40,2021-09
+T084,S05,Roosevelt High School,High,School day,Principal,92,2021-09
+T085,S05,Roosevelt STAY High School,High,School day,Principal,51,2021-09
+T086,S03,Ross Elementary School,Elementary,School day,Principal,25,2021-09
+T087,S03,Savoy Elementary School,Elementary,School day,Principal,36,2021-09
+T088,S05,School Without Walls High School,High,School day,Principal,54,2021-09
+T089,S03,Seaton Elementary School,Elementary,School day,Principal,45,2021-09
+T090,S03,Shepherd Elementary School,Elementary,School day,Principal,43,2021-09
+T091,S03,Simon Elementary School,Elementary,School day,Principal,35,2021-09
+T092,S03,Smothers Elementary School,Elementary,School day,Principal,34,2021-09
+T093,S04,Sousa Middle School,Middle,School day,Principal,42,2021-09
+T094,S03,Stanton Elementary School,Elementary,School day,Principal,42,2021-09
+T095,S02,Stevens Early Learning Center,Early learning,School day,Principal,23,2021-09
+T096,S03,Stoddert Elementary School,Elementary,School day,Principal,46,2021-09
+T097,S04,Stuart-Hobson Middle School,Middle,School day,Principal,54,2021-09
+T098,S03,Takoma Elementary School,Elementary,School day,Principal,53,2021-09
+T099,S03,Thomas Elementary School,Elementary,School day,Principal,44,2021-09
+T100,S03,Thomson Elementary School,Elementary,School day,Principal,40,2021-09
+T101,S03,Truesdell Elementary School,Elementary,School day,Principal,55,2021-09
+T102,S03,Tubman Elementary School,Elementary,School day,Principal,59,2021-09
+T103,S03,Turner Elementary School,Elementary,School day,Principal,48,2021-09
+T104,S03,Tyler Elementary School,Elementary,School day,Principal,55,2021-09
+T105,S03,Van Ness Elementary School,Elementary,School day,Principal,46,2021-09
+T106,S03,Watkins Elementary School,Elementary,School day,Principal,48,2021-09
+T107,S03,West Elementary School,Elementary,School day,Principal,40,2021-09
+T108,S06,Wheatley Education Campus,Education campus,School day,Principal,41,2021-09
+T109,S03,Whittier Elementary School,Elementary,School day,Principal,42,2021-09

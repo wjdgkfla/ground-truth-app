@@ -97,9 +97,11 @@ test('Decision and review evidence survives brief and calendar export with HTML 
   assert.match(html,/Equipment is hard to find/);assert.match(html,/Employees prefer a checklist/);assert.match(html,/0\/4 sessions delivered/);assert.match(html,/&lt;script&gt;/);assert.ok(!html.includes('<script>bad'));
   const ics=calendarText(p);assert.match(ics,/DTSTART;VALUE=DATE:20261101/);assert.match(ics,/Implementation review: Supply access pilot/);
 });
-test('Generated histories cover every option, reconcile to SQLite and include mixed observed changes',()=>{
+test('Generated histories cover every option, point at schools and include mixed observed changes',()=>{
   const data=loadData();assert.equal(data.interventions.length,72);assert.equal(new Set(data.interventions.map(h=>h.option_id)).size,36);
-  const changes=data.interventions.map(h=>{const w=observedWindows(data,h);assert.ok(w.beforeRespondents>5&&w.afterRespondents>5);return w.after-w.before;});
+  assert.ok(data.interventions.every(h=>data.teams.some(t=>t.id===h.team_id&&t.name===h.team_name)));
+  // Only the latest wave is from the CSVs; the earlier waves are illustrative, so changes are descriptive only.
+  const changes=data.interventions.map(h=>{const w=observedWindows(data,h);assert.ok(w.beforeRespondents>9&&w.afterRespondents>9);return w.after-w.before;});
   assert.ok(changes.some(v=>v>0));assert.ok(changes.some(v=>v<0));
-  assert.equal(teamSummaries(data).length,37);
+  assert.equal(teamSummaries(data).length,109);
 });
