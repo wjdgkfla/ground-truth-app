@@ -1,6 +1,6 @@
 'use client';
 import {useEffect,useRef,useState} from 'react';
-import {Activity,ArrowLeft,CheckCircle2,KeyRound,ShieldCheck,Sparkles,Unplug} from 'lucide-react';
+import {ArrowLeft,CheckCircle2,KeyRound,ShieldCheck,Sparkles,Unplug} from 'lucide-react';
 import {SCHOOL_AZURE_ENDPOINT,SCHOOL_AZURE_DEPLOYMENT,providerName} from '../lib/ai-provider.mjs';
 
 const dateTime=value=>new Date(value).toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'});
@@ -50,7 +50,7 @@ export default function AISettings(){
     setProvider(value);setModel(value==='openai'?status.defaultModel:SCHOOL_AZURE_DEPLOYMENT);keyInput.current.value='';setError('');setMessage('');
   }
   return <div className="settings-shell">
-    <header className="settings-header"><a href="/" className="brand" aria-label="Ground Truth home"><span className="brand-mark"><Activity size={24}/></span><span>Ground Truth<span className="brand-dot">.</span></span></a><a href="/" className="button"><ArrowLeft size={16}/> Back to workspace</a></header>
+    <header className="settings-header"><a href="/" className="brand" aria-label="Ground Truth home"><img className="brand-lockup" src="/brand/gt-lockup-horizontal.svg" alt="" width="173" height="38"/><img className="brand-mark-only" src="/brand/gt-mark.svg" alt="" width="52" height="34"/></a><a href="/" className="button"><ArrowLeft size={16}/> Back to workspace</a></header>
     <main className="settings-main">
       <div className="page-heading"><div><div className="eyebrow">YOUR WORKSPACE · CONNECTIONS</div><h1>AI settings</h1><p>Connect your school AI service to the analyst.</p></div></div>
       <section className="panel settings-card" aria-labelledby="connection-heading" aria-busy={busy}>
