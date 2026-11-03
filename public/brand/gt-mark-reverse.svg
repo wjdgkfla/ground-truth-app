@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 208 136" width="208" height="136" role="img" aria-label="Ground Truth"><title>Ground Truth</title>
+<line class="tick" x1="52" y1="108" x2="20" y2="108" stroke="#CBF1D8" stroke-width="6.5" stroke-linecap="round"/>
+<line class="tick" x1="53.77" y1="94.54" x2="22.86" y2="86.26" stroke="#B4ECCA" stroke-width="6.5" stroke-linecap="round"/>
+<line class="tick" x1="58.97" y1="82" x2="31.25" y2="66" stroke="#9CE8BD" stroke-width="6.5" stroke-linecap="round"/>
+<line class="tick" x1="67.23" y1="71.23" x2="44.6" y2="48.6" stroke="#85E4AF" stroke-width="6.5" stroke-linecap="round"/>
+<line class="tick" x1="78" y1="62.97" x2="62" y2="35.25" stroke="#6EDFA1" stroke-width="6.5" stroke-linecap="round"/>
+<line class="tick" x1="90.54" y1="57.77" x2="82.26" y2="26.86" stroke="#56DA94" stroke-width="6.5" stroke-linecap="round"/>
+<line class="tick" x1="104" y1="56" x2="104" y2="24" stroke="#3FD686" stroke-width="6.5" stroke-linecap="round"/>
+<line class="tick" x1="117.46" y1="57.77" x2="125.74" y2="26.86" stroke="#38CE80" stroke-width="6.5" stroke-linecap="round"/>
+<line class="tick" x1="130" y1="62.97" x2="146" y2="35.25" stroke="#31C679" stroke-width="6.5" stroke-linecap="round"/>
+<line class="tick" x1="140.77" y1="71.23" x2="163.4" y2="48.6" stroke="#2ABE73" stroke-width="6.5" stroke-linecap="round"/>
+<line class="tick" x1="149.03" y1="82" x2="176.75" y2="66" stroke="#24B76D" stroke-width="6.5" stroke-linecap="round"/>
+<line class="tick" x1="154.23" y1="94.54" x2="185.14" y2="86.26" stroke="#1DAF66" stroke-width="6.5" stroke-linecap="round"/>
+<line class="tick" x1="156" y1="108" x2="188" y2="108" stroke="#16A760" stroke-width="6.5" stroke-linecap="round"/>
+<g class="needle" transform="rotate(30 104 108)"><line x1="104" y1="108" x2="104" y2="64" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/><path d="M104 5 L111 17 L97 17 Z" fill="#3FD686" stroke="#3FD686" stroke-width="2" stroke-linejoin="round"/></g>
+<circle cx="104" cy="108" r="12" fill="#FFFFFF"/><circle cx="104" cy="108" r="4.2" fill="#10241A"/>
+</svg>

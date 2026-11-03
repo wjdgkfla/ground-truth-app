@@ -37,5 +37,5 @@
 
 .agent-text p,.agent-text ul{margin:0 0 8px}.agent-text ul{padding-left:18px}.agent-text li{margin-bottom:4px}
 .answer-chart{margin:8px 0 4px;padding:10px 6px 2px;border:1px solid var(--line);border-radius:10px;background:#fbfcfa}.answer-chart>strong{display:block;padding:0 8px 4px;font-size:12px}
-.brand-lockup{display:block;height:38px;width:auto}.brand-mark-only{display:none;height:30px;width:auto}
+.brand-lockup{display:block;height:104px;width:auto}.settings-header .brand-lockup{height:72px}.brand-mark-only{display:none;height:30px;width:auto}
 @media(max-width:900px){.brand-lockup{display:none}.brand-mark-only{display:block}}
