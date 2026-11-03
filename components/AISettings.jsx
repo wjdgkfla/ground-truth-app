@@ -50,7 +50,7 @@ export default function AISettings(){
     setProvider(value);setModel(value==='openai'?status.defaultModel:SCHOOL_AZURE_DEPLOYMENT);keyInput.current.value='';setError('');setMessage('');
   }
   return <div className="settings-shell">
-    <header className="settings-header"><a href="/dashboard" className="brand" aria-label="Ground Truth home"><img className="brand-lockup" src="/brand/gt-lockup-horizontal.svg" alt="" width="173" height="38"/><img className="brand-mark-only" src="/brand/gt-mark.svg" alt="" width="52" height="34"/></a><a href="/" className="button"><ArrowLeft size={16}/> Back to workspace</a></header>
+    <header className="settings-header"><a href="/dashboard" className="brand" aria-label="Ground Truth home"><img className="brand-lockup" src="/brand/gt-lockup-stacked.svg" alt="" width="85" height="104"/><img className="brand-mark-only" src="/brand/gt-mark.svg" alt="" width="52" height="34"/></a><a href="/" className="button"><ArrowLeft size={16}/> Back to workspace</a></header>
     <main className="settings-main">
       <div className="page-heading"><div><div className="eyebrow">YOUR WORKSPACE · CONNECTIONS</div><h1>AI settings</h1><p>Connect your school AI service to the analyst.</p></div></div>
       <section className="panel settings-card" aria-labelledby="connection-heading" aria-busy={busy}>
