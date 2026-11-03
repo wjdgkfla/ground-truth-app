@@ -429,7 +429,7 @@ footer.site{border-top:1px solid var(--line);padding-block:28px 40px;display:fle
   <div class="status" id="chips"></div>
   <div class="next" id="next"></div>
   <div class="actions">
-    <a class="pill" id="open-dash" href="/">Open dashboard</a>
+    <a class="pill" id="open-dash" href="/dashboard">Open dashboard</a>
     <button class="pill ghost" id="out" type="button">Sign out</button>
   </div>
 </section>
@@ -445,7 +445,7 @@ const USERS = {
   "super@meridian.demo":    {pw:"demo1234", name:"Vera", role:"Superintendent", scope:"Whole district", note:"Sees every school", principal:false},
   "principal@meridian.demo":{pw:"demo1234", name:"Paul", role:"Principal", scope:"Garrison Elementary", note:"Sees their own school", principal:true},
 };
-const DASHBOARD = "/"; // on Vercel "/" is the Dashboard; running this file alone, "/" is just this page again
+const DASHBOARD = "/dashboard"; // the live app serves the Dashboard here; running this file on its own, this link 404s
 const $ = id => document.getElementById(id);
 const store = {
   get(){ try{ return sessionStorage.getItem("gt-user"); }catch{ return null; } },
