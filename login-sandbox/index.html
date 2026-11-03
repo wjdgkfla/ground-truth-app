@@ -91,7 +91,11 @@ input.pw{padding-right:68px}
 .status{display:flex;flex-wrap:wrap;gap:8px;font-size:.85rem;color:var(--muted)}
 .status span{border:1px solid var(--line);border-radius:999px;padding:3px 12px;background:var(--surface)}
 .next{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
-.next div{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;display:grid;gap:6px;align-content:start;box-shadow:var(--shadow)}
+.next>*{color:inherit;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;display:grid;gap:6px;align-content:start;box-shadow:var(--shadow)}
+.next a{transition:transform .15s,border-color .15s}
+.next a:hover{transform:translateY(-2px);border-color:var(--accent)}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+a.pill{display:inline-flex;align-items:center;text-decoration:none}
 .next h3{font-size:1.2rem;letter-spacing:0}
 .next span{font-size:.9rem;color:var(--muted)}
 .next .locked{opacity:.5;box-shadow:none}
@@ -424,7 +428,10 @@ footer.site{border-top:1px solid var(--line);padding-block:28px 40px;display:fle
   <h1 id="hello"></h1>
   <div class="status" id="chips"></div>
   <div class="next" id="next"></div>
-  <div><button class="pill ghost" id="out" type="button">Sign out</button></div>
+  <div class="actions">
+    <a class="pill" id="open-dash" href="/">Open dashboard</a>
+    <button class="pill ghost" id="out" type="button">Sign out</button>
+  </div>
 </section>
 
 <footer class="site pad">
@@ -438,6 +445,7 @@ const USERS = {
   "super@meridian.demo":    {pw:"demo1234", name:"Vera", role:"Superintendent", scope:"Whole district", note:"Sees every school", principal:false},
   "principal@meridian.demo":{pw:"demo1234", name:"Paul", role:"Principal", scope:"Garrison Elementary", note:"Sees their own school", principal:true},
 };
+const DASHBOARD = "/"; // on Vercel "/" is the Dashboard; running this file alone, "/" is just this page again
 const $ = id => document.getElementById(id);
 const store = {
   get(){ try{ return sessionStorage.getItem("gt-user"); }catch{ return null; } },
@@ -469,7 +477,10 @@ function view(name, email){
       ["Board Report","A one-page summary for the board.",!u.principal],
       ["Data & Methods","Inspect definitions and the underlying records.",true],
     ];
-    $("next").innerHTML = cards.map(([t,d,ok])=>`<div class="${ok?"":"locked"}"><h3>${t}</h3><span>${ok?d:"Superintendent view only."}</span></div>`).join("");
+    // The live dashboard is the app's home route; pick Superintendent or Principal in its own view switcher.
+    $("next").innerHTML = cards.map(([t,d,ok])=> ok
+      ? `<a href="${DASHBOARD}"><h3>${t}</h3><span>${d}</span></a>`
+      : `<div class="locked"><h3>${t}</h3><span>Superintendent view only.</span></div>`).join("");
     $("hello").tabIndex = -1; $("hello").focus();
   }
 }
