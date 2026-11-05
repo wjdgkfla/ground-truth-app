@@ -1,0 +1,35 @@
+{
+  "variant": "hybrid",
+  "library": "full",
+  "date": "2026-11-05",
+  "passages": 60,
+  "metrics": {
+    "n": 30,
+    "hit1": 0.7,
+    "hit3": 0.9,
+    "hit5": 0.967,
+    "mrr": 0.798,
+    "byKind": {
+      "direct": {
+        "n": 15,
+        "hit3": 1
+      },
+      "paraphrase": {
+        "n": 15,
+        "hit3": 0.8
+      }
+    },
+    "misses": [
+      {
+        "q": "Which survey items should I fix first before anything else?",
+        "got": [
+          "gal-sott-step3",
+          "gal-interp-k1",
+          "g-plan",
+          "m-survey",
+          "g-interpret"
+        ]
+      }
+    ]
+  }
+}
