@@ -140,11 +140,33 @@ test('Numbers the model types itself are not returned as verified',async()=>{
   assert.deepEqual(result.check.literalNumbers,['47.5','3.56']);assert.equal(result.check.passed,false);
 });
 
-test('Guidance is found by the server, so a quote takes one model call',async()=>{
+test('The model reads built-in guidance text, so a quote takes one model call',async()=>{
   const {result,sent}=await run('What does the guidance say about action plans?',[answer({template:'From the guidance: {{passage:g-plan}}'})]);
-  assert.equal(sent.length,1);assert.match(JSON.stringify(sent[0].input),/g-plan/);
-  assert.deepEqual(result.sources.map(s=>s.id),['g-plan']);assert.ok(!result.answer.includes('{{'));
-  assert.ok(!JSON.stringify(sent[0].input).includes(documents.find(d=>d.id==='g-plan').text),'titles only');
+  assert.equal(sent.length,1);assert.ok(JSON.stringify(sent[0].input).includes(JSON.stringify(documents.find(d=>d.id==='g-plan').text).slice(1,-1)));
+  assert.deepEqual(result.sources.map(s=>s.id),['g-plan']);assert.ok(!result.answer.includes('{{'));assert.equal(result.retrieval.method,'keyword');
+});
+
+test('Uploaded passages reach the model by title only',async()=>{
+  const up={id:'up1',title:'Staffing escalation',source:'Operations note',page:1,kind:'Uploaded document',tags:['staffing','escalation'],text:'SECRET-UPLOAD-TEXT staffing escalation policy'};
+  const {sent}=await run('What does the staffing escalation policy say?',[answer({template:'{{passage:up1}}'})],{documents:[...documents,up]});
+  const input=JSON.stringify(sent[0].input);assert.match(input,/up1: Staffing escalation/);assert.ok(!input.includes('SECRET-UPLOAD-TEXT'));
+});
+
+test('A citation outside the offered passages is rejected and retried',async()=>{
+  const never={id:'never',title:'Unrelated',source:'x',page:1,kind:'Gallup guidance',tags:[],text:'zzz'};
+  const {result,sent}=await run('What does the guidance say about action plans?',[answer({template:'{{passage:never}}'}),answer({template:'{{passage:g-plan}}'},'c2')],{documents:[...documents,never]});
+  assert.equal(sent.length,2);assert.deepEqual(result.sources.map(s=>s.id),['g-plan']);
+});
+
+test('With vectors, a paraphrase brings the right passage text to the model',async()=>{
+  const sent=[],vec=id=>id==='m-development'?[1,0]:[0,1];
+  const fetcher=async(url,o)=>url.includes('/embeddings')
+    ?{ok:true,json:async()=>({data:[{index:0,embedding:[1,0]}]})}
+    :(sent.push(JSON.parse(o.body)),{ok:true,json:async()=>({output:answer({template:'{{passage:m-development}}'})})});
+  const embeddings=Object.fromEntries(documents.map(d=>[d.id,vec(d.id)]));
+  const result=await runAgent({message:'Staff feel nobody notices their hard work. What should principals do?',session,data,db,documents,embeddings,fetcher});
+  assert.equal(result.retrieval.method,'hybrid');
+  assert.ok(JSON.stringify(sent[0].input).includes(JSON.stringify(documents.find(d=>d.id==='m-development').text).slice(1,-1)));
 });
 
 test('An engagement question that cannot be answered as asked gets a plain explanation, not the generic refusal',async()=>{
