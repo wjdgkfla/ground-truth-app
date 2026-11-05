@@ -127,8 +127,11 @@ The model produces only an allowlisted intent and valid data scope. Analytics
 and answers are computed by deterministic functions. A failed or unavailable
 model falls back to guided interpretation and returns an explicit notice.
 Questions, current scope and the fictional team/site catalog go to the selected
-Azure OpenAI resource or OpenAI;
-employee records and uploaded source passages are not part of the model request.
+Azure OpenAI resource or OpenAI. With a key, the question is also embedded on the
+same resource (`text-embedding-3-small`) and the five most relevant built-in
+guidance passages are sent with it as text. Employee records, data values and
+uploaded source passages are not part of the model request; an uploaded passage
+is offered by title only.
 Tests exercise both providers, endpoint validation, legacy-session compatibility,
 connection isolation, expiry, errors and API behavior with
 controlled provider responses. No live school Azure authentication has been
@@ -177,8 +180,14 @@ are invented. See `data/manifest.json` and `data/dictionary.json`.
 
 Next.js App Router serves a React/Recharts UI and a Node API. Structured
 analytical records are read from `public/data/meridian.db` using native SQLite
-in read-only mode. Query templates bind filters as parameters. Source summaries
-and operating guidance are retrieved using transparent lexical scoring.
+in read-only mode. Query templates bind filters as parameters. Guidance is
+retrieved by meaning: the 60 built-in passages (45 quoted word for word from the
+supplied Gallup handouts, 15 team-written) have precomputed vectors in
+`data/knowledge.embeddings.json`, the question is embedded per request, and the
+five closest passages are given to the model, which quotes them with source and
+page. Keyword scoring serves only passages without a vector (uploads) and is the
+fallback when the embedding call fails or no key is connected. Retrieval and
+answer quality are measured in [eval/SCORECARD.md](eval/SCORECARD.md).
 
 API endpoints:
 
@@ -212,9 +221,13 @@ authentication, authorization, managed storage and durable audit records.
 
 ## Supplied-source grounding
 
-Reference passages faithfully summarize the four numbered Gallup PDFs supplied
-with the assignment, with document title and page. The original
-PDFs are not republished. The full case brief and rubric guided feature scope;
+Forty-five reference passages are copied unaltered from the four numbered Gallup
+PDFs supplied with the assignment, with document title and page (those handouts
+state they may be copied for individual use and may not be altered, so they are
+quoted, never rewritten; `scripts/check-gallup-verbatim.mjs` verifies this
+against the PDF text). Fifteen earlier passages are team-written summaries and
+demo policies, labelled as such by their source. The PDFs themselves are not
+included. The full case brief and rubric guided feature scope;
 the narrower consulting exercise informed the engagement-to-outcome workflow.
 Paraphrased judge Q&A informed concern assessment, option comparison, decision
 capture and implementation follow-through.
