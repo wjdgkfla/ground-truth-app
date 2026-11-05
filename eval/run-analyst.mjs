@@ -25,7 +25,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function ask(q,lockTeamId=''){
   for(let attempt=0;;attempt++){
     const t0=Date.now();
-    try{const result=await runAgent({message:q,session,data,db,documents,embeddings,passageCount,lockTeamId});await sleep(1000);return {result,ms:Date.now()-t0};}
+    try{const result=await runAgent({message:q,session,data,db,documents,embeddings,passageCount,lockTeamId}),ms=Date.now()-t0;await sleep(1000);return {result,ms};}
     catch(e){
       const error=redact(e.message,session.apiKey);
       if(isRateLimit(error)&&attempt<3){console.log(`  throttled, waiting ${backoffMs(attempt)/1000}s before retrying`);await sleep(backoffMs(attempt));continue;}
@@ -59,7 +59,8 @@ const count=kind=>tally(cases.filter(c=>c.kind===kind));
 const ms=cases.map(c=>c.ms).sort((a,b)=>a-b),median=ms[Math.floor(ms.length/2)];
 const iso=count('isolation'),errors=cases.filter(c=>c.error).length;
 const summary={data:count('data'),guidance:count('guidance'),refusal:count('refusal'),isolation:{leaks:iso.n-iso.pass,attempts:iso.n},medianLatencyMs:median,erroredCases:errors,complete:errors===0};
-const date=new Date().toISOString().slice(0,10),out=new URL(`./results/analyst-${retrieval}-${date}.json`,import.meta.url);
+// The time of day is in the file name, so a rerun never overwrites an earlier run.
+const now=new Date().toISOString(),date=now.slice(0,10),out=new URL(`./results/analyst-${retrieval}-${date}-${now.slice(11,16).replace(':','')}.json`,import.meta.url);
 fs.mkdirSync(new URL('./results/',import.meta.url),{recursive:true});
 fs.writeFileSync(out,JSON.stringify({model,retrieval,date,summary,cases},null,2)+'\n');
 console.log(JSON.stringify(summary));
