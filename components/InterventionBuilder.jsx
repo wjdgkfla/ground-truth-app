@@ -1,4 +1,5 @@
 'use client';
+import HandbookDraft from './HandbookDraft.jsx';
 import {useState} from 'react';
 import {X,ArrowRight,ArrowLeft,CheckCircle2} from 'lucide-react';
 import {compareOptions,comparableHistory,createDecisionPlan,observedWindows} from '../lib/interventions.mjs';
@@ -11,7 +12,7 @@ function History({data,team,option,lockTeamId}){
     return <article key={h.id}><strong>{h.team_name} · {h.status}</strong><p>{h.sameUnit?'Same staff-group type':'Different staff-group type'} · {h.similarSize?'Similar team size':'Different team size'} · {h.headcount} staff · {h.change}</p><p>{h.delivered_sessions}/{h.planned_sessions} sessions delivered. {h.barrier}</p><p>{h.baseline_month} → {h.followup_month}: item {w.before?.toFixed(2)??'withheld'} → {w.after?.toFixed(2)??'withheld'}/5 ({w.beforeRespondents??'—'} → {w.afterRespondents??'—'} respondents); quarterly turnover, annualized {pct(w.beforeTurnover)} → {pct(w.afterTurnover)}.</p><p className="small muted">Separate three-month operating windows. Staffing and demand may also explain changes. Decision: {h.followup_decision}.</p></article>;
   })}{!records.length&&<p>No implementation history for this option. Use guidance and a monitored pilot.</p>}</details>;
 }
-export default function InterventionBuilder({data,teams,initialTeamId,initialTheme,lockTeamId='',onClose,onSave}){
+export default function InterventionBuilder({documents=[],onUpload,data,teams,initialTeamId,initialTheme,lockTeamId='',onClose,onSave}){
   const [teamId,setTeamId]=useState(initialTeamId),[theme,setTheme]=useState(initialTheme),[step,setStep]=useState(1);
   const [context,setContext]=useState({concern:'',change:'No major change reported',minutes:30,budget:500,authority:'manager',goal:'',teamAgreed:false});
   const [choice,setChoice]=useState(''),[rationale,setRationale]=useState(''),[error,setError]=useState('');
@@ -34,6 +35,7 @@ export default function InterventionBuilder({data,teams,initialTeamId,initialThe
     </form>:<form onSubmit={save}>
       <p><strong>{team.name} · {theme}</strong><br/>{context.minutes} minutes/week · ${context.budget} budget · {context.authority==='site'?'District sponsor approved':'Manager authority'}</p>
       <p className="small muted">Fit uses three explicit requirements: time, budget and authority. Alignment comes from your agreed priority. Guidance supports the conversation and review process; these action designs are illustrative school-workforce playbooks, with no promised score increase.</p>
+      <HandbookDraft key={documents.length} documents={documents} onUpload={onUpload} theme={theme} context={context} options={options} onChoose={setChoice}/>
       <div className="option-list">{options.map(option=><article key={option.id} className={`option-card ${choice===option.id?'chosen':''}`}>
         <label className="option-choice"><input type="radio" name="intervention" value={option.id} required disabled={!option.feasible} checked={choice===option.id} onChange={()=>setChoice(option.id)}/><strong>{option.title}</strong></label>
         <p>{option.task}</p><div className="option-requirements"><span>{option.minutes} min/week</span><span>${option.budget}</span><span>{option.authority==='site'?'District sponsor':'Manager-owned'}</span></div>
