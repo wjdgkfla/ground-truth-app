@@ -1,8 +1,8 @@
 // Retrieval evaluation: node eval/run-retrieval.mjs --variant keyword|embedding|hybrid --library original|full
 // "original" is the library before the verbatim Gallup passages (ids not starting with gal-).
 import fs from 'node:fs';
-import {retrieve} from '../lib/retrieval.mjs';
-import {loadKnowledge} from '../lib/server-data.mjs';
+import {retrieve,retrieveSemantic,cosine} from '../lib/retrieval.mjs';
+import {loadKnowledge,loadEmbeddings} from '../lib/server-data.mjs';
 import {retrievalMetrics} from './metrics.mjs';
 
 const arg=name=>{const i=process.argv.indexOf('--'+name);return i>0?process.argv[i+1]:undefined;};
@@ -10,7 +10,17 @@ const variant=arg('variant')||'keyword',library=arg('library')||'full';
 const cases=JSON.parse(fs.readFileSync(new URL('./retrieval.json',import.meta.url),'utf8'));
 const docs=loadKnowledge().filter(d=>library==='full'||!d.id.startsWith('gal-'));
 
-const rankers={keyword:q=>retrieve(q,docs,5).map(d=>d.id)};
+// Question vectors are cached (scripts/build-embeddings.mjs --questions), so reruns need no key.
+const qfile=new URL('./question-embeddings.json',import.meta.url);
+const qvec=variant==='keyword'?{}:fs.existsSync(qfile)?JSON.parse(fs.readFileSync(qfile,'utf8')):null;
+if(!qvec)throw new Error('Run scripts/build-embeddings.mjs --questions first.');
+const vectors=loadEmbeddings(),cached=q=>async()=>({ok:true,json:async()=>({data:[{index:0,embedding:qvec[q]}]})});
+const session={provider:'azure',endpoint:'https://gw-sb-12.openai.azure.com/',apiKey:'cached-question-vectors'};
+const rankers={
+  keyword:q=>retrieve(q,docs,5).map(d=>d.id),
+  embedding:q=>docs.filter(d=>vectors[d.id]).map(d=>({id:d.id,s:cosine(qvec[q],vectors[d.id])})).sort((a,b)=>b.s-a.s).map(d=>d.id),
+  hybrid:async q=>{const r=await retrieveSemantic(q,docs,{session,vectors,fetcher:cached(q)});if(r.method!=='hybrid')throw new Error('hybrid fell back to keyword for: '+q);return r.passages.map(d=>d.id);},
+};
 if(!rankers[variant])throw new Error(`Unknown variant "${variant}". Use: ${Object.keys(rankers).join(', ')}.`);
 const metrics=await retrievalMetrics(cases,rankers[variant]);
 

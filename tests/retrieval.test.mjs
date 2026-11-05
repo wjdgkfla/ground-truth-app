@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import {retrieve,retrieveSemantic,embed,cosine,mergeRankings} from '../lib/retrieval.mjs';
+import {loadKnowledge,loadEmbeddings} from '../lib/server-data.mjs';
 
 const docs=[{id:'rec',title:'Recognition routines',tags:['Q04'],text:'Praise good work weekly.'},
             {id:'res',title:'Resources',tags:['Q02'],text:'Equipment and planning time for staff.'},
@@ -36,4 +38,15 @@ test('Azure embedding requests use the GW deployment, api-version and api-key he
   let seen;await embed(['q'],session,async(url,o)=>{seen={url,o};return {ok:true,json:async()=>({data:[{index:0,embedding:[1]}]})};});
   assert.equal(seen.url,'https://gw-sb-12.openai.azure.com/openai/deployments/text-embedding-3-small/embeddings?api-version=2024-02-01');
   assert.equal(seen.o.headers['api-key'],session.apiKey);assert.deepEqual(JSON.parse(seen.o.body),{input:['q']});
+});
+
+// Skipped until scripts/build-embeddings.mjs has been run with the key; once the file exists it must cover every passage.
+test('Every built-in passage has a 1536-number vector, so the embeddings file is not stale',t=>{
+  if(!fs.existsSync(new URL('../data/knowledge.embeddings.json',import.meta.url)))return t.skip('run scripts/build-embeddings.mjs first');
+  const v=loadEmbeddings();
+  for(const d of loadKnowledge())assert.equal(v[d.id]?.length,1536,`missing or stale vector: ${d.id}`);
+});
+test('loadEmbeddings returns an empty object when no vectors have been built',()=>{
+  if(fs.existsSync(new URL('../data/knowledge.embeddings.json',import.meta.url)))return;
+  assert.deepEqual(loadEmbeddings(),{});
 });

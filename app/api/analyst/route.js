@@ -1,4 +1,4 @@
-import {loadData,loadKnowledge,loadDatabase} from '../../../lib/server-data.mjs';
+import {loadData,loadKnowledge,loadDatabase,loadEmbeddings} from '../../../lib/server-data.mjs';
 import {answerQuestion} from '../../../lib/analyst.mjs';
 import {runQuery} from '../../../lib/query.mjs';
 import {modelInterpret} from '../../../lib/model.mjs';
@@ -36,7 +36,7 @@ export async function POST(request){
         const history=(Array.isArray(body.history)?body.history:[]).filter(h=>['user','assistant'].includes(h?.role)&&typeof h.text==='string').map(h=>({role:h.role,text:h.text.slice(0,2000)}));
         const key=`${createHash('sha256').update(agentSession.apiKey).digest('hex').slice(0,12)}|${agentSession.provider}|${agentSession.model}|${lockTeamId}|${body.message.trim().toLowerCase()}`,cached=!history.length&&!documents.length?answers.get(key):null;
         if(cached&&Date.now()-cached.at<ANSWER_TTL)return Response.json({...cached.payload,perf:{...cached.payload.perf,cached:true}},{headers:{'Cache-Control':'no-store'}});
-        const a=await runAgent({message:body.message,history,session:agentSession,data,db:loadDatabase(),documents:[...loadKnowledge(),...documents],lockTeamId});
+        const a=await runAgent({message:body.message,history,session:agentSession,data,db:loadDatabase(),documents:[...loadKnowledge(),...documents],embeddings:loadEmbeddings(),lockTeamId});
         const payload=agentResponse(a);
         if(!history.length&&!documents.length&&a.check?.passed){answers.set(key,{at:Date.now(),payload});if(answers.size>100)answers.delete(answers.keys().next().value);}
         return Response.json(payload,{headers:{'Cache-Control':'no-store'}});
