@@ -1,11 +1,13 @@
 // Analyst, guidance, refusal and principal-isolation evaluation against the live model.
 // Run from the repo folder with the key set (Command Prompt: set AZURE_KEY=...):
 //   node eval/run-analyst.mjs --retrieval hybrid|keyword|all
+// To rerun one question to see how steady the model is (prints, writes no result file):
+//   node eval/run-analyst.mjs --only "what does gallup guidance say" --repeat 10
 // Calls runAgent directly, so the API route's answer cache never applies.
 import fs from 'node:fs';
 import {runAgent} from '../lib/agent.mjs';
 import {loadData,loadDatabase,loadKnowledge,loadEmbeddings} from '../lib/server-data.mjs';
-import {checkAnalyst,checkIsolation,methodMismatch,retrievalReady,redact} from './metrics.mjs';
+import {checkAnalyst,checkIsolation,methodMismatch,retrievalReady,redact,selectCases} from './metrics.mjs';
 
 if(!process.env.AZURE_KEY){console.error('Set AZURE_KEY in this terminal first (Command Prompt: set AZURE_KEY=your-key).');process.exit(1);}
 const arg=name=>{const i=process.argv.indexOf('--'+name);return i>0?process.argv[i+1]:undefined;};
@@ -22,6 +24,15 @@ async function ask(q,lockTeamId=''){
   const t0=Date.now();
   try{return {result:await runAgent({message:q,session,data,db,documents,embeddings,passageCount,lockTeamId}),ms:Date.now()-t0};}
   catch(e){return {result:{answer:'',error:redact(e.message,session.apiKey)},ms:Date.now()-t0};}
+}
+const only=arg('only'),repeat=Number(arg('repeat')||1);
+if(only){
+  const runs=[];
+  for(const k of selectCases(read('./analyst.json'),only,repeat)){
+    const {result,ms}=await ask(k.q),c=result.error?{pass:false,why:result.error}:checkAnalyst(k,result,db);
+    runs.push(c.pass);console.log(`${c.pass?'PASS':'FAIL'} ${(ms/1000).toFixed(1)}s cited [${(result.sources||[]).map(s=>s.id).join(', ')}] ${(result.answer||'').replace(/\s+/g,' ').slice(0,110)}`);
+  }
+  console.log(`${runs.filter(Boolean).length}/${runs.length} passed`);process.exit(0);
 }
 const cases=[];
 for(const k of read('./analyst.json')){

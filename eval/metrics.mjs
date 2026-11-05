@@ -60,3 +60,10 @@ export function retrievalReady(variant,vectors,questions,qvec){
 }
 
 export const redact=(text,key)=>key?String(text).replaceAll(key,'[key]'):String(text);
+
+// Cases whose question contains `only` (case-insensitive), each repeated `repeat` times; no filter keeps every case.
+export function selectCases(cases,only='',repeat=1){
+  const picked=only?cases.filter(c=>c.q.toLowerCase().includes(only.toLowerCase())):cases;
+  if(!picked.length)throw new Error(`No case matches "${only}".`);
+  return picked.flatMap(c=>Array(repeat).fill(c));
+}
