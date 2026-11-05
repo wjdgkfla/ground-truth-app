@@ -1,7 +1,7 @@
 const config = {
   poweredByHeader: false,
   serverExternalPackages: ['node:sqlite'],
-  outputFileTracingIncludes: {'/*': ['./data/demo.json', './data/knowledge.json', './public/data/meridian.db']},
+  outputFileTracingIncludes: {'/*': ['./data/demo.json', './data/knowledge.json', './data/knowledge.embeddings.json', './public/data/meridian.db']},
   // The landing page lives in public/landing.html and is the site's front door; the dashboard is at /dashboard.
   async rewrites() {
     return {beforeFiles: [{source: '/', destination: '/landing.html'}]};

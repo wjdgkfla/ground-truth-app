@@ -1,0 +1,283 @@
+{
+  "variant": "keyword",
+  "library": "original",
+  "date": "2026-11-05",
+  "passages": 15,
+  "metrics": {
+    "n": 37,
+    "hit1": 0.135,
+    "hit3": 0.216,
+    "hit5": 0.27,
+    "mrr": 0.185,
+    "byKind": {
+      "direct": {
+        "n": 15,
+        "hit3": 0.467
+      },
+      "paraphrase": {
+        "n": 15,
+        "hit3": 0.067
+      },
+      "exact": {
+        "n": 7,
+        "hit3": 0
+      }
+    },
+    "misses": [
+      {
+        "q": "Staff feel like nobody notices their hard work. What should principals do?",
+        "got": [
+          "m-operating",
+          "g-resources",
+          "g-diagnose",
+          "g-impact",
+          "g-hierarchy"
+        ]
+      },
+      {
+        "q": "Teachers keep running out of supplies and the copier never works. What should we ask them?",
+        "got": [
+          "m-development",
+          "m-operating",
+          "g-interpret",
+          "m-metrics",
+          "m-survey"
+        ]
+      },
+      {
+        "q": "No one is helping my teachers grow in their careers.",
+        "got": [
+          "g-hierarchy",
+          "g-interpret",
+          "g-plan",
+          "m-metrics",
+          "g-resources"
+        ]
+      },
+      {
+        "q": "What does the guidance say about caring about employees as people?",
+        "got": [
+          "m-scenario",
+          "g-hierarchy",
+          "g-foundation",
+          "g-review",
+          "g-interpret"
+        ]
+      },
+      {
+        "q": "Staff say leadership treats them like they are just a number.",
+        "got": [
+          "m-operating",
+          "g-listen",
+          "g-resources",
+          "g-diagnose",
+          "m-limits"
+        ]
+      },
+      {
+        "q": "How can I make my team's opinions count?",
+        "got": [
+          "g-listen",
+          "m-limits",
+          "g-foundation",
+          "m-metrics",
+          "m-scenario"
+        ]
+      },
+      {
+        "q": "People stopped speaking up in meetings because nothing ever changes.",
+        "got": [
+          "g-resources",
+          "m-survey",
+          "m-development",
+          "g-interpret",
+          "g-listen"
+        ]
+      },
+      {
+        "q": "What does Gallup say about connecting staff to the mission or purpose?",
+        "got": [
+          "g-resources",
+          "m-operating",
+          "g-foundation",
+          "g-impact",
+          "g-diagnose"
+        ]
+      },
+      {
+        "q": "Teachers wonder whether their work actually matters.",
+        "got": [
+          "g-impact",
+          "g-resources",
+          "g-diagnose",
+          "g-hierarchy",
+          "g-foundation"
+        ]
+      },
+      {
+        "q": "What does the guidance say about having a best friend at work?",
+        "got": [
+          "g-resources",
+          "g-diagnose",
+          "m-limits",
+          "g-impact",
+          "g-interpret"
+        ]
+      },
+      {
+        "q": "The team doesn't trust each other and everyone works alone.",
+        "got": [
+          "g-diagnose",
+          "g-hierarchy",
+          "g-foundation",
+          "g-review",
+          "g-listen"
+        ]
+      },
+      {
+        "q": "How often should someone talk to staff about their progress?",
+        "got": [
+          "m-operating",
+          "g-resources",
+          "m-development",
+          "g-diagnose",
+          "g-review"
+        ]
+      },
+      {
+        "q": "Nobody tells my staff how they are doing.",
+        "got": [
+          "m-operating",
+          "g-listen",
+          "g-resources",
+          "g-diagnose",
+          "m-limits"
+        ]
+      },
+      {
+        "q": "Which survey items should I fix first before anything else?",
+        "got": [
+          "m-survey",
+          "g-interpret",
+          "m-limits",
+          "g-resources",
+          "g-plan"
+        ]
+      },
+      {
+        "q": "What are the steps of a State of the Team conversation?",
+        "got": [
+          "g-listen",
+          "g-interpret",
+          "g-hierarchy",
+          "g-foundation",
+          "m-limits"
+        ]
+      },
+      {
+        "q": "We made a plan months ago and never checked back. What now?",
+        "got": [
+          "g-listen",
+          "g-plan",
+          "m-metrics",
+          "m-survey",
+          "g-impact"
+        ]
+      },
+      {
+        "q": "What does the guidance say about commitment to quality work?",
+        "got": [
+          "g-impact",
+          "g-resources",
+          "g-diagnose",
+          "g-hierarchy",
+          "g-review"
+        ]
+      },
+      {
+        "q": "The numbers came back low and I feel like I'm being graded.",
+        "got": [
+          "g-review",
+          "m-metrics",
+          "g-resources",
+          "g-foundation",
+          "g-listen"
+        ]
+      },
+      {
+        "q": "What does Gallup say about doing what you do best every day?",
+        "got": [
+          "g-interpret",
+          "g-diagnose",
+          "g-listen",
+          "m-survey",
+          "m-development"
+        ]
+      },
+      {
+        "q": "My best teachers are stuck doing paperwork instead of teaching.",
+        "got": [
+          "g-listen",
+          "g-hierarchy",
+          "g-interpret",
+          "g-foundation",
+          "m-survey"
+        ]
+      },
+      {
+        "q": "What is Q04?",
+        "got": []
+      },
+      {
+        "q": "What does GrandMean mean?",
+        "got": [
+          "m-survey",
+          "g-interpret"
+        ]
+      },
+      {
+        "q": "What is the Q11 item?",
+        "got": [
+          "g-interpret",
+          "g-foundation",
+          "g-plan",
+          "m-survey"
+        ]
+      },
+      {
+        "q": "What is Q06?",
+        "got": [
+          "g-foundation"
+        ]
+      },
+      {
+        "q": "What does Q01 ask?",
+        "got": [
+          "g-foundation",
+          "m-metrics",
+          "m-survey",
+          "m-operating",
+          "m-development"
+        ]
+      },
+      {
+        "q": "What does Q09 measure?",
+        "got": [
+          "g-review",
+          "g-hierarchy",
+          "m-metrics"
+        ]
+      },
+      {
+        "q": "What are the Five Signs of an Effective State of the Team Conversation?",
+        "got": [
+          "g-listen",
+          "g-interpret",
+          "g-hierarchy",
+          "g-foundation",
+          "g-review"
+        ]
+      }
+    ]
+  }
+}

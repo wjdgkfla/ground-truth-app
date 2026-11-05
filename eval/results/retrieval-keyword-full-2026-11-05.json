@@ -1,0 +1,99 @@
+{
+  "variant": "keyword",
+  "library": "full",
+  "date": "2026-11-05",
+  "passages": 60,
+  "metrics": {
+    "n": 37,
+    "hit1": 0.595,
+    "hit3": 0.757,
+    "hit5": 0.811,
+    "mrr": 0.67,
+    "byKind": {
+      "direct": {
+        "n": 15,
+        "hit3": 0.8
+      },
+      "paraphrase": {
+        "n": 15,
+        "hit3": 0.6
+      },
+      "exact": {
+        "n": 7,
+        "hit3": 1
+      }
+    },
+    "misses": [
+      {
+        "q": "Staff feel like nobody notices their hard work. What should principals do?",
+        "got": [
+          "gal-hier-q09",
+          "gal-hier-teamwork",
+          "m-operating",
+          "gal-sott-q10",
+          "g-resources"
+        ]
+      },
+      {
+        "q": "Teachers keep running out of supplies and the copier never works. What should we ask them?",
+        "got": [
+          "m-development",
+          "gal-hier-q05",
+          "gal-sott-q11",
+          "gal-interp-k2",
+          "gal-interp-k5"
+        ]
+      },
+      {
+        "q": "What does the guidance say about caring about employees as people?",
+        "got": [
+          "gal-interp-k2",
+          "gal-hier-basic",
+          "m-scenario",
+          "gal-hier-q02",
+          "g-hierarchy"
+        ]
+      },
+      {
+        "q": "People stopped speaking up in meetings because nothing ever changes.",
+        "got": [
+          "g-resources",
+          "gal-sott-step2",
+          "gal-five-2",
+          "m-survey",
+          "gal-five-5"
+        ]
+      },
+      {
+        "q": "Teachers wonder whether their work actually matters.",
+        "got": [
+          "gal-hier-teamwork",
+          "gal-sott-q10",
+          "g-impact",
+          "gal-five-5",
+          "g-resources"
+        ]
+      },
+      {
+        "q": "We made a plan months ago and never checked back. What now?",
+        "got": [
+          "gal-five-3",
+          "g-listen",
+          "gal-five-4",
+          "gal-hier-q03",
+          "gal-sott-q01"
+        ]
+      },
+      {
+        "q": "Teachers feel they haven't learned anything new this year.",
+        "got": [
+          "gal-hier-q09",
+          "gal-sott-q11",
+          "gal-hier-growth",
+          "gal-hier-q07",
+          "gal-hier-q08"
+        ]
+      }
+    ]
+  }
+}

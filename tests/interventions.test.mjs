@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {needs,optionsFor,compareOptions,createDecisionPlan,observedWindows,recordReview,followThrough,validatePlanFile} from '../lib/interventions.mjs';
+import {needs,optionsFor,compareOptions,comparableHistory,createDecisionPlan,observedWindows,recordReview,followThrough,validatePlanFile} from '../lib/interventions.mjs';
 import {calendarText,briefHtml} from '../lib/exports.mjs';
 import {loadData} from '../lib/server-data.mjs';
 import {teamSummaries,overview,createPlan} from '../lib/analytics.mjs';
@@ -104,4 +104,19 @@ test('Generated histories cover every option, point at schools and include mixed
   const changes=data.interventions.map(h=>{const w=observedWindows(data,h);assert.ok(w.beforeRespondents>9&&w.afterRespondents>9);return w.after-w.before;});
   assert.ok(changes.some(v=>v>0));assert.ok(changes.some(v=>v<0));
   assert.equal(teamSummaries(data).length,109);
+});
+
+test("A principal sees only their own school's implementation history",()=>{
+  const data=loadData(),team=teamSummaries(data,{months:12,teamId:'T046'}).find(t=>t.id==='T046');
+  const option=optionsFor('Resources')[0];
+  assert.ok(comparableHistory(data,team,option).some(h=>h.team_id!=='T046'),'superintendent view includes other schools');
+  const own=comparableHistory(data,team,option,'T046');
+  assert.ok(own.length>=1&&own.every(h=>h.team_id==='T046'));
+});
+
+test('A principal with no history for an action gets an empty list, not other schools',()=>{
+  const data=loadData(),option=optionsFor('Resources')[0];
+  const none=data.teams.find(t=>!data.interventions.some(h=>h.team_id===t.id&&h.option_id===option.id));
+  const team=teamSummaries(data,{months:12,teamId:none.id}).find(t=>t.id===none.id);
+  assert.deepEqual(comparableHistory(data,team,option,none.id),[]);
 });

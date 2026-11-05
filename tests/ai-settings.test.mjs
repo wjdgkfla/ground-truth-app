@@ -56,6 +56,17 @@ function mountSettings(t){
   return {render,keyField,field:id=>elements(render()).find(node=>node.props?.id===id),submit:()=>elements(render()).find(node=>node.type==='form').props.onSubmit({preventDefault(){}})};
 }
 
+// With guidance vectors built, an analyst question also embeds the question once on the same resource (lib/retrieval.mjs).
+// Check those calls and return only the model calls.
+function embeddingCalls(calls,apiKey){
+  const embeds=calls.filter(c=>c.url.includes('/embeddings'));
+  assert.ok(embeds.length<=1,'at most one embedding call per question');
+  for(const c of embeds){
+    assert.equal(c.url,'https://gw-sb-12.openai.azure.com/openai/deployments/text-embedding-3-small/embeddings?api-version=2024-02-01');
+    assert.equal(c.headers['api-key'],apiKey);assert.equal(c.headers.Authorization,undefined);assert.equal(c.redirect,'error');
+  }
+  return calls.filter(c=>!c.url.includes('/embeddings'));
+}
 test('AI session encrypts credentials, enforces expiry, rejects tampering and uses secure cookie flags',t=>{
   configure(t);
   const now=Date.now(),session=createAISession(key,'gpt-4.1-mini',{now});
@@ -168,12 +179,13 @@ test('Azure connection uses the resource endpoint, api-key header and exact depl
   process.env.OPENAI_API_KEY=key;
   const analysis=await analyst(request('POST',{message:'Show workforce overview',filters},{cookie},'analyst'));
   assert.equal((await analysis.json()).mode,'AI analyst');
-  assert.equal(calls.length,2);
-  for(const call of calls){
+  const modelCalls=embeddingCalls(calls,azureKey);
+  assert.equal(modelCalls.length,2);
+  for(const call of modelCalls){
     assert.equal(call.url,'https://gw-sb-12.openai.azure.com/openai/responses?api-version=2025-03-01-preview');
     assert.equal(call.headers['api-key'],azureKey);assert.equal(call.headers.Authorization,undefined);
     assert.equal(call.redirect,'error');
-    const sent=JSON.parse(call.body),verify=call===calls[0];assert.equal(sent.model,'school-analytics-deployment');assert.equal(sent.store,false);
+    const sent=JSON.parse(call.body),verify=call===modelCalls[0];assert.equal(sent.model,'school-analytics-deployment');assert.equal(sent.store,false);
     if(verify){assert.equal(sent.text.format.strict,true);assert.equal(sent.max_output_tokens,1600);}else{assert.equal(sent.tools.length,1);assert.equal(sent.max_output_tokens,12000);}
     assert.equal(sent.reasoning,undefined);
   }
@@ -195,10 +207,11 @@ for(const deployment of ['gpt-5.1','gpt-5.4'])test(`${deployment} connection ret
   assert.equal(readAISession(request('GET',undefined,{cookie})).model,deployment);
   const result=await analyst(request('POST',{message:'Show workforce overview',filters},{cookie},'analyst'));
   assert.equal((await result.json()).mode,'AI analyst');
-  assert.equal(calls.length,2);
-  for(const call of calls){
+  const modelCalls=embeddingCalls(calls,'a'.repeat(32));
+  assert.equal(modelCalls.length,2);
+  for(const call of modelCalls){
     assert.equal(call.url,'https://gw-sb-12.openai.azure.com/openai/responses?api-version=2025-03-01-preview');
-    const body=JSON.parse(call.body),verify=call===calls[0];
+    const body=JSON.parse(call.body),verify=call===modelCalls[0];
     assert.equal(body.model,deployment);
     assert.deepEqual(body.reasoning,verify?undefined:{effort:'low'});
     assert.equal(body.max_output_tokens,verify?1600:12000);
@@ -235,11 +248,12 @@ test('Course gpt-5-mini deployment uses the approved Azure request for verificat
   const cookie=response.headers.get('set-cookie').split(';')[0];
   const analysis=await analyst(request('POST',{message:'Show workforce overview',filters},{cookie},'analyst'));
   assert.equal((await analysis.json()).mode,'AI analyst');
-  assert.equal(calls.length,2);
-  for(const call of calls){
+  const modelCalls=embeddingCalls(calls,azureKey);
+  assert.equal(modelCalls.length,2);
+  for(const call of modelCalls){
     assert.equal(call.url,'https://gw-sb-12.openai.azure.com/openai/responses?api-version=2025-03-01-preview');
     assert.equal(call.headers['api-key'],azureKey);assert.equal(call.headers.Authorization,undefined);assert.equal(call.redirect,'error');
-    const sent=JSON.parse(call.body),verify=call===calls[0];
+    const sent=JSON.parse(call.body),verify=call===modelCalls[0];
     assert.equal(sent.model,'gpt-5-mini');assert.equal(sent.max_output_tokens,verify?1600:12000);assert.deepEqual(sent.reasoning,verify?{effort:'minimal'}:{effort:'low'});
     assert.equal(sent.store,false);if(verify)assert.equal(sent.text.format.strict,true);
   }

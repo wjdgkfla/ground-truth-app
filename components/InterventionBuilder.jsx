@@ -4,14 +4,14 @@ import {X,ArrowRight,ArrowLeft,CheckCircle2} from 'lucide-react';
 import {compareOptions,comparableHistory,createDecisionPlan,observedWindows} from '../lib/interventions.mjs';
 import {pct} from '../lib/analytics.mjs';
 
-function History({data,team,option}){
-  const records=comparableHistory(data,team,option);
+function History({data,team,option,lockTeamId}){
+  const records=comparableHistory(data,team,option,lockTeamId);
   return <details className="history-examples"><summary>{records.length} implementation examples · inspect context & results</summary><p className="small muted">Matched by action. Staff group and team size help assess relevance. These observations do not estimate what this action caused.</p>{records.map(h=>{
     const w=observedWindows(data,h);
     return <article key={h.id}><strong>{h.team_name} · {h.status}</strong><p>{h.sameUnit?'Same staff-group type':'Different staff-group type'} · {h.similarSize?'Similar team size':'Different team size'} · {h.headcount} staff · {h.change}</p><p>{h.delivered_sessions}/{h.planned_sessions} sessions delivered. {h.barrier}</p><p>{h.baseline_month} → {h.followup_month}: item {w.before?.toFixed(2)??'withheld'} → {w.after?.toFixed(2)??'withheld'}/5 ({w.beforeRespondents??'—'} → {w.afterRespondents??'—'} respondents); quarterly turnover, annualized {pct(w.beforeTurnover)} → {pct(w.afterTurnover)}.</p><p className="small muted">Separate three-month operating windows. Staffing and demand may also explain changes. Decision: {h.followup_decision}.</p></article>;
   })}{!records.length&&<p>No implementation history for this option. Use guidance and a monitored pilot.</p>}</details>;
 }
-export default function InterventionBuilder({data,teams,initialTeamId,initialTheme,onClose,onSave}){
+export default function InterventionBuilder({data,teams,initialTeamId,initialTheme,lockTeamId='',onClose,onSave}){
   const [teamId,setTeamId]=useState(initialTeamId),[theme,setTheme]=useState(initialTheme),[step,setStep]=useState(1);
   const [context,setContext]=useState({concern:'',change:'No major change reported',minutes:30,budget:500,authority:'manager',goal:'',teamAgreed:false});
   const [choice,setChoice]=useState(''),[rationale,setRationale]=useState(''),[error,setError]=useState('');
@@ -38,7 +38,7 @@ export default function InterventionBuilder({data,teams,initialTeamId,initialThe
         <label className="option-choice"><input type="radio" name="intervention" value={option.id} required disabled={!option.feasible} checked={choice===option.id} onChange={()=>setChoice(option.id)}/><strong>{option.title}</strong></label>
         <p>{option.task}</p><div className="option-requirements"><span>{option.minutes} min/week</span><span>${option.budget}</span><span>{option.authority==='site'?'District sponsor':'Manager-owned'}</span></div>
         <p className={option.feasible?'fit-ready':'fit-blocked'}>{option.feasible?<><CheckCircle2 size={14}/> Within stated capacity and authority</>:option.reasons.join(' · ')}</p>
-        <History data={data} team={team} option={option}/>
+        <History data={data} team={team} option={option} lockTeamId={lockTeamId}/>
       </article>)}</div>
       <label>Why this action instead of the alternatives?<textarea required maxLength={1000} rows={2} value={rationale} onChange={e=>setRationale(e.target.value)} placeholder="Record the tradeoff: capacity, employee preference, access across staff groups and why other options can wait."/></label>
       {error&&<p role="alert" className="error">{error}</p>}
