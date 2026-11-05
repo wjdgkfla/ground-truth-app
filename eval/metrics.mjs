@@ -67,3 +67,13 @@ export function selectCases(cases,only='',repeat=1){
   if(!picked.length)throw new Error(`No case matches "${only}".`);
   return picked.flatMap(c=>Array(repeat).fill(c));
 }
+
+// The school's Azure resource throttles by tokens per minute; a throttled request is retried, never scored as the analyst's failure.
+export const isRateLimit=message=>/\(429\)|rate limit|too_many_requests/i.test(message||'');
+export const backoffMs=attempt=>[20000,40000,60000][attempt]??60000;
+
+// Cases that errored (no answer to judge) are counted apart from the pass rate.
+export function tally(cases){
+  const ran=cases.filter(c=>!c.error);
+  return {pass:ran.filter(c=>c.pass).length,n:ran.length,errors:cases.length-ran.length};
+}

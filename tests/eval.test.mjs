@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {retrievalMetrics,checkAnalyst,checkIsolation,methodMismatch,retrievalReady,redact,selectCases} from '../eval/metrics.mjs';
+import {retrievalMetrics,checkAnalyst,checkIsolation,methodMismatch,retrievalReady,redact,selectCases,isRateLimit,backoffMs,tally} from '../eval/metrics.mjs';
 import {loadDatabase} from '../lib/server-data.mjs';
 
 test('retrievalMetrics counts hits at 1, 3 and 5 and mean reciprocal rank',async()=>{
@@ -78,4 +78,15 @@ test('selectCases picks cases by a fragment of the question and repeats them',()
   assert.deepEqual(selectCases(cases,'gallup guidance',3).map(c=>c.q),Array(3).fill(cases[0].q));
   assert.equal(selectCases(cases,'').length,2);
   assert.throws(()=>selectCases(cases,'nothing like this'),/No case matches/);
+});
+
+test('A throttled request is recognised and retried with growing waits',()=>{
+  assert.equal(isRateLimit('Model request failed (429): {"error":{"type":"too_many_requests"}}'),true);
+  assert.equal(isRateLimit('Your requests to gpt-5.4 have exceeded token rate limit.'),true);
+  assert.equal(isRateLimit('Model request failed (401): invalid key'),false);
+  assert.ok(backoffMs(0)<backoffMs(1)&&backoffMs(1)<=backoffMs(2)&&backoffMs(9)===backoffMs(2));
+});
+test('tally keeps errored cases out of the pass rate and reports them',()=>{
+  const t=tally([{pass:true},{pass:false},{pass:false,error:true},{pass:false,error:true}]);
+  assert.deepEqual(t,{pass:1,n:2,errors:2});
 });
