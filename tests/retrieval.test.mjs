@@ -50,3 +50,17 @@ test('loadEmbeddings returns an empty object when no vectors have been built',()
   if(fs.existsSync(new URL('../data/knowledge.embeddings.json',import.meta.url)))return;
   assert.deepEqual(loadEmbeddings(),{});
 });
+
+test('The deployment bundle includes the guidance vectors file',async()=>{
+  const {default:config}=await import('../next.config.mjs');
+  assert.ok(config.outputFileTracingIncludes['/*'].includes('./data/knowledge.embeddings.json'));
+});
+test('An uploaded document that matches by keyword is always offered in hybrid mode',async()=>{
+  const v=id=>({id,title:'Unrelated '+id,tags:[],text:'zzz'});
+  const all=[v('v1'),v('v2'),v('v3'),v('v4'),
+    {id:'kA',title:'Staffing escalation policy',tags:['staffing','escalation'],text:'staffing escalation policy'},
+    {id:'kB',title:'Escalation policy',tags:['escalation'],text:'escalation policy'},
+    {id:'up',kind:'Uploaded document',title:'Note',tags:[],text:'escalation'}];
+  const r=await retrieveSemantic('staffing escalation policy',all,{session,vectors:{v1:[1,0],v2:[1,0],v3:[1,0],v4:[1,0]},fetcher:embFetch([1,0])});
+  assert.equal(r.method,'hybrid');assert.ok(r.passages.some(d=>d.id==='up'),r.passages.map(d=>d.id).join(','));
+});

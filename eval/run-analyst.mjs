@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 import {runAgent} from '../lib/agent.mjs';
 import {loadData,loadDatabase,loadKnowledge,loadEmbeddings} from '../lib/server-data.mjs';
-import {checkAnalyst,checkIsolation} from './metrics.mjs';
+import {checkAnalyst,checkIsolation,methodMismatch,retrievalReady,redact} from './metrics.mjs';
 
 if(!process.env.AZURE_KEY){console.error('Set AZURE_KEY in this terminal first (Command Prompt: set AZURE_KEY=your-key).');process.exit(1);}
 const arg=name=>{const i=process.argv.indexOf('--'+name);return i>0?process.argv[i+1]:undefined;};
@@ -15,16 +15,17 @@ const model=process.env.AZURE_MODEL||'gpt-5.4';
 const session={provider:'azure',endpoint:'https://gw-sb-12.openai.azure.com/',apiKey:process.env.AZURE_KEY.trim(),model};
 const data=loadData(),db=loadDatabase(),documents=loadKnowledge();
 const embeddings=retrieval==='keyword'?{}:loadEmbeddings(),passageCount=retrieval==='all'?documents.length:5;
+retrievalReady(retrieval,embeddings,[],{});
 const read=f=>JSON.parse(fs.readFileSync(new URL(f,import.meta.url),'utf8'));
 
 async function ask(q,lockTeamId=''){
   const t0=Date.now();
   try{return {result:await runAgent({message:q,session,data,db,documents,embeddings,passageCount,lockTeamId}),ms:Date.now()-t0};}
-  catch(e){return {result:{answer:'',error:e.message.replace(session.apiKey,'[key]')},ms:Date.now()-t0};}
+  catch(e){return {result:{answer:'',error:redact(e.message,session.apiKey)},ms:Date.now()-t0};}
 }
 const cases=[];
 for(const k of read('./analyst.json')){
-  const {result,ms}=await ask(k.q),c=result.error?{pass:false,why:result.error}:checkAnalyst(k,result,db);
+  const {result,ms}=await ask(k.q),c=result.error?{pass:false,why:result.error}:methodMismatch(retrieval,result)?{pass:false,why:methodMismatch(retrieval,result)}:checkAnalyst(k,result,db);
   cases.push({set:'analyst',kind:k.kind,q:k.q,...c,ms,answer:result.answer,cited:(result.sources||[]).map(s=>s.id),retrieval:result.retrieval});
   console.log(`${c.pass?'PASS':'FAIL'} ${k.kind.padEnd(8)} ${(ms/1000).toFixed(1)}s ${k.q}${c.pass?'':'  — '+c.why}`);
 }

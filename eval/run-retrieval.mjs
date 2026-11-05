@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import {retrieve,retrieveSemantic,cosine} from '../lib/retrieval.mjs';
 import {loadKnowledge,loadEmbeddings} from '../lib/server-data.mjs';
-import {retrievalMetrics} from './metrics.mjs';
+import {retrievalMetrics,retrievalReady} from './metrics.mjs';
 
 const arg=name=>{const i=process.argv.indexOf('--'+name);return i>0?process.argv[i+1]:undefined;};
 const variant=arg('variant')||'keyword',library=arg('library')||'full';
@@ -12,9 +12,10 @@ const docs=loadKnowledge().filter(d=>library==='full'||!d.id.startsWith('gal-'))
 
 // Question vectors are cached (scripts/build-embeddings.mjs --questions), so reruns need no key.
 const qfile=new URL('./question-embeddings.json',import.meta.url);
-const qvec=variant==='keyword'?{}:fs.existsSync(qfile)?JSON.parse(fs.readFileSync(qfile,'utf8')):null;
-if(!qvec)throw new Error('Run scripts/build-embeddings.mjs --questions first.');
-const vectors=loadEmbeddings(),cached=q=>async()=>({ok:true,json:async()=>({data:[{index:0,embedding:qvec[q]}]})});
+const qvec=variant!=='keyword'&&fs.existsSync(qfile)?JSON.parse(fs.readFileSync(qfile,'utf8')):{};
+const vectors=loadEmbeddings();
+retrievalReady(variant,vectors,cases.map(c=>c.q),qvec);
+const cached=q=>async()=>({ok:true,json:async()=>({data:[{index:0,embedding:qvec[q]}]})});
 const session={provider:'azure',endpoint:'https://gw-sb-12.openai.azure.com/',apiKey:'cached-question-vectors'};
 const rankers={
   keyword:q=>retrieve(q,docs,5).map(d=>d.id),
@@ -22,7 +23,8 @@ const rankers={
   hybrid:async q=>{const r=await retrieveSemantic(q,docs,{session,vectors,fetcher:cached(q)});if(r.method!=='hybrid')throw new Error('hybrid fell back to keyword for: '+q);return r.passages.map(d=>d.id);},
 };
 if(!rankers[variant])throw new Error(`Unknown variant "${variant}". Use: ${Object.keys(rankers).join(', ')}.`);
-const metrics=await retrievalMetrics(cases,rankers[variant]);
+// Every variant is cut to the same 5 passages the analyst is offered, so hit rates and MRR compare like with like.
+const metrics=await retrievalMetrics(cases,rankers[variant],{depth:5});
 
 const date=new Date().toISOString().slice(0,10),out=new URL(`./results/retrieval-${variant}-${library}-${date}.json`,import.meta.url);
 fs.mkdirSync(new URL('./results/',import.meta.url),{recursive:true});

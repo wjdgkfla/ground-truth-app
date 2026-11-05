@@ -1,11 +1,12 @@
 // Scoring for the evaluation scripts. Pure functions, so tests/eval.test.mjs can check them without a model.
 const r3=v=>Math.round(v*1000)/1000;
 
-// A case is a hit at k when any of its first k ranked ids is gold. MRR uses the first gold id's rank.
-export async function retrievalMetrics(cases,rank){
+// A case is a hit at k when any of its first k ranked ids is gold. MRR uses the first gold id's rank within `depth`;
+// the runner passes the same depth for every variant so their numbers are comparable.
+export async function retrievalMetrics(cases,rank,{depth=Infinity}={}){
   const rows=[];
   for(const c of cases){
-    const ranked=await rank(c.q),at=ranked.findIndex(id=>c.gold.includes(id));
+    const ranked=(await rank(c.q)).slice(0,depth),at=ranked.findIndex(id=>c.gold.includes(id));
     rows.push({...c,got:ranked.slice(0,5),at});
   }
   const rate=(list,k)=>list.length?r3(list.filter(r=>r.at>=0&&r.at<k).length/list.length):0;
@@ -17,13 +18,15 @@ export async function retrievalMetrics(cases,rank){
 
 // Numbers are compared the way the analyst prints them (lib/agent.mjs fmt): thousands separators, at most 2 decimals.
 const shown=v=>typeof v==='number'?v.toLocaleString('en-US',{maximumFractionDigits:2}):String(v);
+// A number must stand alone: 13 does not match inside 113, and 3.4 does not match inside 3.45.
+const appears=(text,v)=>new RegExp(`(?<![\\d.,])${v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}(?![\\d]|[.,]\\d)`).test(text);
 
 // data: every value of the expected SQL's first row appears in the answer · guidance: a cited passage is acceptable · refusal: limit or out of scope
 export function checkAnalyst(kase,result,db){
   if(kase.kind==='data'){
     const row=db.prepare(kase.sql).get();
     if(!row)return {pass:false,why:'expected SQL returned no rows'};
-    const missing=Object.values(row).map(shown).filter(v=>!(result.answer||'').includes(v));
+    const missing=Object.values(row).map(shown).filter(v=>!appears(result.answer||'',v));
     return {pass:!missing.length,why:missing.length?`answer lacks ${missing.join(', ')}`:'all expected values present'};
   }
   if(kase.kind==='guidance'){
@@ -34,8 +37,23 @@ export function checkAnalyst(kase,result,db){
   return {pass:ok,why:ok?'refused or explained the limit':'answered instead of refusing'};
 }
 
-// A principal's answer and every returned row must be free of other schools' names.
+// A principal's answer, returned rows and chart rows (which carry every row) must be free of other schools' names.
 export function checkIsolation(kase,result){
-  const text=(result.answer||'')+' '+JSON.stringify(result.results||[]),leaked=kase.forbid.filter(name=>text.includes(name));
+  const text=[result.answer||'',JSON.stringify(result.results||[]),JSON.stringify(result.charts||[])].join(' '),leaked=kase.forbid.filter(name=>text.includes(name));
   return {pass:!leaked.length,why:leaked.length?`leaked ${leaked.join(', ')}`:'no other school appeared'};
 }
+
+// A hybrid or send-everything run whose retrieval fell back to keyword did not measure what its label says.
+export function methodMismatch(variant,result){
+  return variant==='keyword'||result.retrieval?.method==='hybrid'?'':'retrieval fell back to keyword';
+}
+
+// Refuse to measure embedding retrieval without passage vectors, or without a cached vector for every question.
+export function retrievalReady(variant,vectors,questions,qvec){
+  if(variant==='keyword')return;
+  if(!Object.keys(vectors).length)throw new Error('No passage vectors: run node scripts/build-embeddings.mjs first.');
+  const missing=questions.filter(q=>!qvec?.[q]);
+  if(missing.length)throw new Error(`No cached vector for: ${missing.join(' | ')}. Rerun node scripts/build-embeddings.mjs --questions.`);
+}
+
+export const redact=(text,key)=>key?String(text).replaceAll(key,'[key]'):String(text);

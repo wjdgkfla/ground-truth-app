@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {retrievalMetrics,checkAnalyst,checkIsolation} from '../eval/metrics.mjs';
+import {retrievalMetrics,checkAnalyst,checkIsolation,methodMismatch,retrievalReady,redact} from '../eval/metrics.mjs';
 import {loadDatabase} from '../lib/server-data.mjs';
 
 test('retrievalMetrics counts hits at 1, 3 and 5 and mean reciprocal rank',async()=>{
@@ -26,3 +26,31 @@ test('checkIsolation fails when another school appears in the answer or the resu
   assert.equal(checkIsolation(k,{answer:'Only your school.',results:[]}).pass,true);
   assert.equal(checkIsolation(k,{answer:'ok',results:[{rows:[{name:'Kimball Elementary School'}]}]}).pass,false);
 });
+
+test('retrievalMetrics can cut every ranking to the same depth, so variants are comparable',async()=>{
+  const m=await retrievalMetrics([{q:'c',kind:'direct',gold:['w']},{q:'a',kind:'direct',gold:['x']}],q=>({a:['x'],c:['p','q','r','s','t','w']})[q],{depth:5});
+  assert.equal(m.mrr,0.5);// rank 6 is beyond depth 5, so (0 + 1) / 2
+});
+test('checkAnalyst matches whole numbers, not digits inside other numbers',()=>{
+  const db=loadDatabase(),k13={q:'x',kind:'data',sql:'SELECT 13 AS exits'},k34={q:'x',kind:'data',sql:'SELECT 3.4 AS e'};
+  assert.equal(checkAnalyst(k13,{answer:'There are 113 staff.'},db).pass,false);
+  assert.equal(checkAnalyst(k13,{answer:'Garrison had 13 exits.'},db).pass,true);
+  assert.equal(checkAnalyst(k34,{answer:'It scored 3.45 overall.'},db).pass,false);
+  assert.equal(checkAnalyst(k34,{answer:'It scored 3.4.'},db).pass,true);
+});
+test('checkIsolation also scans chart rows, which carry every row',()=>{
+  const k={q:'x',lockTeamId:'T046',forbid:['Kimball Elementary School']};
+  assert.equal(checkIsolation(k,{answer:'ok',results:[],charts:[{rows:[{name:'Kimball Elementary School'}]}]}).pass,false);
+});
+test('methodMismatch flags a hybrid or all run that fell back to keyword',()=>{
+  assert.match(methodMismatch('hybrid',{retrieval:{method:'keyword'}}),/fell back/);
+  assert.match(methodMismatch('all',{retrieval:{method:'keyword'}}),/fell back/);
+  assert.equal(methodMismatch('hybrid',{retrieval:{method:'hybrid'}}),'');
+  assert.equal(methodMismatch('keyword',{retrieval:{method:'keyword'}}),'');
+});
+test('retrievalReady refuses to measure embeddings without passage or question vectors',()=>{
+  assert.throws(()=>retrievalReady('embedding',{},['q1'],{q1:[1]}),/build-embeddings/);
+  assert.throws(()=>retrievalReady('hybrid',{a:[1]},['q1','q2'],{q1:[1]}),/q2/);
+  assert.doesNotThrow(()=>retrievalReady('keyword',{},['q1'],{}));
+});
+test('redact replaces every copy of the key',()=>{assert.equal(redact('k1 then k1','k1'),'[key] then [key]');});

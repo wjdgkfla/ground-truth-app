@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
 import {loadData,loadDatabase,loadKnowledge} from '../lib/server-data.mjs';
 import {teamSummaries} from '../lib/analytics.mjs';
-import {validateSql,renderAnswer,literalNumbers,linearForecast,runAgent,OUT_OF_SCOPE_TEXT} from '../lib/agent.mjs';
+import {validateSql,renderAnswer,literalNumbers,linearForecast,runAgent,instructions,OUT_OF_SCOPE_TEXT} from '../lib/agent.mjs';
 
 const data=loadData(),db=loadDatabase(),documents=loadKnowledge();
 // Foundation first: the lowest item in the first level with an item below 3.6.
@@ -226,4 +226,8 @@ test('Ready-made views match the dashboard and a principal sees only their schoo
   for(const view of ['year_summary','wave_trend','item_scores','monthly_turnover'])
     assert.deepEqual([...new Set(q(`SELECT scope FROM ${view}`,'T036').map(r=>r.scope))],['Garrison Elementary School']);
   assert.throws(()=>q('SELECT * FROM group_summary','T036'));
+});
+
+test('When no guidance fits, the model is told to reply with LIMITS, so it is not shown the off-topic refusal',()=>{
+  assert.ok(instructions(data).includes('If none fits, reply with LIMITS: and say the guidance library has nothing on this.'));
 });
