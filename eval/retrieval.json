@@ -28,5 +28,12 @@
   {"q":"How should I interpret my team's engagement results?","kind":"direct","gold":["g-interpret","gal-interp-grandmean","gal-interp-k1","gal-interp-k2","gal-interp-k3","gal-interp-k4","gal-interp-k5","gal-interp-k6","gal-interp-k7","g-foundation"]},
   {"q":"The numbers came back low and I feel like I'm being graded.","kind":"paraphrase","gold":["g-interpret","gal-five-5","gal-interp-k7","g-impact"]},
   {"q":"What does Gallup say about doing what you do best every day?","kind":"direct","gold":["gal-hier-q03","gal-sott-q03"]},
-  {"q":"My best teachers are stuck doing paperwork instead of teaching.","kind":"paraphrase","gold":["gal-hier-q03","gal-sott-q03"]}
+  {"q":"My best teachers are stuck doing paperwork instead of teaching.","kind":"paraphrase","gold":["gal-hier-q03","gal-sott-q03"]},
+  {"q":"What is Q04?","kind":"exact","gold":["gal-hier-q04","gal-sott-q04","gal-hier-individual"]},
+  {"q":"What does GrandMean mean?","kind":"exact","gold":["gal-interp-grandmean"]},
+  {"q":"What is the Q11 item?","kind":"exact","gold":["gal-hier-q11","gal-sott-q11","gal-hier-growth"]},
+  {"q":"What is Q06?","kind":"exact","gold":["gal-hier-q06","gal-sott-q06","gal-hier-individual"]},
+  {"q":"What does Q01 ask?","kind":"exact","gold":["gal-hier-q01","gal-sott-q01","gal-hier-basic"]},
+  {"q":"What does Q09 measure?","kind":"exact","gold":["gal-hier-q09","gal-sott-q09","gal-hier-teamwork"]},
+  {"q":"What are the Five Signs of an Effective State of the Team Conversation?","kind":"exact","gold":["gal-five-1","gal-five-2","gal-five-3","gal-five-4","gal-five-5"]}
 ]

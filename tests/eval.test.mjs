@@ -54,3 +54,8 @@ test('retrievalReady refuses to measure embeddings without passage or question v
   assert.doesNotThrow(()=>retrievalReady('keyword',{},['q1'],{}));
 });
 test('redact replaces every copy of the key',()=>{assert.equal(redact('k1 then k1','k1'),'[key] then [key]');});
+
+test('retrievalMetrics reports every question kind separately, including exact-term questions',async()=>{
+  const m=await retrievalMetrics([{q:'a',kind:'exact',gold:['x']},{q:'b',kind:'exact',gold:['y']},{q:'c',kind:'direct',gold:['z']}],q=>({a:['x'],b:['p'],c:['z']})[q]);
+  assert.deepEqual(m.byKind.exact,{n:2,hit3:0.5});assert.deepEqual(m.byKind.direct,{n:1,hit3:1});assert.deepEqual(m.byKind.paraphrase,{n:0,hit3:0});
+});

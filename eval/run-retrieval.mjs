@@ -32,5 +32,5 @@ fs.writeFileSync(out,JSON.stringify({variant,library,date,passages:docs.length,m
 const {n,hit1,hit3,hit5,mrr,byKind}=metrics;
 console.log(`${variant} / ${library} (${docs.length} passages, ${n} questions)`);
 console.log(`hit@1 ${hit1}  hit@3 ${hit3}  hit@5 ${hit5}  MRR ${mrr}`);
-console.log(`direct hit@3 ${byKind.direct.hit3} (n=${byKind.direct.n})  paraphrase hit@3 ${byKind.paraphrase.hit3} (n=${byKind.paraphrase.n})`);
+console.log(Object.entries(byKind).map(([k,v])=>`${k} hit@3 ${v.hit3} (n=${v.n})`).join('  '));
 console.log(`wrote ${out.pathname}`);
