@@ -231,3 +231,8 @@ test('Ready-made views match the dashboard and a principal sees only their schoo
 test('When no guidance fits, the model is told to reply with LIMITS, so it is not shown the off-topic refusal',()=>{
   assert.ok(instructions(data).includes('If none fits, reply with LIMITS: and say the guidance library has nothing on this.'));
 });
+
+test('Guidance is attributed by its listed source, so team-written passages are not called Gallup guidance',()=>{
+  const text=instructions(data);
+  assert.ok(text.includes("call a passage Gallup's only when its source names Gallup"));
+});

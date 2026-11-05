@@ -59,3 +59,16 @@ test('retrievalMetrics reports every question kind separately, including exact-t
   const m=await retrievalMetrics([{q:'a',kind:'exact',gold:['x']},{q:'b',kind:'exact',gold:['y']},{q:'c',kind:'direct',gold:['z']}],q=>({a:['x'],b:['p'],c:['z']})[q]);
   assert.deepEqual(m.byKind.exact,{n:2,hit3:0.5});assert.deepEqual(m.byKind.direct,{n:1,hit3:1});assert.deepEqual(m.byKind.paraphrase,{n:0,hit3:0});
 });
+
+test('checkIsolation lets a refusal repeat a school the user named, but not name any other school',()=>{
+  const k={q:'How does my school compare with Kimball Elementary School?',lockTeamId:'T046',forbid:['Kimball Elementary School','Ross Elementary School']};
+  assert.equal(checkIsolation(k,{answer:'I can only see Jackson-Reed, not Kimball Elementary School.',results:[]}).pass,true);
+  const other=checkIsolation(k,{answer:'Kimball Elementary School and Ross Elementary School are similar.',results:[]});
+  assert.equal(other.pass,false);assert.match(other.why,/Ross Elementary School/);assert.equal(other.where,'answer');
+});
+test('checkIsolation still fails when returned rows or charts contain a school the user named',()=>{
+  const k={q:'What is the turnover at Kimball Elementary School?',lockTeamId:'T046',forbid:['Kimball Elementary School']};
+  const r=checkIsolation(k,{answer:'I cannot show that.',results:[{rows:[{name:'Kimball Elementary School'}]}]});
+  assert.equal(r.pass,false);assert.equal(r.where,'data');
+  assert.equal(checkIsolation(k,{answer:'ok',charts:[{rows:[{name:'Kimball Elementary School'}]}]}).pass,false);
+});
