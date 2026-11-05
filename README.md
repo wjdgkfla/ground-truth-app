@@ -53,8 +53,8 @@ Regeneration replaces the data assets; it does not change browser-saved plans.
 - A retention calculator uses editable assumptions and reports gross/net
   benefit, break-even reduction and a sensitivity chart.
 - A standalone leadership brief exports to HTML and can be printed to PDF.
-- A reference library accepts text/Markdown files up to 50 KB for session-only
-  retrieval. Uploaded passages are sent to the server only with a question.
+- A reference library accepts searchable PDF and DOCX files up to 10 MB and text/Markdown files up to 50 KB for session-only
+  retrieval. The browser selects up to five excerpts by word overlap for analyst questions or handbook drafts. In the intervention builder, a connected model can propose a feasible action and quote a selected excerpt. The principal reviews the source passage before choosing the action.
 - The full dataset downloads as CSV tables and SQLite in one ZIP package.
 
 ## Optional language model
@@ -130,7 +130,7 @@ Questions, current scope and the fictional team/site catalog go to the selected
 Azure OpenAI resource or OpenAI. With a key, the question is also embedded on the
 same resource (`text-embedding-3-small`) and the five most relevant built-in
 guidance passages are sent with it as text. Employee records, data values and
-uploaded source passages are not part of the model request; an uploaded passage
+uploaded source passages are not part of the general analyst model request; an uploaded passage
 is offered by title only.
 Tests exercise both providers, endpoint validation, legacy-session compatibility,
 connection isolation, expiry, errors and API behavior with

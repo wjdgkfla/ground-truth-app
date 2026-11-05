@@ -417,7 +417,7 @@ footer.site{border-top:1px solid var(--line);padding-block:28px 40px;display:fle
       <div class="eyebrow">Try a demo account</div>
       <div class="row">
         <button type="button" data-u="super@meridian.demo"><b>Superintendent</b><small>Whole district</small></button>
-        <button type="button" data-u="principal@meridian.demo"><b>Principal</b><small>Garrison Elementary</small></button>
+        <button type="button" data-u="principal@meridian.demo"><b>Principal</b><small>Choose a school</small></button>
       </div>
       <p class="hint">Click one to fill the form. Password for both: <code>demo1234</code></p>
     </div>
@@ -444,7 +444,7 @@ footer.site{border-top:1px solid var(--line);padding-block:28px 40px;display:fle
 // ponytail: accounts live in the page; swap the lookup in submit for a fetch to the real auth route later.
 const USERS = {
   "super@meridian.demo":    {pw:"demo1234", name:"Vera", role:"Superintendent", scope:"Whole district", note:"Sees every school", principal:false},
-  "principal@meridian.demo":{pw:"demo1234", name:"Paul", role:"Principal", scope:"Garrison Elementary", note:"Sees their own school", principal:true},
+  "principal@meridian.demo":{pw:"demo1234", name:"Paul", role:"Principal", scope:"School dashboard", note:"Sees their own school", principal:true},
 };
 const DASHBOARD = "/dashboard"; // the live app serves the Dashboard here; running this file on its own, this link 404s
 const $ = id => document.getElementById(id);
@@ -471,21 +471,21 @@ function view(name, email){
     $("chips").innerHTML = [u.role, u.scope, u.note].map(t=>`<span>${t}</span>`).join("");
     // Mirrors the live app: principals don't see Board Report or Retention Planning.
     const cards = [
-      ["District Overview","Engagement, turnover and replacement cost at a glance.",true],
+      [u.principal?"School overview":"District overview","Engagement, turnover and replacement cost at a glance.",true],
       ["School insights","Look beyond the score before choosing an intervention.",true],
       ["Action Plans","Turn staff priorities into a plan the team can run.",true],
       ["Retention Planning","Test a turnover assumption against the budget.",!u.principal],
       ["Board Report","A one-page summary for the board.",!u.principal],
-      ["Data & Methods","Inspect definitions and the underlying records.",true],
+      ["Data & Methods","Inspect definitions and the underlying records.",!u.principal],
     ];
     // The live dashboard is the app's home route; pick Superintendent or Principal in its own view switcher.
-    $("next").innerHTML = cards.map(([t,d,ok])=> ok
-      ? `<a href="${DASHBOARD}"><h3>${t}</h3><span>${d}</span></a>`
-      : `<div class="locked"><h3>${t}</h3><span>Superintendent view only.</span></div>`).join("");
+    $("next").innerHTML = cards.flatMap(([t,d,ok],i)=> ok
+      ? `<a href="${DASHBOARD}#${["overview","teams","plans","scenario","report","methods"][i]}"><h3>${t}</h3><span>${d}</span></a>`
+      : []).join("");
     $("hello").tabIndex = -1; $("hello").focus();
   }
 }
-const signOut = ()=>{ store.set(null); view("home"); };
+const signOut = ()=>{ store.set(null); sessionStorage.removeItem("gt-school"); view("home"); };
 const current = ()=>USERS[store.get()] ? store.get() : null;
 const goHome = ()=> current() ? view("welcome", current()) : view("home");
 
@@ -501,11 +501,11 @@ $("form").addEventListener("submit", async e=>{
   if(!email) return fail("Enter your work email.", $("email"));
   if(!pw) return fail("Enter your password.", $("pw"));
   $("submit").disabled = true; $("submit").textContent = "Signing in…";
-  await new Promise(r=>setTimeout(r,500)); // fake latency so the loading state is visible
+
   $("submit").disabled = false; $("submit").textContent = "Sign in";
   const u = USERS[email];
   if(!u || u.pw !== pw) return fail("That email and password don't match. Try a demo account below.", $("pw"));
-  store.set(email); $("form").reset(); view("welcome", email);
+  sessionStorage.removeItem("gt-school"); store.set(email); $("form").reset(); location.assign(DASHBOARD);
 });
 
 $("reveal").onclick = ()=>{
@@ -518,8 +518,8 @@ document.querySelectorAll(".demo button").forEach(b=>b.onclick=()=>{
   $("email").value = b.dataset.u; $("pw").value = "demo1234"; $("submit").focus();
 });
 $("cta").onclick = ()=> current() ? view("welcome", current()) : view("login");
-const route = ()=>{ const h = location.hash.slice(1); PAGES.includes(h) ? view(h, current()) : goHome(); };
-addEventListener("hashchange", route);
+const route = ()=>{ const h = location.hash.slice(1); h==="login" && !current() ? view("login") : PAGES.includes(h) ? view(h, current()) : goHome(); };
+addEventListener("hashchange", route); addEventListener("pageshow",route);
 
 const money = n => "$" + Math.round(n).toLocaleString("en-US");
 $("calc").oninput = ()=>{
