@@ -1,0 +1,39 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {retrieve,retrieveSemantic,embed,cosine,mergeRankings} from '../lib/retrieval.mjs';
+
+const docs=[{id:'rec',title:'Recognition routines',tags:['Q04'],text:'Praise good work weekly.'},
+            {id:'res',title:'Resources',tags:['Q02'],text:'Equipment and planning time for staff.'},
+            {id:'novec',title:'Staff planning guide',tags:[],text:'Planning time for staff.'}];
+const vectors={rec:[1,0],res:[0,1]},session={provider:'azure',apiKey:'k'.repeat(32),endpoint:'https://gw-sb-12.openai.azure.com/'};
+const embFetch=vec=>async()=>({ok:true,json:async()=>({data:[{index:0,embedding:vec}]})});
+
+test('cosine is 1 for the same direction and 0 for orthogonal',()=>{assert.equal(cosine([2,0],[1,0]),1);assert.equal(cosine([1,0],[0,1]),0);});
+test('mergeRankings keeps the top meaning matches and adds the top keyword matches',()=>{
+  const [a,b,c,d,x,y]=['a','b','c','d','x','y'].map(id=>({id}));
+  assert.deepEqual(mergeRankings([a,b,c,d],[x,a,y],4).map(v=>v.id),['a','b','x','y']);
+  assert.deepEqual(mergeRankings([a,b],[],4).map(v=>v.id),['a','b']);
+});
+test('A paraphrase with no shared words reaches the right passage through its vector',async()=>{
+  const r=await retrieveSemantic('nobody notices their hard work',docs,{session,vectors,fetcher:embFetch([0.9,0.1])});
+  assert.equal(r.method,'hybrid');assert.equal(r.passages[0].id,'rec');
+});
+test('A failed, thrown or malformed embedding call falls back to keyword retrieval',async()=>{
+  for(const fetcher of [async()=>({ok:false,json:async()=>({})}),async()=>{throw new Error('down');},async()=>({ok:true,json:async()=>({output:[]})})]){
+    const r=await retrieveSemantic('planning time for staff',docs,{session,vectors,fetcher});
+    assert.equal(r.method,'keyword');assert.deepEqual(r.passages.map(d=>d.id),retrieve('planning time for staff',docs,5).map(d=>d.id));
+  }
+});
+test('Without a session or vectors, retrieval is keyword-only',async()=>{
+  assert.equal((await retrieveSemantic('planning',docs,{vectors})).method,'keyword');
+  assert.equal((await retrieveSemantic('planning',docs,{session})).method,'keyword');
+});
+test('A passage with no vector is still found by keyword in hybrid mode',async()=>{
+  const r=await retrieveSemantic('staff planning guide',docs,{session,vectors,fetcher:embFetch([0,1])});
+  assert.ok(r.passages.some(d=>d.id==='novec'));
+});
+test('Azure embedding requests use the GW deployment, api-version and api-key header',async()=>{
+  let seen;await embed(['q'],session,async(url,o)=>{seen={url,o};return {ok:true,json:async()=>({data:[{index:0,embedding:[1]}]})};});
+  assert.equal(seen.url,'https://gw-sb-12.openai.azure.com/openai/deployments/text-embedding-3-small/embeddings?api-version=2024-02-01');
+  assert.equal(seen.o.headers['api-key'],session.apiKey);assert.deepEqual(JSON.parse(seen.o.body),{input:['q']});
+});
