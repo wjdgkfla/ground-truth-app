@@ -4,11 +4,11 @@
   "date": "2026-11-05",
   "passages": 15,
   "metrics": {
-    "n": 30,
-    "hit1": 0.167,
-    "hit3": 0.267,
-    "hit5": 0.333,
-    "mrr": 0.228,
+    "n": 37,
+    "hit1": 0.135,
+    "hit3": 0.216,
+    "hit5": 0.27,
+    "mrr": 0.185,
     "byKind": {
       "direct": {
         "n": 15,
@@ -17,6 +17,10 @@
       "paraphrase": {
         "n": 15,
         "hit3": 0.067
+      },
+      "exact": {
+        "n": 7,
+        "hit3": 0
       }
     },
     "misses": [
@@ -218,6 +222,60 @@
           "g-interpret",
           "g-foundation",
           "m-survey"
+        ]
+      },
+      {
+        "q": "What is Q04?",
+        "got": []
+      },
+      {
+        "q": "What does GrandMean mean?",
+        "got": [
+          "m-survey",
+          "g-interpret"
+        ]
+      },
+      {
+        "q": "What is the Q11 item?",
+        "got": [
+          "g-interpret",
+          "g-foundation",
+          "g-plan",
+          "m-survey"
+        ]
+      },
+      {
+        "q": "What is Q06?",
+        "got": [
+          "g-foundation"
+        ]
+      },
+      {
+        "q": "What does Q01 ask?",
+        "got": [
+          "g-foundation",
+          "m-metrics",
+          "m-survey",
+          "m-operating",
+          "m-development"
+        ]
+      },
+      {
+        "q": "What does Q09 measure?",
+        "got": [
+          "g-review",
+          "g-hierarchy",
+          "m-metrics"
+        ]
+      },
+      {
+        "q": "What are the Five Signs of an Effective State of the Team Conversation?",
+        "got": [
+          "g-listen",
+          "g-interpret",
+          "g-hierarchy",
+          "g-foundation",
+          "g-review"
         ]
       }
     ]

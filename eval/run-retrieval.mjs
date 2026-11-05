@@ -1,7 +1,7 @@
 // Retrieval evaluation: node eval/run-retrieval.mjs --variant keyword|embedding|hybrid --library original|full
 // "original" is the library before the verbatim Gallup passages (ids not starting with gal-).
 import fs from 'node:fs';
-import {retrieve,retrieveSemantic,cosine} from '../lib/retrieval.mjs';
+import {retrieve,retrieveSemantic} from '../lib/retrieval.mjs';
 import {loadKnowledge,loadEmbeddings} from '../lib/server-data.mjs';
 import {retrievalMetrics,retrievalReady} from './metrics.mjs';
 
@@ -17,10 +17,12 @@ const vectors=loadEmbeddings();
 retrievalReady(variant,vectors,cases.map(c=>c.q),qvec);
 const cached=q=>async()=>({ok:true,json:async()=>({data:[{index:0,embedding:qvec[q]}]})});
 const session={provider:'azure',endpoint:'https://gw-sb-12.openai.azure.com/',apiKey:'cached-question-vectors'};
+const semantic=async(q,keywordSlots)=>{const r=await retrieveSemantic(q,docs,{session,vectors,fetcher:cached(q),keywordSlots});if(r.method!=='hybrid')throw new Error('retrieval fell back to keyword for: '+q);return r.passages.map(d=>d.id);};
 const rankers={
   keyword:q=>retrieve(q,docs,5).map(d=>d.id),
-  embedding:q=>docs.filter(d=>vectors[d.id]).map(d=>({id:d.id,s:cosine(qvec[q],vectors[d.id])})).sort((a,b)=>b.s-a.s).map(d=>d.id),
-  hybrid:async q=>{const r=await retrieveSemantic(q,docs,{session,vectors,fetcher:cached(q)});if(r.method!=='hybrid')throw new Error('hybrid fell back to keyword for: '+q);return r.passages.map(d=>d.id);},
+  // embedding is what the app does (the lib/retrieval.mjs default); hybrid is the tested alternative with 2 slots reserved for keyword matches.
+  embedding:q=>semantic(q,0),
+  hybrid:q=>semantic(q,2),
 };
 if(!rankers[variant])throw new Error(`Unknown variant "${variant}". Use: ${Object.keys(rankers).join(', ')}.`);
 // Every variant is cut to the same 5 passages the analyst is offered, so hit rates and MRR compare like with like.

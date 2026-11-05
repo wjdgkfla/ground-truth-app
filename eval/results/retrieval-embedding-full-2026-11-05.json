@@ -4,11 +4,11 @@
   "date": "2026-11-05",
   "passages": 60,
   "metrics": {
-    "n": 30,
-    "hit1": 0.7,
-    "hit3": 0.9,
+    "n": 37,
+    "hit1": 0.703,
+    "hit3": 0.919,
     "hit5": 1,
-    "mrr": 0.807,
+    "mrr": 0.812,
     "byKind": {
       "direct": {
         "n": 15,
@@ -17,6 +17,10 @@
       "paraphrase": {
         "n": 15,
         "hit3": 0.8
+      },
+      "exact": {
+        "n": 7,
+        "hit3": 1
       }
     },
     "misses": []

@@ -64,3 +64,12 @@ test('An uploaded document that matches by keyword is always offered in hybrid m
   const r=await retrieveSemantic('staffing escalation policy',all,{session,vectors:{v1:[1,0],v2:[1,0],v3:[1,0],v4:[1,0]},fetcher:embFetch([1,0])});
   assert.equal(r.method,'hybrid');assert.ok(r.passages.some(d=>d.id==='up'),r.passages.map(d=>d.id).join(','));
 });
+
+test('Meaning matches are not displaced by keyword matches, but a passage with no vector is still found by keyword',async()=>{
+  const mk=(id,text)=>({id,title:'T '+id,tags:[],text});
+  const six=['v1','v2','v3','v4','v5','kw'].map(id=>mk(id,id==='kw'?'special phrase here':'zzz'));
+  const vec={v1:[1,0],v2:[0.99,0.1],v3:[0.98,0.2],v4:[0.97,0.3],v5:[0.96,0.4],kw:[0,1]};
+  const r=await retrieveSemantic('special phrase here',[...six,mk('nv','special phrase here')],{session,vectors:vec,fetcher:embFetch([1,0])});
+  assert.deepEqual(r.passages.slice(0,5).map(d=>d.id),['v1','v2','v3','v4','v5']);
+  assert.ok(r.passages.some(d=>d.id==='nv'),'a passage without a vector is still offered by keyword');
+});
