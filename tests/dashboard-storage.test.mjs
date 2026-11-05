@@ -19,9 +19,10 @@ const text=node=>Array.isArray(node)?node.map(text).join(''):node&&typeof node==
 function mount(t,raw,source=code,props={data,knowledge:[]}){
   let stored=raw,writes=0,cursor=0,dirty=true,tree;
   const backups=new Map();
+  const sessionStorage={getItem:name=>name==='gt-user'?'super@meridian.demo':null};
   const values=[],dependencies=[],cleanups=[],pending=[],updates=[];
   t.after(()=>cleanups.forEach(cleanup=>cleanup?.()));
-  for(const [name,value] of Object.entries({localStorage:{getItem:name=>name===key?stored:(backups.get(name)??null),setItem:(name,value)=>{if(name===key){stored=value;writes++;}else backups.set(name,value);}},window:{addEventListener(){},removeEventListener(){}},document:{querySelector:()=>null}})){
+  for(const [name,value] of Object.entries({sessionStorage,location:{hash:''},localStorage:{getItem:name=>name===key?stored:(backups.get(name)??null),setItem:(name,value)=>{if(name===key){stored=value;writes++;}else backups.set(name,value);}},window:{addEventListener(){},removeEventListener(){}},document:{querySelector:()=>null}})){
     const original=Object.getOwnPropertyDescriptor(globalThis,name);
     Object.defineProperty(globalThis,name,{value,writable:true,configurable:true});
     t.after(()=>original?Object.defineProperty(globalThis,name,original):delete globalThis[name]);
@@ -35,7 +36,17 @@ function mount(t,raw,source=code,props={data,knowledge:[]}){
   const module={exports:{}};
   new Function('require','module','exports',source)(name=>name==='react'?hooks:name.endsWith('.jsx')?()=>null:require(name),module,module.exports);
   const Component=module.exports.default;
-  function render(){for(let i=0;dirty;i++){assert.ok(i<20,'Component effects should settle');dirty=false;updates.splice(0).forEach(update=>update());cursor=0;tree=Component(props);pending.splice(0).forEach(effect=>effect());}return tree;}
+  function render(){
+    for(let i=0;dirty;i++){
+      assert.ok(i<20,'Component effects should settle');
+      dirty=false;updates.splice(0).forEach(update=>update());cursor=0;
+      tree=Component(props);
+      // The session wrapper mounts the dashboard only after restoring the demo account.
+      if(source===code && typeof tree?.type==='function') tree=tree.type(tree.props);
+      pending.splice(0).forEach(effect=>effect());
+    }
+    return tree;
+  }
   function click(find){const button=elements(render()).find(node=>node.type==='button'&&find(node));assert.ok(button);button.props.onClick();render();}
   render();
   return {render,click,backups,get stored(){return stored;},get writes(){return writes;}};
