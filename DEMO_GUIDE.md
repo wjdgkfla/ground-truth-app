@@ -103,14 +103,21 @@ Optional extensions:
 - Ask `Which schools are lowest on resources?` as the Superintendent.
 - Upload a short handbook (PDF, DOCX or text) in the intervention builder and
   show the model proposing a feasible action with a quoted passage the
-  principal reviews before choosing. Upload only non-personal text; it goes to
-  the model provider.
+  principal reviews before choosing. The passage must explicitly permit the
+  action (for example "School leaders may trial a team-owned supply checklist
+  without district approval"); a handbook that only describes procedures gets
+  "The selected passages do not establish permission for a feasible action".
+  Without an upload the Draft a next step button is disabled. Uploads also
+  work in the analyst: ask about a rule in the handbook and it quotes the
+  passage with file and page; before the upload it says it cannot see
+  Garrison's local rules. Upload only non-personal text; the draft sends the
+  matching excerpts to the model provider.
 - Open Data & Methods (Superintendent) to show provenance, definitions and the
   data download. The "Underlying records" counts match the database.
 - Show `eval/SCORECARD.md`: retrieval by meaning vs keyword, analyst accuracy,
   refusals and zero cross-school leaks in 60 attempts, and the stated limits.
 
-Not tested: the handbook upload (the browser tool cannot pick a local file).
+Handbook upload tested 11 Nov with two invented Garrison handbooks (analyst answer before and after, and the builder draft).
 
 What to say about the dashboard's privacy: the analyst is truly locked to one
 school on the server. The dashboard role switch is a demo; the page loads all

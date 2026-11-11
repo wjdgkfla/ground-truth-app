@@ -61,7 +61,7 @@ change browser-saved plans.
   benefit, break-even reduction and a sensitivity chart.
 - A standalone leadership brief exports to HTML and can be printed to PDF.
 - A reference library accepts searchable PDF and DOCX files up to 10 MB and text/Markdown files up to 50 KB for session-only
-  retrieval. The browser selects up to five excerpts by word overlap for analyst questions or handbook drafts. In the intervention builder, a connected model can propose a feasible action and quote a selected excerpt. The principal reviews the source passage before choosing the action.
+  retrieval. The browser selects up to five excerpts by word overlap for analyst questions or handbook drafts. In the intervention builder, a connected model can propose a feasible action and quote a selected excerpt. The model proposes an action only when a passage explicitly permits it (for example "School leaders may trial a supply checklist without district approval"); otherwise the builder says the passages do not establish permission. The principal reviews the source passage before choosing the action.
 - The full dataset downloads as CSV tables and SQLite in one ZIP package.
 
 ## Optional language model
@@ -142,7 +142,10 @@ school. Off-topic questions, and answers that used no data or guidance, are
 refused. If the model is unavailable, the analyst returns an error pointing to AI
 settings instead of answering. The question, earlier turns and guidance passages go
 to the selected Azure OpenAI resource or OpenAI, and the question is also embedded
-there (`text-embedding-3-small`).
+there (`text-embedding-3-small`). Built-in passages are sent as text. Uploaded
+passages reach the analyst model by title only; the server pastes their text into
+the answer. The handbook draft in the intervention builder is the exception: it
+sends up to five matching excerpts as text to the model.
 Tests exercise both providers, endpoint validation, legacy-session compatibility,
 connection isolation, expiry, errors and API behavior with
 controlled provider responses. No live school Azure authentication has been
