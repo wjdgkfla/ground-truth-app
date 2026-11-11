@@ -1,4 +1,4 @@
-# Ground Truth — Virginia School Workforce
+# Ground Truth — District School Workforce
 
 A capstone demo that connects workforce analysis to a manager's next action.
 The primary workflow is review a team → investigate evidence → agree
@@ -18,23 +18,30 @@ npm run build
 npm run start
 ```
 
-To rebuild and validate the dataset:
+Open `/login` and pick a demo account (Superintendent or Principal). The two
+accounts are checked in the browser; this is a demo sign-in, not real authentication.
+
+To rebuild and validate the dataset from `data/Staff_with_scores.csv` and
+`data/turnover_5yr.csv`:
 
 ```sh
-python3 scripts/generate_data.py
+python3 scripts/merge_csv_data.py
 python3 scripts/validate_data.py
 ```
 
-Python uses only the standard library. Data generation uses seed `20261014`.
-Regeneration replaces the data assets; it does not change browser-saved plans.
+Python uses only the standard library. The rebuild uses seed `20261029` (stop the
+dev server first on Windows). Regeneration replaces the data assets; it does not
+change browser-saved plans.
 
 ## Demo capabilities
 
 - Site and period comparisons, weighted engagement, operating trends, team
   drilldowns, anonymous feedback, and descriptive item-level correlations.
-- A guided analyst routes natural-language questions into read-only,
-  parameterized SQLite tools and retrieves relevant source passages. Answers
-  expose the SQL, bound scope and source references.
+- An AI analyst (needs a connected key) answers free-form engagement questions:
+  it writes read-only SQL over ready-made views, forecasts and charts, and the
+  server fills in and checks the numbers. Without a key, a guided analyst routes
+  questions into fixed, parameterized SQLite tools. Answers expose the SQL, scope
+  and source references.
 - Managers assess employee concerns, operating changes, time, budget and
   authority before comparing three concrete options for any of the 12 needs.
   The 36 school-workforce playbooks expose estimated requirements and fit constraints;
@@ -123,15 +130,18 @@ or disconnect, requests use the project key if present, otherwise guided mode.
 The health endpoint's `ai-enabled` flag only indicates a project key is present;
 it does not test OpenAI or describe a browser's personal connection.
 
-The model produces only an allowlisted intent and valid data scope. Analytics
-and answers are computed by deterministic functions. A failed or unavailable
-model falls back to guided interpretation and returns an explicit notice.
-Questions, current scope and the fictional team/site catalog go to the selected
-Azure OpenAI resource or OpenAI. With a key, the question is also embedded on the
-same resource (`text-embedding-3-small`) and the five most relevant built-in
-guidance passages are sent with it as text. Employee records, data values and
-uploaded source passages are not part of the general analyst model request; an uploaded passage
-is offered by title only.
+With a connected key, the AI analyst runs in one model call. The model reads the
+question, up to six earlier turns and the five closest guidance passages, then
+writes read-only SQL over ready-made views, optional charts and an answer template
+with placeholders. The server runs the SQL and fills in the values, so the model
+never sees data values; if a query fails it gets only metadata (column names, row
+counts, SQL errors) to retry. Individual-level tables are blocked, survey groups of
+9 or fewer respondents are withheld and a principal's session is locked to one
+school. Off-topic questions, and answers that used no data or guidance, are
+refused. If the model is unavailable, the guided analyst answers and the response
+carries an explicit notice. The question, earlier turns and guidance passages go
+to the selected Azure OpenAI resource or OpenAI, and the question is also embedded
+there (`text-embedding-3-small`).
 Tests exercise both providers, endpoint validation, legacy-session compatibility,
 connection isolation, expiry, errors and API behavior with
 controlled provider responses. No live school Azure authentication has been
@@ -150,31 +160,31 @@ https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/deploy-fou
 
 ## Data provenance and realism
 
-Fairfax County Public Schools, Loudoun County Public Schools and Prince William County Public Schools are real district names used for illustration. All staff groups, managers, workforce records and operating policies are synthetic, not official district data or Gallup client data. The interface retains a discreet synthetic-data footer note.
+All data is synthetic. It is built by `scripts/merge_csv_data.py` from two supplied synthetic files, `data/Staff_with_scores.csv` (8,592 staff, Q00-Q12 answers) and `data/turnover_5yr.csv`. Each of the 109 schools and district units is one "team", grouped into 7 site groups (district-level units, early learning, elementary, middle, high, education campus, alternative program). School names come from the supplied files and may match real schools; all staff, survey answers, exits, managers and operating policies are synthetic, not official district data or Gallup client data. The interface retains a discreet synthetic-data footer note.
 
-The data covers October 2024–September 2026, with planning dated October 16,
-2026. Three districts contain 36 established teams and one newly opened small team.
-Shared latent management, staffing, demand, local labour-market and seasonal
-factors create noisy outcomes. Examples include deteriorating resources,
-improving management routines, high engagement with high turnover, and low
-engagement with stable tenure. Generated associations are not causal evidence. Historical implementation episodes
-were added deterministically without changing the original workforce or survey RNG.
-Each established team has two episodes in separate periods. Implementation was
-not assigned experimentally; descriptive before/after differences cannot establish
-effectiveness. Similarity flags use matching unit type and headcount within the
-larger of 10 staff or 30% of the selected team; examples from other contexts
-remain visible and are explicitly identified.
+The data covers September 2021 to August 2026, with planning dated October 31,
+2026. Only the August 2026 survey wave comes from `Staff_with_scores.csv`; the
+seven earlier quarterly waves are illustrative, generated from it. Exits come from
+`turnover_5yr.csv` and are spread evenly over each period; turnover was generated to move
+with engagement and is not measured. There are no hours, absence or family-feedback
+data (those fields are zero) and no employee comments (the comments table is empty).
+Generated associations are not causal evidence. The 72 implementation histories
+(covering every playbook) are re-pointed at
+schools. Implementation was not assigned experimentally; descriptive before/after
+differences cannot establish effectiveness. Similarity flags use matching unit type and headcount
+within the larger of 10 staff or 30% of the selected team; examples from other
+contexts remain visible and are explicitly identified.
 
-Employment histories reconcile to team-level monthly hires, departures,
-headcount and salary-based replacement costs. Survey responses use anonymous
-response IDs that cannot be linked to employment IDs. There are incomplete
-item responses; small-sample suppression is exercised with dedicated test fixtures. The source's satisfaction
-item Q00 is separate from Q01–Q12.
+Survey responses use anonymous response IDs that cannot be linked to employment IDs.
+Item responses can be incomplete. Survey groups of 9 or fewer respondents are
+withheld, so a group needs 10 or more to be reported (`minimum_respondents` in
+`data/demo.json`; small-sample suppression is also exercised with dedicated test
+fixtures). The source's satisfaction item Q00 is separate from Q01-Q12.
 
-The replacement cost of 35% of salary, reporting minimum of five respondents,
-attention thresholds and scenario assumptions are demo conventions, not
-external benchmarks. No Gallup percentile norms or engagement-index categories
-are invented. See `data/manifest.json` and `data/dictionary.json`.
+The replacement cost of 35% of salary, the respondent minimum, attention thresholds
+and scenario assumptions are demo conventions, not external benchmarks. No Gallup
+percentile norms or engagement-index categories are invented. See `data/manifest.json`
+and `data/dictionary.json`.
 
 ## Architecture and persistence
 
@@ -214,6 +224,11 @@ wins for reviews on the same date. Backdated reviews remain in the history.
 When recording a review, its date must fall between plan creation and the demo
 planning date, with a later next-review date. Imports also use the latest dated
 review to restore the next-review date.
+
+**Demo scoping.** The role (principal or superintendent) is chosen in the browser, and the dashboard page
+ships all schools' data so the role can be switched live. The `/login` page checks two fixed demo accounts in the browser. Dashboard role views are therefore
+presentation only. Only the model-driven analyst (a connected key) is isolated on the server: its SQL is locked to the selected school. The keyless guided analyst is not (it answered a principal's question about another school on 6 Nov). A real
+deployment would authenticate users, authorize by role and load only that role's data on the server.
 
 Reference uploads are session-only and do not modify server files.
 Company data is bundled for the demo; real production data would require
