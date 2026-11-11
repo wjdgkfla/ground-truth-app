@@ -7,7 +7,7 @@
     "survey_waves": 872,
     "survey_responses": 8592,
     "employment_history": 8592,
-    "employee_comments": 0,
+    "employee_comments": 789,
     "actions": 0,
     "interventions": 72
   },
@@ -15,6 +15,7 @@
   "limitations": [
     "Turnover was generated to move with engagement; it is not measured",
     "Only the 2026-08 survey wave comes from Staff_with_scores.csv; the seven earlier quarterly waves are illustrative, generated from it",
-    "No hours, absence or family-feedback data; those fields are zero"
+    "No hours, absence or family-feedback data; those fields are zero",
+    "Employee comments are synthetic, written from templates for the latest three waves; they are not real feedback"
   ]
 }

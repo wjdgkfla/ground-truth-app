@@ -102,6 +102,41 @@ for t in teams:
                         'valid_item_responses': valid, 'q12_sum': q12, 'engagement_mean': round(q12 / valid, 4),
                         **{c: round(v, 4) for c, v in item.items()}})
 
+# Synthetic comments for the latest three waves (the dashboard shows the last six months), written from templates.
+# Concerns follow each school's three lowest items. Its own generator keeps every other table unchanged.
+crng = random.Random(20261030)
+NEG = {
+    'Expectations': ['Priorities change from week to week without much explanation.', 'Different leaders give different answers about what comes first.'],
+    'Resources': ['Finding the supplies or equipment we need takes too much time.', 'When someone calls out there is little cover and the rest of us absorb the load.'],
+    'Strengths': ['My role rarely uses what I am best at.', 'I would like more chances to do the work I am strongest at.'],
+    'Recognition': ['Hard days pass without much acknowledgement.', 'I hear when something goes wrong more often than when it goes well.'],
+    'Care': ['I am not sure anyone notices when a colleague is struggling.', 'Wellbeing comes up in meetings but little changes afterwards.'],
+    'Development support': ['I would like a clearer path to the next role.', 'Training gets cancelled when we are short staffed.'],
+    'Voice': ['We raise ideas but rarely hear what happened to them.', 'I would speak up more if I knew the feedback would be acted on.'],
+    'Purpose': ['It is hard to see how our daily work connects to the school goals.', 'The goals feel set above us and rarely explained.'],
+    'Quality commitment': ['Colleagues are not always held to the same standard.', 'Quick fixes win out over doing the job properly.'],
+    'Relationships': ['Across teams we rarely get time to build working relationships.', 'It is hard to make friends at work when schedules rarely overlap.'],
+    'Progress conversations': ['My last progress conversation was months ago.', 'Feedback conversations happen only when something goes wrong.'],
+    'Learning': ['Protected learning time is the first thing cut when demand rises.', 'There is no time in the schedule to learn from experienced colleagues.'],
+}
+POS = ['My colleagues step in when a school day gets difficult.', 'Our leader follows up on concerns now.', 'I know who to ask when something needs fixing.',
+       'People here care about doing good work.', 'The team meeting gave us a practical way to raise small problems.', 'The recent training was useful and immediately applicable.',
+       'New staff are made to feel welcome.', 'I am proud of what our school does for students.']
+CONTEXT = ['', '', ' It is more noticeable at busy times.', ' It affects new starters most.', ' We have discussed this in a staff meeting.', ' A small change would make a difference.']
+by_id = {t['id']: t for t in teams}
+comments = []
+for sv in surveys:
+    if sv['month'] < '2026-03' or by_id[sv['team_id']]['name'] in UNITS: continue
+    weakest = [c for c, _, _ in sorted(ITEMS, key=lambda it: sv[it[0]] if sv[it[0]] is not None else 9)[:3]]
+    label = {c: l for c, l, _ in ITEMS}
+    for _ in range(min(sv['respondents'], crng.randint(2, 3))):
+        if crng.random() < .6:
+            theme = label[crng.choice(weakest)]; text, sentiment = crng.choice(NEG[theme]), 'Concern'
+        else:
+            theme = crng.choice(['Relationships', 'Care', 'Quality commitment']); text, sentiment = crng.choice(POS), 'Positive'
+        comments.append({'comment_id': f'C{len(comments) + 1:05}', 'team_id': sv['team_id'], 'month': sv['month'], 'theme': theme,
+                         'sentiment': sentiment, 'text': text + crng.choice(CONTEXT)})
+
 # 72 playbook-history episodes, re-pointed at schools
 old = json.loads((OUT / 'demo.json').read_text())
 schools = [t for t in teams if t['name'] not in UNITS]
@@ -117,7 +152,7 @@ dataset = {'organization': {'name': 'District School Workforce', 'description': 
            'planning_date': '2026-10-31', 'start_month': FIRST_MONTH, 'end_month': LAST_MONTH,
            'minimum_respondents': 9, 'replacement_cost_salary_fraction': 0.35, 'record_counts': {'employment_history': len(employees)}},
            'sites': sites, 'items': [{'code': c, 'label': l, 'level': v} for c, l, v in ITEMS], 'teams': teams, 'monthly': monthly,
-           'surveys': surveys, 'comments': [], 'actions': [], 'interventions': interventions}
+           'surveys': surveys, 'comments': comments, 'actions': [], 'interventions': interventions}
 (OUT / 'demo.json').write_text(json.dumps(dataset, separators=(',', ':')))
 (OUT / 'employees.json').write_text(json.dumps(employees, separators=(',', ':')))
 (OUT / 'responses.json').write_text(json.dumps(responses, separators=(',', ':')))
@@ -125,7 +160,7 @@ dataset = {'organization': {'name': 'District School Workforce', 'description': 
 COLS = {'employee_comments': ['comment_id', 'team_id', 'month', 'theme', 'sentiment', 'text'],
         'actions': ['id', 'plan_id', 'team_id', 'plan_title', 'theme', 'task', 'owner', 'created_date', 'due_date', 'status', 'budget', 'measure']}
 tables = {'sites': sites, 'teams': teams, 'workforce_monthly': monthly, 'survey_waves': surveys, 'survey_responses': responses,
-          'employment_history': employees, 'employee_comments': [], 'actions': [], 'interventions': interventions}
+          'employment_history': employees, 'employee_comments': comments, 'actions': [], 'interventions': interventions}
 db_path, build = PUBLIC / 'meridian.db', OUT / '.meridian.build.db'
 build.unlink(missing_ok=True)
 con = sqlite3.connect(build)
@@ -159,7 +194,8 @@ build.replace(db_path)
 manifest = {'provenance': 'Built from Staff_with_scores.csv and turnover_5yr.csv (synthetic). Schools and district units stand in for teams.',
             'tables': {k: len(v) for k, v in tables.items()}, 'period': f'{FIRST_MONTH} to {LAST_MONTH}',
             'limitations': ['Turnover was generated to move with engagement; it is not measured', 'Only the 2026-08 survey wave comes from Staff_with_scores.csv; the seven earlier quarterly waves are illustrative, generated from it',
-                            'No hours, absence or family-feedback data; those fields are zero']}
+                            'No hours, absence or family-feedback data; those fields are zero',
+                            'Employee comments are synthetic, written from templates for the latest three waves; they are not real feedback']}
 (OUT / 'manifest.json').write_text(json.dumps(manifest, indent=2))
 dp = OUT / 'dictionary.json'
 dictionary = json.loads(dp.read_text()) if dp.exists() else {'tables': {}}

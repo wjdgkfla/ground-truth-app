@@ -167,8 +167,9 @@ The data covers September 2021 to August 2026, with planning dated October 31,
 seven earlier quarterly waves are illustrative, generated from it. Exits come from
 `turnover_5yr.csv` and are spread evenly over each period; turnover was generated to move
 with engagement and is not measured. There are no hours, absence or family-feedback
-data (those fields are zero) and no employee comments (the comments table is empty).
-Generated associations are not causal evidence. The 72 implementation histories
+data (those fields are zero). The 789 employee comments are synthetic, written from
+templates for schools in the latest three survey waves, with concerns following each
+school's lowest items. Generated associations are not causal evidence. The 72 implementation histories
 (covering every playbook) are re-pointed at
 schools. Implementation was not assigned experimentally; descriptive before/after
 differences cannot establish effectiveness. Similarity flags use matching unit type and headcount
