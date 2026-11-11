@@ -40,7 +40,7 @@ export default function Dashboard(props){
       const email=sessionStorage.getItem('gt-user');
       setSchoolId(sessionStorage.getItem('gt-school') || '');
       if(email==='principal@meridian.demo'||email==='super@meridian.demo') setAccount(email);
-      else {setAccount(null);location.replace('/#login');}
+      else {setAccount(null);location.replace('/login');}
     }
     restore();
     window.addEventListener('pageshow',restore);
