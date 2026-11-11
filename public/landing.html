@@ -464,7 +464,7 @@ function view(name, email){
   scrollTo(0,0);
   const u = USERS[email];
   $("nav-btn").textContent = u ? "Sign out" : "Sign in";
-  $("nav-btn").onclick = u ? signOut : ()=>view("login");
+  $("nav-btn").onclick = u ? signOut : ()=>location.assign("/login");
   if(name==="login") $("email").focus();
   if(name==="welcome"){
     $("hello").textContent = `Welcome, ${u.name}.`;
@@ -517,8 +517,8 @@ $("reveal").onclick = ()=>{
 document.querySelectorAll(".demo button").forEach(b=>b.onclick=()=>{
   $("email").value = b.dataset.u; $("pw").value = "demo1234"; $("submit").focus();
 });
-$("cta").onclick = ()=> current() ? view("welcome", current()) : view("login");
-const route = ()=>{ const h = location.hash.slice(1); h==="login" && !current() ? view("login") : PAGES.includes(h) ? view(h, current()) : goHome(); };
+$("cta").onclick = ()=> current() ? view("welcome", current()) : location.assign("/login");
+const route = ()=>{ const h = location.hash.slice(1); h==="login" && !current() ? location.assign("/login") : PAGES.includes(h) ? view(h, current()) : goHome(); };
 addEventListener("hashchange", route); addEventListener("pageshow",route);
 
 const money = n => "$" + Math.round(n).toLocaleString("en-US");
