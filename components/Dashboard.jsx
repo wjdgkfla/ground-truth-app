@@ -139,7 +139,7 @@ function RoleDashboard({data,knowledge,role,principalId,schools,onChooseSchool})
     const q=(text||question).trim();if(!q||busy)return;setQuestion('');setBusy(true);setAnalystOpen(true);
     setMessages(prev=>[...prev,{type:'user',text:q}]);
     try{
-      const response=await fetch('/api/analyst',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:q,filters:{siteId:principal?'':siteId,months,teamId:principal?principalId:tab==='teams'&&!evidence?selected.id:''},lockTeamId:principal?principalId:'',history:messages.filter(m=>m.type==='user'||m.agent).map(m=>m.type==='user'?{role:'user',text:m.text}:{role:'assistant',text:m.template||''}).filter(h=>h.text),documents:matchingPassages(uploadedDocs,q)})});
+      const response=await fetch('/api/analyst',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:q,lockTeamId:principal?principalId:'',history:messages.filter(m=>m.type==='user'||m.agent).map(m=>m.type==='user'?{role:'user',text:m.text}:{role:'assistant',text:m.template||''}).filter(h=>h.text),documents:matchingPassages(uploadedDocs,q)})});
       const result=await response.json();if(!response.ok)throw Object.assign(new Error(result.error||'Analysis failed.'),{settings:result.needsKey});setMessages(prev=>[...prev,{type:'assistant',...result}]);followAnswer(result);
     }catch(e){setMessages(prev=>[...prev,{type:'error',text:e.message,settings:e.settings}]);}finally{setBusy(false);}
   }

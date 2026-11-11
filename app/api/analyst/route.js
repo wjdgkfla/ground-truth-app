@@ -20,25 +20,21 @@ export async function POST(request){
     const body=await request.json();
     if(typeof body.message!=='string'||body.message.trim().length<3||body.message.length>1500)return Response.json({error:'Enter a question between 3 and 1,500 characters.'},{status:400});
     const data=loadData();
-    const filters={siteId:body.filters?.siteId||'',teamId:body.filters?.teamId||'',months:Number(body.filters?.months)||12};
-    if(![3,6,12].includes(filters.months)||filters.siteId&&!data.sites.some(s=>s.id===filters.siteId)||filters.teamId&&!data.teams.some(t=>t.id===filters.teamId))return Response.json({error:'Choose a valid site, team and reporting window.'},{status:400});
     const documents=(Array.isArray(body.documents)?body.documents:[]).slice(0,20).filter(d=>d&&typeof d.id==='string'&&typeof d.text==='string'&&typeof d.title==='string').map(d=>({id:d.id.slice(0,100),title:d.title.slice(0,150),source:typeof d.source==='string'?d.source.slice(0,150):'Uploaded document',page:Number(d.page)||1,kind:'Uploaded document',tags:[],text:d.text.slice(0,1800)}));
     const session=readAISession(request);
     const agentSession=session||(process.env.OPENAI_API_KEY?{apiKey:process.env.OPENAI_API_KEY,model:defaultModel(),provider:'openai',endpoint:''}:null);
     // The analyst needs a connected AI key; without one it points to AI settings instead of answering.
     if(!agentSession)return Response.json({error:'The AI analyst is not connected. Connect your AI key in AI settings (sidebar), then ask again.',needsKey:true},{status:409});
-    {
-      try{
-        const lockTeamId=typeof body.lockTeamId==='string'&&data.teams.some(t=>t.id===body.lockTeamId)?body.lockTeamId:'';
-        const history=(Array.isArray(body.history)?body.history:[]).filter(h=>['user','assistant'].includes(h?.role)&&typeof h.text==='string').map(h=>({role:h.role,text:h.text.slice(0,2000)}));
-        const key=`${createHash('sha256').update(agentSession.apiKey).digest('hex').slice(0,12)}|${agentSession.provider}|${agentSession.model}|${lockTeamId}|${body.message.trim().toLowerCase()}`,cached=!history.length&&!documents.length?answers.get(key):null;
-        if(cached&&Date.now()-cached.at<ANSWER_TTL)return Response.json({...cached.payload,perf:{...cached.payload.perf,cached:true}},{headers:{'Cache-Control':'no-store'}});
-        const a=await runAgent({message:body.message,history,session:agentSession,data,db:loadDatabase(),documents:[...loadKnowledge(),...documents],embeddings:loadEmbeddings(),lockTeamId});
-        const payload=agentResponse(a);
-        if(!history.length&&!documents.length&&a.check?.passed){answers.set(key,{at:Date.now(),payload});if(answers.size>100)answers.delete(answers.keys().next().value);}
-        return Response.json(payload,{headers:{'Cache-Control':'no-store'}});
-      }catch(error){console.error('Agent error:',error.message.replace(agentSession.apiKey,'[key]'));return Response.json({error:'The AI analyst could not answer just now. Check your AI connection in AI settings, then try again.',needsKey:true},{status:502});}
-    }
+    try{
+      const lockTeamId=typeof body.lockTeamId==='string'&&data.teams.some(t=>t.id===body.lockTeamId)?body.lockTeamId:'';
+      const history=(Array.isArray(body.history)?body.history:[]).filter(h=>['user','assistant'].includes(h?.role)&&typeof h.text==='string').map(h=>({role:h.role,text:h.text.slice(0,2000)}));
+      const key=`${createHash('sha256').update(agentSession.apiKey).digest('hex').slice(0,12)}|${agentSession.provider}|${agentSession.model}|${lockTeamId}|${body.message.trim().toLowerCase()}`,cached=!history.length&&!documents.length?answers.get(key):null;
+      if(cached&&Date.now()-cached.at<ANSWER_TTL)return Response.json({...cached.payload,perf:{...cached.payload.perf,cached:true}},{headers:{'Cache-Control':'no-store'}});
+      const a=await runAgent({message:body.message,history,session:agentSession,data,db:loadDatabase(),documents:[...loadKnowledge(),...documents],embeddings:loadEmbeddings(),lockTeamId});
+      const payload=agentResponse(a);
+      if(!history.length&&!documents.length&&a.check?.passed){answers.set(key,{at:Date.now(),payload});if(answers.size>100)answers.delete(answers.keys().next().value);}
+      return Response.json(payload,{headers:{'Cache-Control':'no-store'}});
+    }catch(error){console.error('Agent error:',error.message.replace(agentSession.apiKey,'[key]'));return Response.json({error:'The AI analyst could not answer just now. Check your AI connection in AI settings, then try again.',needsKey:true},{status:502});}
   }catch(error){console.error('Analyst error:',error.message);return Response.json({error:'The analysis could not be completed. Please try again.'},{status:500});}
 }
 
