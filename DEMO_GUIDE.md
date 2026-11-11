@@ -3,9 +3,8 @@
 Run the app (`npm run dev`) and open http://127.0.0.1:3000/login in a desktop browser.
 The data is synthetic: 109 schools and district units, 8,592 staff, data through
 August 2026, planning date October 31, 2026. Check the numbers you quote against
-the screen. The district and Garrison numbers in steps 1–2 were re-checked in the
-running app on 11 Nov; the analyst, builder, plan, Retention Planning and Board
-Report results below were last run on 6 Nov.
+the screen. Every step below was re-run in the app on 11 Nov (the analyst with
+`gpt-5.4` on the school's Azure resource).
 
 **Your example school is Garrison Elementary School:** 36 staff, 13 left in the
 last 12 months, engagement 3.39 out of 5. Its lowest Q12 item is Q02 Resources
@@ -34,20 +33,20 @@ roles with Sign out (top right).
    so on) with "36 respondents · 100.0% participation". Say what the score can and
    cannot tell you: it is a conversation starter, not a verdict on the principal.
 3. **Ask the AI analyst (Principal, Garrison).** Connect the key first (AI
-   settings). Open Ask AI analyst (top right) and try these; all were run on 6 Nov with
-   `gpt-5.4` as the Garrison principal:
+   settings). Open Ask AI analyst (top right) and try these (re-run 11 Nov with
+   `gpt-5.4` as the Garrison principal; wording varies a little each time):
    - `Recommend an action plan for Garrison Elementary School`: the answer
      centres on Q02 Resources and names Q04 Recognition and Q10 Relationships
      as the other low items (they are Garrison's three lowest), quotes Gallup
      passages from the State of the Team handouts with page, and shows
-     "5 steps · 4 database rows" to expand.
+     "4 steps · 4 database rows" to expand.
    - `Staff feel nobody notices their hard work. What does the guidance suggest?`:
      maps to Recognition (Q04), quotes the Q04 passage word for word and lists
      its sources. The first two paragraphs come from the team-written "Demo
      Manager Playbook", not Gallup; say so if asked.
-   - `How does Savoy Elementary School compare?`: refused, "I can only see data
-     for Garrison Elementary School in this view", with 0 steps and 0 database
-     rows. This is the school lock working.
+   - `How does Savoy Elementary School compare?`: refused, "I can only see
+     Garrison Elementary School in this view, so I can't compare it with Savoy
+     Elementary School", with 0 steps and 0 database rows. This is the school lock working.
    **Demo with the key connected only.** Without a key the analyst answers
    nothing: it says "The AI analyst is not connected. Connect your AI key in AI
    settings" and links to the settings page.
@@ -76,10 +75,12 @@ roles with Sign out (top right).
    Adapt and Save review; the history then shows "0/4 sessions delivered · 0/4
    tasks complete at review". Delivery and task completion are recorded
    separately. The support button is labelled **Draft district support request**
-   (a download; nothing is sent). Not verified in this walkthrough: editing
-   owners and marking tasks done, the overdue display, the draft download, ICS
-   export and persistence after reload. There are no seeded plans; this one is
-   yours.
+   (a download; nothing is sent). Also verified: setting an owner and marking a
+   task Done updates the counts ("1 actions completed"); a task past its due date
+   shows "1 past their due date" and "1 overdue actions"; the draft downloads as
+   `T036-champion-support.txt` and names the barrier you entered; Export due
+   dates downloads `T036-action-dates.ics`; and the plan and its counts are still
+   there after a reload. There are no seeded plans; this one is yours.
 6. **Evaluate the business case (Superintendent).** In Retention Planning,
    set Scope to Garrison. Cost per departure fills in at $24,769 and the
    program budget defaults to $250,000 for the whole district, so set it to
@@ -109,10 +110,7 @@ Optional extensions:
 - Show `eval/SCORECARD.md`: retrieval by meaning vs keyword, analyst accuracy,
   refusals and zero cross-school leaks in 60 attempts, and the stated limits.
 
-Rough edges (seen 6 Nov): after asking the analyst about another school, a banner
-"Showing the data behind the analyst's answer: Savoy Elementary School team
-detail" stayed on the page until Reset view; the handbook upload was not tested
-(the browser tool cannot pick a local file).
+Not tested: the handbook upload (the browser tool cannot pick a local file).
 
 What to say about the dashboard's privacy: the analyst is truly locked to one
 school on the server. The dashboard role switch is a demo; the page loads all
