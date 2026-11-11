@@ -150,7 +150,7 @@ employees = [{'employee_id': p['Employee_ID'], 'team_id': tid[p['School_Name']],
 dataset = {'organization': {'name': 'District School Workforce', 'description': 'Synthetic district school workforce demonstration',
            'disclaimer': 'Demonstration only: synthetic data; not official district statistics.', 'as_of': '2026-08-31',
            'planning_date': '2026-10-31', 'start_month': FIRST_MONTH, 'end_month': LAST_MONTH,
-           'minimum_respondents': 9, 'replacement_cost_salary_fraction': 0.35, 'record_counts': {'employment_history': len(employees)}},
+           'minimum_respondents': 9, 'replacement_cost_salary_fraction': 0.35, 'record_counts': {'employment_history': len(employees), 'survey_responses': len(responses)}},
            'sites': sites, 'items': [{'code': c, 'label': l, 'level': v} for c, l, v in ITEMS], 'teams': teams, 'monthly': monthly,
            'surveys': surveys, 'comments': comments, 'actions': [], 'interventions': interventions}
 (OUT / 'demo.json').write_text(json.dumps(dataset, separators=(',', ':')))

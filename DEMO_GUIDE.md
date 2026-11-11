@@ -105,8 +105,7 @@ Optional extensions:
   principal reviews before choosing. Upload only non-personal text; it goes to
   the model provider.
 - Open Data & Methods (Superintendent) to show provenance, definitions and the
-  data download. In "Underlying records", skip the survey_responses row: it shows
-  61,061 while the database holds 8,592 (the other rows match the data).
+  data download. The "Underlying records" counts match the database.
 - Show `eval/SCORECARD.md`: retrieval by meaning vs keyword, analyst accuracy,
   refusals and zero cross-school leaks in 60 attempts, and the stated limits.
 

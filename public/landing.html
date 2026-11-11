@@ -65,26 +65,10 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:16px;paddi
 @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 
 /* sign in */
-.center{flex:1;display:grid;place-items:center;padding-block:24px 56px}
-.card{width:100%;max-width:440px;display:grid;gap:20px;background:var(--surface);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:clamp(22px,4vw,36px)}
-.card h1{font-size:2.2rem}
-.sandbox{justify-self:start;font-size:.8rem;background:var(--warn-soft);color:var(--warn);border-radius:999px;padding:2px 12px;font-weight:600}
 form{display:grid;gap:16px}
 label{display:grid;gap:6px;font-weight:500;font-size:.92rem}
-.field{position:relative;display:block}
 input{width:100%;min-height:46px;padding:10px 14px;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:12px;transition:border-color .15s,box-shadow .15s}
 input:focus-visible{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px var(--glow)}
-input[aria-invalid="true"]{border-color:var(--err)}
-input.pw{padding-right:68px}
-.reveal{position:absolute;right:4px;top:50%;transform:translateY(-50%);min-height:36px;padding:0 10px;border:0;background:none;color:var(--accent);font:600 .85rem var(--body);cursor:pointer;border-radius:8px}
-.err{background:var(--err-soft);color:var(--err);border-radius:12px;padding:10px 14px;font-size:.92rem}
-.submit{min-height:50px;background:var(--accent);color:var(--accent-ink)}
-.demo{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:16px}
-.demo .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.demo button{text-align:left;min-height:58px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:inherit;cursor:pointer;display:grid;line-height:1.35;transition:border-color .15s,background .15s}
-.demo button:hover{border-color:var(--accent);background:var(--pale)}
-.demo small,.hint{color:var(--muted);font-size:.85rem}
-.back{justify-self:start;background:none;border:0;color:var(--accent);font:600 .9rem var(--body);cursor:pointer;padding:6px 0}
 
 /* welcome */
 .welcome{display:grid;gap:24px;padding-block:clamp(32px,7vw,72px)}
@@ -391,39 +375,6 @@ footer.site{border-top:1px solid var(--line);padding-block:28px 40px;display:fle
   </ol>
   <p class="note">Demo figures come from the Ground Truth team app: simulated data, September 2025 to August 2026, 8,592 staff. Replacement cost is the app's default of 35% of salary, within the LPI range.<sup><a href="#r1">1</a></sup></p>
 </section>
-
-<section id="login" class="center pad" hidden>
-  <div class="card">
-    <button class="back" id="back" type="button">← Back</button>
-    <div>
-      <div class="eyebrow" style="margin-bottom:8px">Sign in</div>
-      <h1>Welcome back</h1>
-    </div>
-    <span class="sandbox">Sandbox · fake accounts, no real data</span>
-    <form id="form" novalidate>
-      <div id="error" class="err" role="alert" hidden></div>
-      <label>Work email
-        <input id="email" type="email" name="email" autocomplete="username" inputmode="email" required>
-      </label>
-      <label>Password
-        <span class="field">
-          <input id="pw" class="pw" type="password" name="password" autocomplete="current-password" required>
-          <button type="button" class="reveal" id="reveal" aria-pressed="false">Show</button>
-        </span>
-      </label>
-      <button class="pill submit" id="submit" type="submit">Sign in</button>
-    </form>
-    <div class="demo">
-      <div class="eyebrow">Try a demo account</div>
-      <div class="row">
-        <button type="button" data-u="super@meridian.demo"><b>Superintendent</b><small>Whole district</small></button>
-        <button type="button" data-u="principal@meridian.demo"><b>Principal</b><small>Choose a school</small></button>
-      </div>
-      <p class="hint">Click one to fill the form. Password for both: <code>demo1234</code></p>
-    </div>
-  </div>
-</section>
-
 <section id="welcome" class="welcome pad" hidden>
   <div class="eyebrow">Signed in</div>
   <h1 id="hello"></h1>
@@ -456,16 +407,15 @@ const store = {
 // Info pages each get their own URL (#how, #districts, #evidence) so links and the back button work.
 const PAGES = ["how","districts","evidence"];
 
-// one of: home | how | districts | evidence | login | welcome
+// one of: home | how | districts | evidence | welcome
 function view(name, email){
-  for(const v of ["home",...PAGES,"login","welcome"]) $(v).hidden = v !== name;
+  for(const v of ["home",...PAGES,"welcome"]) $(v).hidden = v !== name;
   if(!PAGES.includes(name) && location.hash) history.replaceState(null, "", location.pathname + location.search);
   document.querySelectorAll(".links a").forEach(a=> a.hash === "#"+name ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current"));
   scrollTo(0,0);
   const u = USERS[email];
   $("nav-btn").textContent = u ? "Sign out" : "Sign in";
   $("nav-btn").onclick = u ? signOut : ()=>location.assign("/login");
-  if(name==="login") $("email").focus();
   if(name==="welcome"){
     $("hello").textContent = `Welcome, ${u.name}.`;
     $("chips").innerHTML = [u.role, u.scope, u.note].map(t=>`<span>${t}</span>`).join("");
@@ -489,34 +439,6 @@ const signOut = ()=>{ store.set(null); sessionStorage.removeItem("gt-school"); v
 const current = ()=>USERS[store.get()] ? store.get() : null;
 const goHome = ()=> current() ? view("welcome", current()) : view("home");
 
-function fail(msg, field){
-  $("error").textContent = msg; $("error").hidden = false;
-  for(const f of [$("email"),$("pw")]) f.removeAttribute("aria-invalid");
-  field.setAttribute("aria-invalid","true"); field.focus();
-}
-
-$("form").addEventListener("submit", async e=>{
-  e.preventDefault(); $("error").hidden = true;
-  const email = $("email").value.trim().toLowerCase(), pw = $("pw").value;
-  if(!email) return fail("Enter your work email.", $("email"));
-  if(!pw) return fail("Enter your password.", $("pw"));
-  $("submit").disabled = true; $("submit").textContent = "Signing in…";
-
-  $("submit").disabled = false; $("submit").textContent = "Sign in";
-  const u = USERS[email];
-  if(!u || u.pw !== pw) return fail("That email and password don't match. Try a demo account below.", $("pw"));
-  sessionStorage.removeItem("gt-school"); store.set(email); $("form").reset(); location.assign(DASHBOARD);
-});
-
-$("reveal").onclick = ()=>{
-  const on = $("pw").type === "password";
-  $("pw").type = on ? "text" : "password";
-  $("reveal").textContent = on ? "Hide" : "Show";
-  $("reveal").setAttribute("aria-pressed", on);
-};
-document.querySelectorAll(".demo button").forEach(b=>b.onclick=()=>{
-  $("email").value = b.dataset.u; $("pw").value = "demo1234"; $("submit").focus();
-});
 $("cta").onclick = ()=> current() ? view("welcome", current()) : location.assign("/login");
 const route = ()=>{ const h = location.hash.slice(1); h==="login" && !current() ? location.assign("/login") : PAGES.includes(h) ? view(h, current()) : goHome(); };
 addEventListener("hashchange", route); addEventListener("pageshow",route);
@@ -529,7 +451,6 @@ $("calc").oninput = ()=>{
   $("c-be").value = cost > 0 ? (fee / cost).toFixed(1) : "–";
 };
 $("calc").onsubmit = e => e.preventDefault();
-$("back").onclick = goHome;
 $("home-link").onclick = goHome;
 $("out").onclick = signOut;
 
