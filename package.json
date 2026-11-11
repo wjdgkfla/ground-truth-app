@@ -11,7 +11,7 @@
     "build": "next build",
     "start": "next start --hostname 127.0.0.1",
     "test": "node --test tests/*.test.mjs",
-    "data": "python3 scripts/generate_data.py"
+    "data": "python3 scripts/merge_csv_data.py"
   },
   "dependencies": {
     "fflate": "^0.8.2",

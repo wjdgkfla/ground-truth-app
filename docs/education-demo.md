@@ -6,6 +6,6 @@ The existing workforce calculations and privacy threshold are retained. The serv
 
 Education plans use `groundtruth-education-plans-v1` browser storage. Previous healthcare plans remain untouched under their original storage key.
 
-Run `scripts/generate_data.py` with Python to rebuild JSON, CSV, SQLite and the downloadable package. Stop the local development server first on Windows to release the database file. Run `scripts/validate_data.py`, `npm test`, and `npm run build` to verify consistency.
+Run `scripts/merge_csv_data.py` with Python to rebuild JSON, CSV, SQLite and the downloadable package. Stop the local development server first on Windows to release the database file. Run `scripts/validate_data.py`, `npm test`, and `npm run build` to verify consistency.
 
 Local review: select a district and try “Show turnover for FCPS”, “Show engagement trends for Loudoun County”, or “Recommend an action plan for FCPS Elementary Teachers”.
