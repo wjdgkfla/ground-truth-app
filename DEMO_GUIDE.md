@@ -105,7 +105,8 @@ Optional extensions:
   show the model proposing a feasible action with a quoted passage the
   principal reviews before choosing. The passage must explicitly permit the
   action (for example "School leaders may trial a team-owned supply checklist
-  without district approval"); a handbook that only describes procedures gets
+  without district approval"), and any cost or time limit is checked ("under
+  $350" rules out the $350 pilot, "$350 or less" allows it); a handbook that only describes procedures gets
   "The selected passages do not establish permission for a feasible action".
   Without an upload the Draft a next step button is disabled. Uploads also
   work in the analyst: ask about a rule in the handbook and it quotes the

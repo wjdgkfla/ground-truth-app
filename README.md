@@ -61,7 +61,7 @@ change browser-saved plans.
   benefit, break-even reduction and a sensitivity chart.
 - A standalone leadership brief exports to HTML and can be printed to PDF.
 - A reference library accepts searchable PDF and DOCX files up to 10 MB and text/Markdown files up to 50 KB for session-only
-  retrieval. The browser selects up to five excerpts by word overlap for analyst questions or handbook drafts. In the intervention builder, a connected model can propose a feasible action and quote a selected excerpt. The model proposes an action only when a passage explicitly permits it (for example "School leaders may trial a supply checklist without district approval"); otherwise the builder says the passages do not establish permission. The principal reviews the source passage before choosing the action.
+  retrieval. The browser selects up to five excerpts by word overlap for analyst questions or handbook drafts. In the intervention builder, a connected model can propose a feasible action and quote a selected excerpt. The model proposes an action only when a passage explicitly permits it (for example "School leaders may trial a supply checklist without district approval"); a cost or time limit in the passage is checked against the action ("under $350" rules out a $350 action); otherwise the builder says the passages do not establish permission. The principal reviews the source passage before choosing the action.
 - The full dataset downloads as CSV tables and SQLite in one ZIP package.
 
 ## Optional language model
