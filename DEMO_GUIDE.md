@@ -1,52 +1,127 @@
 # A 5–7 minute demonstration
 
-Run the app (`npm run dev`) and open http://127.0.0.1:3000 in a desktop browser.
+Run the app (`npm run dev`) and open http://127.0.0.1:3000/login in a desktop browser.
+The data is synthetic: 109 schools and district units, 8,592 staff, data through
+August 2026, planning date October 31, 2026. Check the numbers you quote against
+the screen. The district and Garrison numbers in steps 1–2 were re-checked in the
+running app on 11 Nov; the analyst, builder, plan, Retention Planning and Board
+Report results below were last run on 6 Nov.
 
-1. **Frame the decision.** On Overview, explain that a manager needs to choose
-   where to intervene and follow through. Show the 12-month reporting window,
-   engagement mean, turnover and estimated replacement cost. Select a district or
-   time window to demonstrate that the results recalculate.
-2. **Investigate rather than assume.** Open LCPS Special Education. Compare its
-   engagement and turnover in the selected window. Explain
-   why staffing, role mix and the local labour market deserve attention.
-3. **Ask for the next action.** Open the analyst and ask:
-   `Recommend an action plan for FCPS Elementary Teachers`.
-   Read the resources gap, exits, operational context and source references.
-   Expand the evidence to show the read-only SQL and bound filters.
-4. **Choose something feasible.** Select Create intervention. For FCPS Elementary Teachers,
-   keep Resources and enter: “Teachers lose planning time when substitute coverage is unavailable.”
-   Set recent context to Higher student-support demand, 30 manager minutes/week, $500
-   budget and manager authority. Set the goal to “Resolve equipment barriers within
-   two school days; check the log weekly.” Confirm employee agreement, then Compare actions.
-   Show the three options: the routine and pilot fit; the district proposal requires
-   more capacity, funding and sponsor approval. Expand a historical example:
-   inspect its unit/size match, delivered sessions, barrier and before/after windows.
-   Explain that a completed intervention can still have unfavorable survey changes.
-   Select Supply access pilot and record why the team preferred it over another
-   meeting or a larger district request. Create the plan.
-5. **Follow through.** Edit an owner and mark one action complete. Open Record an
-   implementation review. On the initial planning day, record 0 of 4 sessions
-   delivered and the team's launch feedback; choose Continue or Adapt and save
-   a next review date. Completion and delivery remain distinct. Open FCPS School Nutrition's March seed plan to show overdue work and download a
-   champion support draft. Nothing is sent automatically. Export dates to show
-   the next implementation review alongside task reminders. Reload to demonstrate
-   browser persistence.
-6. **Evaluate the business case.** In Retention planning, choose FCPS Elementary Teachers.
-   Start with a 3 percentage-point assumed reduction and a $10,000 program
-   budget, then change the assumptions. Explain that the results are scenarios,
-   not promises derived from engagement correlations. Export the scenario.
-7. **Hand off something useful.** Export a leadership brief, plans or calendar
-   due dates. The brief is a standalone HTML file with a Print / Save as PDF
-   button. Plan JSON files can be imported by another teammate.
+**Your example school is Garrison Elementary School:** 36 staff, 13 left in the
+last 12 months, engagement 3.39 out of 5. Its lowest Q12 item is Q02 Resources
+(2.97), so it is a clean "foundation first" case. It is the school the landing
+page's "two Mondays" story describes.
+
+**Sign in.** Go to `/login`, click **Demo: Superintendent** or **Demo: Principal**
+(it fills the email and password), then press Sign in. The landing page's Sign in
+button works too. Use Superintendent for steps 1–2 and 6–7 and Principal for steps
+3–5. The principal sees only School overview, School insights, Action Plans and
+AI settings, and starts on Aiton Elementary: **switch the school to Garrison
+Elementary School with the school picker at the top of the sidebar.** Switch
+roles with Sign out (top right).
+
+1. **Frame the decision (Superintendent).** On District Overview, explain that
+   a leader has to choose where to help first. Show the 12-month window,
+   turnover and estimated replacement cost, then use "Where to focus first"
+   (schools ranked by turnover, adjusted for engagement). Garrison is **first**
+   (36.1% turnover, Resources). The district shows 20.4% voluntary turnover and
+   about $38.8M estimated replacement cost; 36 of the 109 teams are marked
+   Priority. Change the site group or time window to show the numbers recalculate.
+2. **Investigate rather than assume.** Open School insights, a table of every
+   team (filter All / Priority / Watch / Stable), and click Garrison. Show
+   engagement and turnover over time and the 12 items (shown by theme:
+   Expectations 3.64, **Resources 2.97**, Strengths 3.51, Recognition 3.19, and
+   so on) with "36 respondents · 100.0% participation". Say what the score can and
+   cannot tell you: it is a conversation starter, not a verdict on the principal.
+3. **Ask the AI analyst (Principal, Garrison).** Connect the key first (AI
+   settings). Open Ask AI analyst (top right) and try these; all were run on 6 Nov with
+   `gpt-5.4` as the Garrison principal:
+   - `Recommend an action plan for Garrison Elementary School`: the answer
+     centres on Q02 Resources and names Q04 Recognition and Q10 Relationships
+     as the other low items (they are Garrison's three lowest), quotes Gallup
+     passages from the State of the Team handouts with page, and shows
+     "5 steps · 4 database rows" to expand.
+   - `Staff feel nobody notices their hard work. What does the guidance suggest?`:
+     maps to Recognition (Q04), quotes the Q04 passage word for word and lists
+     its sources. The first two paragraphs come from the team-written "Demo
+     Manager Playbook", not Gallup; say so if asked.
+   - `How does Savoy Elementary School compare?`: refused, "I can only see data
+     for Garrison Elementary School in this view", with 0 steps and 0 database
+     rows. This is the school lock working.
+   **Demo with the key connected only.** Without a key the app falls back to a
+   guided analyst, which is not locked to the school: it answered the Savoy
+   question with Savoy's turnover and engagement (and a wrong "first in the
+   ranking" headline).
+4. **Choose something feasible.** On School insights, click Garrison, then
+   Build intervention (Resources is preselected). Enter a concern such as
+   "Teachers lose planning time when supplies and coverage are unavailable."
+   Set recent context to Higher student-support demand and leave authority as
+   School or team leader. The form defaults to 30 minutes and $500; set the
+   budget to $350. Enter a goal such as "Resolve equipment barriers within two
+   school days; check the log weekly", tick the employee-agreement box and press
+   Compare actions. Verified result: *Barrier resolution huddle* (10 min/week,
+   $0) and *Supply access pilot* (30 min/week, $350) both show "Within stated
+   capacity and authority". *Coverage and equipment proposal* (60 min/week,
+   $1,800, district sponsor) is flagged "Needs 60 manager minutes per week ·
+   Needs $1,800 available budget · Needs district sponsor approval". **Every option
+   shows "0 implementation examples" for Garrison** because a principal only
+   sees their own school's histories and Garrison has none for these options, so
+   skip the historical-examples talking point here (unverified as
+   Superintendent). Select *Supply access pilot*, type why the team chose it, and
+   press Create agreed plan.
+5. **Follow through.** Verified: the plan opens with four empty tasks (owner,
+   due date, status, measure), the baseline (3.39 engagement, 36.1% turnover),
+   the decision record, and "0 overdue actions · Next review 2026-11-30". Open
+   Record an implementation review: the date defaults to the planning day
+   (2026-10-31) and sessions to 0 of 4. Add feedback and a barrier, choose
+   Adapt and Save review; the history then shows "0/4 sessions delivered · 0/4
+   tasks complete at review". Delivery and task completion are recorded
+   separately. The support button is labelled **Draft district support request**
+   (a download; nothing is sent). Not verified in this walkthrough: editing
+   owners and marking tasks done, the overdue display, the draft download, ICS
+   export and persistence after reload. There are no seeded plans; this one is
+   yours.
+6. **Evaluate the business case (Superintendent).** In Retention Planning,
+   set Scope to Garrison. Cost per departure fills in at $24,769 and the
+   program budget defaults to $250,000 for the whole district, so set it to
+   $10,000. At a 3 percentage-point assumed reduction the page shows about
+   1.1 departures avoided, $27k gross benefit, **$16,751 estimated net benefit**
+   and "Break even at a 1.12 percentage-point reduction". Change the
+   assumptions and watch the sensitivity chart. These are scenarios, not
+   promises, and the 35% of salary replacement cost is a demo convention.
+7. **Hand off something useful.** Open Board Report: it shows the district
+   summary, the five priority schools, turnover by school year and plans and
+   follow-through. "Print / save as PDF" and "Download full brief" export it.
+   Plans are saved per browser origin, so plans made at `127.0.0.1:3000` do not
+   appear at `localhost:3000` (the report said "0 plans" there); use one address
+   for the whole demo. Export plans as JSON to share them.
 
 Optional extensions:
 
-- Ask `Which engagement items relate to turnover?` and discuss association vs.
-  causation.
-- Inspect PWCS New Educator Support for a newly established team with a reportable synthetic survey. Small-sample privacy suppression is covered by automated test fixtures.
-- Add a short text/Markdown operating policy in Data & methods, then ask what
-  that policy says. Retrieved sources appear alongside the response.
-- Download the data package to show the joinable CSV tables and SQLite database.
+- Ask `Which engagement items relate to turnover?` and discuss association
+  versus causation.
+- Ask `Which schools are lowest on resources?` as the Superintendent.
+- Upload a short handbook (PDF, DOCX or text) in the intervention builder and
+  show the model proposing a feasible action with a quoted passage the
+  principal reviews before choosing. Upload only non-personal text; it goes to
+  the model provider.
+- Open Data & Methods (Superintendent) to show provenance, definitions and the
+  data download. Skip the "Underlying records" table: it still hardcodes the old
+  data (37 teams, 867 workforce rows, 289 survey waves, 12 actions).
+- Show `eval/SCORECARD.md`: retrieval by meaning vs keyword, analyst accuracy,
+  refusals and zero cross-school leaks in 60 attempts, and the stated limits.
+
+Rough edges (seen 6 Nov; the first and the comments one rechecked 11 Nov): the
+footer still says "Virginia School Workforce"; the school page's "Hear the
+context" block shows "0 comments" because the demo data has none; after asking the analyst about another school, a banner
+"Showing the data behind the analyst's answer: Savoy Elementary School team
+detail" stayed on the page until Reset view; the handbook upload was not tested
+(the browser tool cannot pick a local file).
+
+What to say about the dashboard's privacy: the analyst is truly locked to one
+school on the server. The dashboard role switch is a demo; the page loads all
+schools' data so roles can be switched live. A real deployment would require
+sign-in and load only the data a role may see.
 
 The strongest closing point: the product creates owned actions, dates, measures
 and an evidence-informed choice with explicit tradeoffs, then tracks delivery,
@@ -54,3 +129,6 @@ barriers and review decisions. It does more than display findings.
 
 For an optional live AI segment, follow the
 [connection setup and verification steps](README.md#optional-language-model).
+Without a key the guided analyst still works, and it says it is not a live
+language-model conversation. Because the school's Azure deployment has a shared
+token limit, run the live questions once beforehand.
