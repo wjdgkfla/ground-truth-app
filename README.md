@@ -39,9 +39,9 @@ change browser-saved plans.
   drilldowns, anonymous feedback, and descriptive item-level correlations.
 - An AI analyst (needs a connected key) answers free-form engagement questions:
   it writes read-only SQL over ready-made views, forecasts and charts, and the
-  server fills in and checks the numbers. Without a key, a guided analyst routes
-  questions into fixed, parameterized SQLite tools. Answers expose the SQL, scope
-  and source references.
+  server fills in and checks the numbers. Without a connected key it answers
+  nothing and points to AI settings. Answers expose the SQL, scope and source
+  references.
 - Managers assess employee concerns, operating changes, time, budget and
   authority before comparing three concrete options for any of the 12 needs.
   The 36 school-workforce playbooks expose estimated requirements and fit constraints;
@@ -66,8 +66,9 @@ change browser-saved plans.
 
 ## Optional language model
 
-Without a key, the guided analyst works immediately and identifies itself as
-guided analysis. It is not presented as a live LLM conversation.
+The analyst needs a connected key (a personal key, or a project key set on the
+server). Without one, asking returns "The AI analyst is not connected. Connect your
+AI key in AI settings" with a link to AI settings, and no data is shown.
 
 Open **AI settings** from the dashboard (or the `/settings` page)
 to enter a personal or school key. Select the matching provider:
@@ -121,12 +122,12 @@ value encoded as 64 hexadecimal characters, independently for Preview and
 Production, then redeploy. Generate it with Node's
 `crypto.randomBytes(32).toString('hex')`; never commit the value. Set it in
 `.env.local` for local development. Rotating it invalidates existing sessions.
-Without it, personal connections fail closed and the guided analyst still works.
+Without it, personal connections fail closed and the analyst asks you to connect a key.
 
 Alternatively, configure a project-wide `OPENAI_API_KEY` on the server.
 `OPENAI_MODEL` sets its model and the direct OpenAI form's default. A valid personal
 session takes precedence without changing the project environment. After expiry
-or disconnect, requests use the project key if present, otherwise guided mode.
+or disconnect, requests use the project key if present; otherwise the analyst asks for a key.
 The health endpoint's `ai-enabled` flag only indicates a project key is present;
 it does not test OpenAI or describe a browser's personal connection.
 
@@ -138,8 +139,8 @@ never sees data values; if a query fails it gets only metadata (column names, ro
 counts, SQL errors) to retry. Individual-level tables are blocked, survey groups of
 9 or fewer respondents are withheld and a principal's session is locked to one
 school. Off-topic questions, and answers that used no data or guidance, are
-refused. If the model is unavailable, the guided analyst answers and the response
-carries an explicit notice. The question, earlier turns and guidance passages go
+refused. If the model is unavailable, the analyst returns an error pointing to AI
+settings instead of answering. The question, earlier turns and guidance passages go
 to the selected Azure OpenAI resource or OpenAI, and the question is also embedded
 there (`text-embedding-3-small`).
 Tests exercise both providers, endpoint validation, legacy-session compatibility,
@@ -147,8 +148,7 @@ connection isolation, expiry, errors and API behavior with
 controlled provider responses. No live school Azure authentication has been
 verified; a successful live call with the school key must still
 be verified using **Test & connect**, then an analyst question whose evidence
-trace says it was interpreted with a language model. A 200 response alone can
-also indicate a guided fallback.
+trace shows the model's queries.
 
 Documentation: https://developers.openai.com/api/docs/guides/structured-outputs
 
@@ -228,7 +228,7 @@ review to restore the next-review date.
 
 **Demo scoping.** The role (principal or superintendent) is chosen in the browser, and the dashboard page
 ships all schools' data so the role can be switched live. The `/login` page checks two fixed demo accounts in the browser. Dashboard role views are therefore
-presentation only. Only the model-driven analyst (a connected key) is isolated on the server: its SQL is locked to the selected school. The keyless guided analyst is not (it answered a principal's question about another school on 6 Nov). A real
+presentation only. Only the model-driven analyst (a connected key) is isolated on the server: its SQL is locked to the selected school. Without a key the analyst answers nothing. A real
 deployment would authenticate users, authorize by role and load only that role's data on the server.
 
 Reference uploads are session-only and do not modify server files.

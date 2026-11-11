@@ -48,10 +48,9 @@ roles with Sign out (top right).
    - `How does Savoy Elementary School compare?`: refused, "I can only see data
      for Garrison Elementary School in this view", with 0 steps and 0 database
      rows. This is the school lock working.
-   **Demo with the key connected only.** Without a key the app falls back to a
-   guided analyst, which is not locked to the school: it answered the Savoy
-   question with Savoy's turnover and engagement (and a wrong "first in the
-   ranking" headline).
+   **Demo with the key connected only.** Without a key the analyst answers
+   nothing: it says "The AI analyst is not connected. Connect your AI key in AI
+   settings" and links to the settings page.
 4. **Choose something feasible.** On School insights, click Garrison, then
    Build intervention (Resources is preselected). Enter a concern such as
    "Teachers lose planning time when supplies and coverage are unavailable."
@@ -127,6 +126,5 @@ barriers and review decisions. It does more than display findings.
 
 For an optional live AI segment, follow the
 [connection setup and verification steps](README.md#optional-language-model).
-Without a key the guided analyst still works, and it says it is not a live
-language-model conversation. Because the school's Azure deployment has a shared
+The analyst needs the key connected, so connect it before the demo. Because the school's Azure deployment has a shared
 token limit, run the live questions once beforehand.

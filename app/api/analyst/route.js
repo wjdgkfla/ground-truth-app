@@ -1,7 +1,4 @@
 import {loadData,loadKnowledge,loadDatabase,loadEmbeddings} from '../../../lib/server-data.mjs';
-import {answerQuestion} from '../../../lib/analyst.mjs';
-import {runQuery} from '../../../lib/query.mjs';
-import {modelInterpret} from '../../../lib/model.mjs';
 import {createHash} from 'node:crypto';
 import {readAISession,defaultModel} from '../../../lib/ai-session.mjs';
 import {runAgent} from '../../../lib/agent.mjs';
@@ -27,10 +24,10 @@ export async function POST(request){
     if(![3,6,12].includes(filters.months)||filters.siteId&&!data.sites.some(s=>s.id===filters.siteId)||filters.teamId&&!data.teams.some(t=>t.id===filters.teamId))return Response.json({error:'Choose a valid site, team and reporting window.'},{status:400});
     const documents=(Array.isArray(body.documents)?body.documents:[]).slice(0,20).filter(d=>d&&typeof d.id==='string'&&typeof d.text==='string'&&typeof d.title==='string').map(d=>({id:d.id.slice(0,100),title:d.title.slice(0,150),source:typeof d.source==='string'?d.source.slice(0,150):'Uploaded document',page:Number(d.page)||1,kind:'Uploaded document',tags:[],text:d.text.slice(0,1800)}));
     const session=readAISession(request);
-    let notice='';
     const agentSession=session||(process.env.OPENAI_API_KEY?{apiKey:process.env.OPENAI_API_KEY,model:defaultModel(),provider:'openai',endpoint:''}:null);
-    if(agentSession){
-      // Connected: the AI analyst answers free-form engagement questions. The guided analyst is the fallback.
+    // The analyst needs a connected AI key; without one it points to AI settings instead of answering.
+    if(!agentSession)return Response.json({error:'The AI analyst is not connected. Connect your AI key in AI settings (sidebar), then ask again.',needsKey:true},{status:409});
+    {
       try{
         const lockTeamId=typeof body.lockTeamId==='string'&&data.teams.some(t=>t.id===body.lockTeamId)?body.lockTeamId:'';
         const history=(Array.isArray(body.history)?body.history:[]).filter(h=>['user','assistant'].includes(h?.role)&&typeof h.text==='string').map(h=>({role:h.role,text:h.text.slice(0,2000)}));
@@ -40,12 +37,8 @@ export async function POST(request){
         const payload=agentResponse(a);
         if(!history.length&&!documents.length&&a.check?.passed){answers.set(key,{at:Date.now(),payload});if(answers.size>100)answers.delete(answers.keys().next().value);}
         return Response.json(payload,{headers:{'Cache-Control':'no-store'}});
-      }catch(error){console.error('Agent error:',error.message.replace(agentSession.apiKey,'[key]'));notice='The AI analyst was unavailable, so this is a guided answer.';}
+      }catch(error){console.error('Agent error:',error.message.replace(agentSession.apiKey,'[key]'));return Response.json({error:'The AI analyst could not answer just now. Check your AI connection in AI settings, then try again.',needsKey:true},{status:502});}
     }
-    const model=await modelInterpret(body.message,data,filters,session?{apiKey:session.apiKey,model:session.model,provider:session.provider,endpoint:session.endpoint}:{});
-    const result=answerQuestion(body.message,data,[...loadKnowledge(),...documents],filters,model.interpretation);
-    const query=runQuery(loadDatabase(),result.tool||'turnover',result.filters,data.organization.end_month);
-    return Response.json({...result,mode:model.mode,notice:model.notice||notice,evidence:{sql:query.sql,params:query.params,resultCount:query.rows.length,preview:query.rows.slice(0,6)},trace:[model.mode==='Guided analyst'?'Interpreted question with guided rules':'Interpreted question with a language model','Queried read-only workforce database','Calculated metrics using explicit denominators',`Retrieved ${result.sources.length} relevant guidance passages`]}, {headers:{'Cache-Control':'no-store'}});
   }catch(error){console.error('Analyst error:',error.message);return Response.json({error:'The analysis could not be completed. Please try again.'},{status:500});}
 }
 

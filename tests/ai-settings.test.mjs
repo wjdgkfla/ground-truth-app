@@ -115,8 +115,8 @@ test('Test/connect verifies a Responses call, isolates browser credentials and d
   const disconnected=await DELETE(request('DELETE',undefined,{cookie}));
   assert.equal(disconnected.status,200);assert.ok(disconnected.headers.get('set-cookie').split(';').map(s=>s.trim()).includes('Max-Age=0'));
   delete process.env.OPENAI_API_KEY;
-  const guided=await analyst(request('POST',{message:'Show the workforce overview',filters},{},'analyst'));
-  assert.equal((await guided.json()).mode,'Guided analyst');
+  const unconnected=await analyst(request('POST',{message:'Show the workforce overview',filters},{},'analyst')),body=await unconnected.json();
+  assert.equal(unconnected.status,409);assert.equal(body.needsKey,true);assert.match(body.error,/AI settings/);assert.equal(body.paragraphs,undefined);
 });
 
 test('Failed connections do not set a session or leak upstream error bodies; existing sessions survive',async t=>{
@@ -274,7 +274,7 @@ test('Incomplete and empty provider responses cannot verify or replace a session
     assert.equal(JSON.stringify(body).includes(connection.apiKey),false);assert.equal(readAISession(request('GET',undefined,{cookie})).apiKey,key);
     const connectedCookie=sessionCookie(createAISession(connection.apiKey,connection.model,connection).token);
     const analysis=await analyst(request('POST',{message:'Show workforce overview',filters},{cookie:connectedCookie},'analyst')),result=await analysis.json();
-    assert.equal(result.mode,'Guided analyst');assert.ok(result.notice);assert.equal(result.trace[0],'Interpreted question with guided rules');
+    assert.equal(analysis.status,502);assert.match(result.error,/AI settings/);assert.equal(result.paragraphs,undefined);
     mock.mock.restore();
   }
 });
