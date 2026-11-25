@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {needs,optionsFor,compareOptions,comparableHistory,createDecisionPlan,observedWindows,recordReview,followThrough,validatePlanFile,applyAdvice} from '../lib/interventions.mjs';
+import {needs,optionsFor,compareOptions,comparableHistory,createDecisionPlan,observedWindows,recordReview,followThrough,validatePlanFile,applyAdvice,planHealth} from '../lib/interventions.mjs';
 import {calendarText,briefHtml} from '../lib/exports.mjs';
 import {loadData} from '../lib/server-data.mjs';
 import {teamSummaries,overview,createPlan} from '../lib/analytics.mjs';
@@ -130,4 +130,15 @@ test('Applying review advice swaps to a considered alternative, reschedules over
   assert.equal(next.actions.at(-1).task,'Order the missing supplies');assert.ok(next.reviewDue>=today);assert.ok(changes.length>=3);
   assert.doesNotThrow(()=>validatePlanFile([next],['T01']));
   assert.equal(applyAdvice(plan,{alternativeId:'Q99-9'},today).plan.decision.optionId,'Q02-2');
+});
+
+test('Plan health reads due dates and reviews: Complete, Behind, Stalled, On track',()=>{
+  const plan=make(),far='2026-10-17';   // plan created 2026-10-16, first action not due until later
+  assert.equal(planHealth(plan,far).label,'On track');
+  assert.equal(planHealth(plan,'2026-12-01').label,'Behind');
+  const quiet={...plan,actions:plan.actions.map(a=>({...a,dueDate:'2027-06-01'})),reviewDue:'2026-11-01'};
+  assert.equal(planHealth(quiet,'2026-11-05').label,'Stalled');
+  const weak=recordReview({...quiet,reviewDue:'2027-06-01'},{date:'2026-10-16',nextDate:'2027-06-01',delivered:1,planned:4,feedback:'x',barrier:'y',nextStep:'Adapt'},'2026-10-16');
+  assert.equal(planHealth(weak,'2026-10-17').label,'Stalled');
+  assert.equal(planHealth({...plan,actions:plan.actions.map(a=>({...a,status:'Done'}))},'2030-01-01').label,'Complete');
 });

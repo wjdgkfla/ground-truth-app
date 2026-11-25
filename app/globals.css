@@ -76,3 +76,8 @@
 .plan-card-top{gap:8px}.plan-card-top .chip{margin-left:auto;margin-right:8px}.overdue-chip{margin:2px 0 4px;align-self:flex-start}
 .advice-box{margin-top:18px;padding-top:16px;border-top:1px solid #e0e7e0}.advice-head{display:flex;justify-content:space-between;gap:15px;align-items:flex-start}.advice-head p{margin-top:4px;max-width:520px}
 .advice-card{margin-top:14px;padding:16px;border:1px solid #cfe0d5;border-radius:10px;background:#f4f8f2}.advice-card>p{font-size:13px;line-height:1.7;margin:10px 0}.advice-card ul{margin:6px 0 4px;padding-left:18px;font-size:12px;line-height:1.7}.advice-applied{margin-top:12px;font-size:12px;color:#21694c}
+.agent-quote summary .q-preview{white-space:normal;color:inherit;font-weight:400;overflow-wrap:anywhere}.agent-quote summary{overflow-wrap:anywhere}
+.chip.on-track{color:#2f7a5c;background:#e6f3ec}.chip.behind{color:#a8874f;background:#f6eedf}.chip.stalled{color:#8a5a5a;background:#f6e9e9}.chip.complete{color:#589076;background:#eaf3eb}
+.plan-card-top .health-wrap{margin-left:auto;margin-right:8px}.plan-card-top .chip{margin:0}.health-line{display:flex;align-items:center;gap:8px;font-size:11px}
+.premortem{margin:18px 0;padding-top:14px;border-top:1px solid #e0e7e0}.advice-card ol{margin:4px 0 8px;padding-left:20px;font-size:12px;line-height:1.7}.advice-card ol li{margin-bottom:8px}
+.board-report .story{padding:0 23px 8px}.board-report .story strong{display:block;margin-top:14px;font-size:13px}.board-report .story .report-p{padding:0;font-size:13px;line-height:1.7;margin-top:4px}

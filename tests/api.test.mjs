@@ -74,3 +74,18 @@ test('Plan review advice sends only plan text, validates the alternative and dro
     assert.equal((await call({plan,today:'not-a-date'})).status,400);
   }finally{delete process.env.OPENAI_API_KEY;mock.mock.restore();}
 });
+import {POST as premortem} from '../app/api/plan-premortem/route.js';
+test('Pre-mortem sends only plan text, returns three risks with fixes, and rejects an unaffordable action',async t=>{
+  process.env.OPENAI_API_KEY='sk-test-project-key-1234567890';
+  let sent;
+  const mock=t.mock.method(globalThis,'fetch',async(url,init)=>{sent=JSON.parse(init.body);return Response.json({status:'completed',output:[{content:[{type:'output_text',text:JSON.stringify({risk1:'No cover.',fix1:'Book cover early.',risk2:'Log not used.',fix2:'Review it weekly.',risk3:'Owner leaves.',fix3:'Name a backup.'})}]}]});});
+  const call=body=>premortem(new Request('http://localhost/api/plan-premortem',{method:'POST',headers:{'Content-Type':'application/json',host:'demo.example',origin:'https://demo.example'},body:JSON.stringify(body)}));
+  const base={teamId:'T036',theme:'Resources',optionId:'Q02-2',concern:'Supplies are hard to get',goal:'Fix gaps',minutes:30,budget:500,authority:'manager',rationale:'Checklist fits'};
+  try{
+    const res=await call(base),body=await res.json();
+    assert.equal(res.status,200);assert.equal(body.items.length,3);assert.deepEqual(Object.keys(body.items[0]),['risk','fix']);
+    assert.ok(!/engagement|turnover|\d\.\d\d/.test(sent.input));
+    assert.equal((await call({...base,optionId:'Q02-3'})).status,400);   // needs district approval; authority is manager
+    assert.equal((await call({...base,teamId:'nope'})).status,400);
+  }finally{delete process.env.OPENAI_API_KEY;mock.mock.restore();}
+});

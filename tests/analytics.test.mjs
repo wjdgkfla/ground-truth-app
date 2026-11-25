@@ -94,3 +94,11 @@ test('Report exports escape user text and CSV exports neutralize formula cells',
   assert.ok(html.includes('&lt;script&gt;'));assert.ok(!html.includes('<script>'));assert.ok(html.includes(`${o.exits} voluntary exits`));
   assert.equal(csvText([{note:'=WEBSERVICE("evil")',value:-2}]),'"note","value"\r\n"\'=WEBSERVICE(""evil"")","-2"');
 });
+
+test('Impact story covers only plans with a review, in plain words',async()=>{
+  const {impactStory}=await import('../lib/exports.mjs');
+  const base={id:'P1',teamName:'Garrison',title:'Barrier huddle',theme:'Resources',actions:[{status:'Done'},{status:'Not started'}],assessment:{goal:'Fix supply gaps'}};
+  assert.equal(impactStory([base]).length,0);
+  const [s]=impactStory([{...base,reviews:[{date:'2026-11-01',delivered:1,planned:4,feedback:'Coverage fell through',barrier:'No cover',nextStep:'Adapt',nextDate:'2026-12-01'}]}]);
+  assert.match(s.paragraphs.join(' '),/1 of 4 planned sessions.*1 of 2 actions/);assert.match(s.paragraphs.join(' '),/Coverage fell through/);assert.match(s.paragraphs.join(' '),/Decision: Adapt/);
+});

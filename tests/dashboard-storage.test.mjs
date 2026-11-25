@@ -184,3 +184,13 @@ test('Review rendering tolerates invalid dates and retains native and save-time 
   dates()[1].props.onChange({target:{value:'2026-11-15'}});view.render();submit();
   assert.equal(saved.length,1);assert.equal(saved[0].reviews[0].date,'2026-10-15');assert.equal(saved[0].reviewDue,'2026-11-15');
 });
+
+test('Plans saved against an older version of the data are backed up and dropped, and saving carries on',t=>{
+  const p=createPlan(teamSummaries(data).find(t=>t.id==='T036'),'Resources','2026-03-01');
+  const stale={...p,id:'P-old',teamId:'T08'},raw=JSON.stringify([stale,p]);
+  const view=mount(t,raw);
+  view.click(node=>node.props['aria-label']==='Action Plans');
+  assert.doesNotMatch(text(view.render()),/Browser saving is paused/);
+  assert.deepEqual(JSON.parse(view.stored).map(x=>x.id),[p.id]);assert.ok(view.writes>0);
+  const [name,value]=[...view.backups].find(([k])=>/older-data-backup/.test(k));assert.ok(name);assert.equal(value,raw);
+});

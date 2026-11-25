@@ -236,3 +236,12 @@ test('Guidance is attributed by its listed source, so team-written passages are 
   const text=instructions(data);
   assert.ok(text.includes("call a passage Gallup's only when its source names Gallup"));
 });
+
+test('The action library joins to a school\'s focus so a plan can name real actions, for a district user and a principal',()=>{
+  const guard={minRespondents:data.organization.minimum_respondents,endMonth:data.organization.end_month,items:data.items};
+  const sql="SELECT s.focus_label, a.option_no, a.title, a.minutes_per_week FROM school_summary s JOIN action_library a ON a.item_code=s.focus_code WHERE s.name LIKE '%Garrison%' AND a.option_no<=2 ORDER BY a.option_no";
+  const rows=db.prepare(validateSql(sql,guard)).all();
+  assert.equal(rows.length,2);assert.deepEqual(rows.map(r=>r.option_no),[1,2]);assert.equal(rows[0].focus_label,'Resources');assert.equal(rows[0].title,'Barrier resolution huddle');assert.equal(rows[0].minutes_per_week,10);
+  assert.equal(db.prepare(validateSql(sql,{...guard,lockTeamId:data.teams.find(t=>/Garrison/.test(t.name)).id})).all().length,2);
+  assert.match(instructions(data),/action_library\(item_code/);
+});
