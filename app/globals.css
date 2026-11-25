@@ -72,3 +72,4 @@
 .agent-quote{margin:10px 0 4px;padding:9px 12px;border-left:3px solid var(--green);background:#f4f7ee;border-radius:0 8px 8px 0;font-size:11px;line-height:1.6;color:#5f735b}.agent-quote summary{cursor:pointer;list-style:none}.agent-quote summary::-webkit-details-marker{display:none}.agent-quote summary span{color:var(--green);font-weight:650;white-space:nowrap}.agent-quote p{margin:0}
 .agent-text p{line-height:1.7}.agent-text ul{margin:2px 0 10px}
 .agent-text ol{margin:2px 0 10px;padding-left:20px}.agent-text ol li{margin-bottom:5px}
+.agent-quote summary b{color:#456b44}.agent-quote[open] .q-preview{display:none}.agent-quote[open] summary{margin-bottom:6px}
