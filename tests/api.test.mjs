@@ -40,3 +40,18 @@ test('Handbook draft gives the model each action cost and time and what the auth
     assert.match(sent.instructions,/under \$350 excludes a candidate costing exactly \$350/);
   }finally{delete process.env.OPENAI_API_KEY;mock.mock.restore();}
 });
+import {POST as planDraft} from '../app/api/plan-draft/route.js';
+test('Plan draft sends no data values, returns a feasible action, and leaves team agreement to the user',async t=>{
+  process.env.OPENAI_API_KEY='sk-test-project-key-1234567890';
+  let sent;
+  const mock=t.mock.method(globalThis,'fetch',async(url,init)=>{sent=JSON.parse(init.body);return Response.json({status:'completed',output:[{content:[{type:'output_text',text:JSON.stringify({actionId:'Q02-2',change:'No major change reported',concern:'Supplies are hard to access.',goal:'Resolve supply gaps within two days; review monthly.',rationale:'A checklist fits the time available.'})}]}]});});
+  const call=body=>planDraft(new Request('http://localhost/api/plan-draft',{method:'POST',headers:{'Content-Type':'application/json',host:'demo.example',origin:'https://demo.example'},body:JSON.stringify(body)}));
+  try{
+    const teamId=(await import('../lib/server-data.mjs')).loadData().teams[0].id;
+    const res=await call({teamId,focus:'Resources',question:'Which teams need attention first?',template:'The top team is {{r1.team}} with {{r1.turnover}} turnover. Consider a plan.'});
+    const body=await res.json();
+    assert.equal(res.status,200);assert.equal(body.choice,'Q02-2');assert.equal(body.theme,'Resources');assert.equal(body.context.teamAgreed,false);assert.equal(body.context.authority,'manager');
+    assert.match(sent.input,/\{\{r1\.turnover\}\}/);assert.ok(!/%/.test(sent.input));
+    assert.equal((await call({teamId,lockTeamId:'someone-else',question:'x',template:''})).status,400);
+  }finally{delete process.env.OPENAI_API_KEY;mock.mock.restore();}
+});
