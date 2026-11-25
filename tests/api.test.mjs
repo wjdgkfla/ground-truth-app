@@ -55,3 +55,22 @@ test('Plan draft sends no data values, returns a feasible action, and leaves tea
     assert.equal((await call({teamId,lockTeamId:'someone-else',question:'x',template:''})).status,400);
   }finally{delete process.env.OPENAI_API_KEY;mock.mock.restore();}
 });
+import {POST as planReview} from '../app/api/plan-review/route.js';
+import {createDecisionPlan} from '../lib/interventions.mjs';
+test('Plan review advice sends only plan text, validates the alternative and drops changes when stopping',async t=>{
+  process.env.OPENAI_API_KEY='sk-test-project-key-1234567890';
+  let sent,answer={decision:'Adapt',reason:'Only 1 of 4 sessions ran.',alternativeId:'Q02-1',rescheduleOverdue:true,addTask:'Fix coverage',addMeasure:'Covered'};
+  const mock=t.mock.method(globalThis,'fetch',async(url,init)=>{sent=JSON.parse(init.body);return Response.json({status:'completed',output:[{content:[{type:'output_text',text:JSON.stringify(answer)}]}]});});
+  const team={id:'T01',name:'Test team',manager:'Alex',unit:'x',averageHeadcount:20,engagement:3,turnover:.2,overtime:.1,respondents:15,months:12,gaps:[]};
+  const plan=createDecisionPlan(team,'Resources',{concern:'Supplies are hard to get',change:'New manager',goal:'Fix gaps',minutes:30,budget:500,authority:'manager',teamAgreed:true},'Q02-2','Checklist fits','2026-10-16');
+  const call=body=>planReview(new Request('http://localhost/api/plan-review',{method:'POST',headers:{'Content-Type':'application/json',host:'demo.example',origin:'https://demo.example'},body:JSON.stringify(body)}));
+  try{
+    const res=await call({plan,today:'2026-12-01'}),body=await res.json();
+    assert.equal(res.status,200);assert.equal(body.decision,'Adapt');assert.equal(body.alternativeId,'Q02-1');
+    const input=JSON.parse(sent.input);assert.ok(!('baseline' in input));assert.ok(!sent.input.includes('turnover'));assert.equal(input.alternatives.some(a=>a.id==='Q02-1'),true);assert.equal(input.actions[0].overdue,true);
+    answer={...answer,alternativeId:'Q99-9'};assert.equal((await call({plan,today:'2026-12-01'})).status,502);
+    answer={decision:'Stop',reason:'Staff asked to end it.',alternativeId:'',rescheduleOverdue:true,addTask:'x',addMeasure:'y'};
+    const stopped=await (await call({plan,today:'2026-12-01'})).json();assert.deepEqual([stopped.rescheduleOverdue,stopped.addTask],[false,'']);
+    assert.equal((await call({plan,today:'not-a-date'})).status,400);
+  }finally{delete process.env.OPENAI_API_KEY;mock.mock.restore();}
+});

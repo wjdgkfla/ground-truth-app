@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {needs,optionsFor,compareOptions,comparableHistory,createDecisionPlan,observedWindows,recordReview,followThrough,validatePlanFile} from '../lib/interventions.mjs';
+import {needs,optionsFor,compareOptions,comparableHistory,createDecisionPlan,observedWindows,recordReview,followThrough,validatePlanFile,applyAdvice} from '../lib/interventions.mjs';
 import {calendarText,briefHtml} from '../lib/exports.mjs';
 import {loadData} from '../lib/server-data.mjs';
 import {teamSummaries,overview,createPlan} from '../lib/analytics.mjs';
@@ -119,4 +119,15 @@ test('A principal with no history for an action gets an empty list, not other sc
   const none=data.teams.find(t=>!data.interventions.some(h=>h.team_id===t.id&&h.option_id===option.id));
   const team=teamSummaries(data,{months:12,teamId:none.id}).find(t=>t.id===none.id);
   assert.deepEqual(comparableHistory(data,team,option,none.id),[]);
+});
+
+test('Applying review advice swaps to a considered alternative, reschedules overdue work and stays a valid plan',()=>{
+  const plan=make(),today='2026-12-01';
+  assert.ok(followThrough(plan,today).overdue.length>0);
+  const {plan:next,changes}=applyAdvice(plan,{alternativeId:'Q02-1',rescheduleOverdue:true,addTask:'Order the missing supplies',addMeasure:'Supplies delivered'},today);
+  assert.equal(next.actions[1].task,optionsFor('Resources').find(o=>o.id==='Q02-1').task);assert.equal(next.decision.optionId,'Q02-1');
+  assert.ok(next.decision.alternatives.some(a=>a.id==='Q02-2'));assert.ok(next.actions.filter(a=>a.status!=='Done').every(a=>a.dueDate>=today));
+  assert.equal(next.actions.at(-1).task,'Order the missing supplies');assert.ok(next.reviewDue>=today);assert.ok(changes.length>=3);
+  assert.doesNotThrow(()=>validatePlanFile([next],['T01']));
+  assert.equal(applyAdvice(plan,{alternativeId:'Q99-9'},today).plan.decision.optionId,'Q02-2');
 });
