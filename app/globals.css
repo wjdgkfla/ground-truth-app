@@ -47,3 +47,25 @@
 .principal-school-picker{position:relative}
 .principal-school-picker select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
 .principal-school-picker:focus-within{outline:2px solid var(--green);outline-offset:2px}@media(max-width:900px){.sidebar .principal-school-picker{display:flex;justify-content:center;padding:8px 0;margin:16px 0}.principal-school-picker>div:not(.workspace-icon),.principal-school-picker>svg{display:none}}
+
+/* feedback preview: next conversation on top, analyst docks and shifts the site */
+.focus-top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:56px;align-items:start;margin-bottom:24px}
+.focus-top>*{grid-column:1}.focus-top>.focus-teams{grid-column:2;grid-row:1/6;align-self:center}
+.focus-top>h2{max-width:none;font-size:27px;margin-top:14px}.focus-top .focus-actions{margin-top:6px}
+.focus-teams .focus-team{border-top:0;border-bottom:1px solid #d8e0ce;padding:16px 0}.focus-teams .focus-team:first-child{border-top:1px solid #d8e0ce}
+.analyst-open .main-shell{width:auto;flex:1;min-width:0;margin-right:485px}
+.main-shell{transition:margin-right .2s}
+.analyst-drawer{border-left:1px solid var(--line)}
+@media(max-width:1100px){.focus-top{grid-template-columns:1fr}.focus-top>*,.focus-top>.focus-teams{grid-column:1;grid-row:auto}}
+@media(max-width:900px){.analyst-open .main-shell{margin-right:0}.analyst-drawer{box-shadow:-10px 0 40px #10291f33}}
+/* while the analyst is docked the site is ~700px wide: use the compact layouts */
+.analyst-open .data-date{display:none}.analyst-open .top-actions{gap:12px}.analyst-open .topbar{padding:0 24px}.analyst-open main{padding-inline:24px}
+.analyst-open .page-heading{flex-wrap:wrap}.analyst-open .page-heading h1{font-size:27px}
+.analyst-open .metrics-grid{grid-template-columns:repeat(2,1fr)}
+.analyst-open .focus-top{grid-template-columns:1fr}.analyst-open .focus-top>*,.analyst-open .focus-top>.focus-teams{grid-column:1;grid-row:auto}.analyst-open .focus-top>.focus-teams{margin-top:10px}
+.analyst-open .detail-grid,.analyst-open .definitions,.analyst-open .library-grid,.analyst-open .scenario-grid{grid-template-columns:1fr}
+.analyst-open .plan-grid{grid-template-columns:1fr 1fr}.analyst-open .detail-metrics{grid-template-columns:repeat(3,1fr)}
+.analyst-open .team-toolbar,.analyst-open .team-detail .panel-heading{flex-wrap:wrap}
+@media(max-width:900px){.analyst-open .data-date{display:none}}
+
+.focus-teams{width:100%}.focus-teams .focus-team{width:100%}.focus-more strong{color:var(--green)}
