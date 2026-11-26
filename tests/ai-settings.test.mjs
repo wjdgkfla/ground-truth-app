@@ -1,4 +1,5 @@
 import test from 'node:test';
+process.env.ALLOW_DIRECT_OPENAI='1'; // these tests cover the developer-only direct OpenAI path too
 import assert from 'node:assert/strict';
 import {randomBytes} from 'node:crypto';
 import {readFileSync} from 'node:fs';
@@ -288,17 +289,17 @@ test('Settings prefill the editable course deployment and keep provider changes 
   });
   const view=mountSettings(t);await setImmediate();
   assert.equal(view.field('ai-provider').props.value,'azure');assert.equal(view.field('azure-endpoint').props.value,'https://gw-sb-12.openai.azure.com/');
-  assert.equal(view.field('openai-model').props.value,'gpt-5-mini');assert.equal(view.field('openai-model').props.required,true);assert.equal(view.field('openai-model').props.disabled,false);
-  assert.match(text(view.field('model-help')),/course connection example/);assert.match(text(view.field('model-help')),/Test & connect confirms access on gw-sb-12; portal access is not required/);
+  assert.equal(view.field('openai-model').props.value,'gpt-5.4');assert.equal(view.field('openai-model').props.required,true);assert.equal(view.field('openai-model').props.disabled,false);
+  assert.match(text(view.field('model-help')),/the deployment this app was evaluated with/);assert.match(text(view.field('model-help')),/Test & connect confirms access; portal access is not required/);
   view.keyField.value='f'.repeat(32);view.field('ai-provider').props.onChange({target:{value:'openai'}});
   assert.equal(view.keyField.value,'');assert.equal(view.field('openai-model').props.value,'gpt-4.1-mini');assert.equal(view.field('azure-endpoint'),undefined);
   view.field('ai-provider').props.onChange({target:{value:'azure'}});
-  assert.equal(view.field('openai-model').props.value,'gpt-5-mini');assert.equal(calls.length,0);
+  assert.equal(view.field('openai-model').props.value,'gpt-5.4');assert.equal(calls.length,0);
   view.keyField.value='f'.repeat(32);await view.submit();
-  assert.equal(view.keyField.value,'');assert.equal(calls.length,1);assert.equal(JSON.parse(calls[0].body).model,'gpt-5-mini');
+  assert.equal(view.keyField.value,'');assert.equal(calls.length,1);assert.equal(JSON.parse(calls[0].body).model,'gpt-5.4');
   assert.match(text(view.render()),/Connected/);
   view.field('ai-provider').props.onChange({target:{value:'openai'}});
-  assert.match(text(view.render()),/Azure OpenAI · gpt-5-mini/);assert.equal(calls.length,1);
+  assert.match(text(view.render()),/Azure OpenAI · gpt-5.4/);assert.equal(calls.length,1);
   view.field('ai-provider').props.onChange({target:{value:'azure'}});
   view.field('openai-model').props.onChange({target:{value:'school-custom-deployment'}});
   view.keyField.value='f'.repeat(32);await view.submit();
@@ -315,7 +316,7 @@ test('Settings reload keeps saved deployments and direct OpenAI defaults indepen
     view.field('ai-provider').props.onChange({target:{value:'openai'}});
     assert.equal(view.field('openai-model').props.value,'gpt-4.1');
     view.field('ai-provider').props.onChange({target:{value:'azure'}});
-    assert.equal(view.field('openai-model').props.value,'gpt-5-mini');assert.equal(view.field('azure-endpoint').props.value,SCHOOL_AZURE_ENDPOINT);
+    assert.equal(view.field('openai-model').props.value,'gpt-5.4');assert.equal(view.field('azure-endpoint').props.value,SCHOOL_AZURE_ENDPOINT);
     mock.mock.restore();
   }
 });

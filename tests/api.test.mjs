@@ -1,4 +1,5 @@
 import test from 'node:test';
+process.env.ALLOW_DIRECT_OPENAI='1'; // these tests cover the developer-only direct OpenAI path too
 import assert from 'node:assert/strict';
 import {POST} from '../app/api/analyst/route.js';
 import {GET} from '../app/api/health/route.js';
@@ -48,7 +49,7 @@ test('Plan draft sends no data values, returns a feasible action, and leaves tea
   const call=body=>planDraft(new Request('http://localhost/api/plan-draft',{method:'POST',headers:{'Content-Type':'application/json',host:'demo.example',origin:'https://demo.example'},body:JSON.stringify(body)}));
   try{
     const teamId=(await import('../lib/server-data.mjs')).loadData().teams[0].id;
-    const res=await call({teamId,focus:'Resources',question:'Which teams need attention first?',template:'The top team is {{r1.team}} with {{r1.turnover}} turnover. Consider a plan.'});
+    const res=await call({teamId,focus:'Resources',question:'Which teams need attention first?',capacity:{minutes:30,budget:500,authority:'manager'},template:'The top team is {{r1.team}} with {{r1.turnover}} turnover. Consider a plan.'});
     const body=await res.json();
     assert.equal(res.status,200);assert.equal(body.choice,'Q02-2');assert.equal(body.theme,'Resources');assert.equal(body.context.teamAgreed,false);assert.equal(body.context.authority,'manager');
     assert.match(sent.input,/\{\{r1\.turnover\}\}/);assert.ok(!/%/.test(sent.input));

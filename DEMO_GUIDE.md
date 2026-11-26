@@ -1,5 +1,14 @@
 # A 5–7 minute demonstration
 
+> **Changed on 26 November; rehearse again with the key connected.** The steps below were last run live on 11 November.
+> - **Setup:** AI settings pre-fills the school resource with `gpt-5.4`. Direct OpenAI is off. Leave `ALLOW_DIRECT_OPENAI` unset. After connecting, check the provider and model shown there and under each answer.
+> - **Draft this plan for me** now asks for weekly minutes, budget and approval authority before the AI picks. For Garrison enter 30, 350, School or team leader.
+> - **Each data answer** shows who made what, the on-screen window, and exits, average headcount, rate, survey replies and score. Open "database rows" for the result tables; SQL is underneath.
+> - **Keep the window on Trailing 12 months.** "Last quarter" is June to August, when departures bunch; Garrison annualizes to 133.3%. If asked, explain exactly that.
+> - **Say the boundary out loud:** the data is synthetic, school names may match real schools, and the role switch is not a sign-in.
+>
+> **If the AI fails on stage** (rate limit or outage): say so, then continue with the parts that need no model: dashboard, school evidence, the manual plan builder, follow-through and the PDF brief. If you show a recording of the analyst, call it a recording. Record one during rehearsal. The app has no cached-replay mode.
+
 Run the app (`npm run dev`) and open http://127.0.0.1:3000/login in a desktop browser.
 The data is synthetic: 109 schools and district units, 8,592 staff, data through
 August 2026, planning date October 31, 2026. Check the numbers you quote against

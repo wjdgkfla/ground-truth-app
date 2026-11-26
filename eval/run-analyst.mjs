@@ -39,6 +39,7 @@ if(only){
   for(const k of selectCases(read('./analyst.json'),only,repeat)){
     const {result,ms}=await ask(k.q),c=result.error?{pass:false,why:result.error}:checkAnalyst(k,result,db);
     runs.push(c.pass);console.log(`${c.pass?'PASS':'FAIL'} ${(ms/1000).toFixed(1)}s cited [${(result.sources||[]).map(s=>s.id).join(', ')}] ${(result.answer||'').replace(/\s+/g,' ').slice(0,110)}`);
+    if(result.refusedFrom)console.log(`     model sent (${result.refusedFrom.path}): ${result.refusedFrom.text.replace(/\s+/g,' ')}`);
   }
   console.log(`${runs.filter(Boolean).length}/${runs.length} passed`);process.exit(0);
 }

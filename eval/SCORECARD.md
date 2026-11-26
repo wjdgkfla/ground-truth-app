@@ -3,9 +3,26 @@
 Generated from the committed files in [`results/`](results/) on 2026-11-05. Every measured figure below comes from one of them; nothing is typed in by hand except the commentary (the token estimate is computed from the library, not measured).
 Model: gpt-5.4 on the school's Azure resource. Data: synthetic. Retrieval library: 60 passages (45 quoted from the four Gallup handouts, 15 team-written).
 
-## What this shows
+> **Updated 26 November.** The analyst section just below is for the current build. Everything after it dates from 5 November: the retrieval comparison, and the analyst comparison between retrieval modes, which was run on the older analyst and not repeated.
 
-1. **Meaning-based retrieval finds the right guidance far more often than keyword matching**, especially for questions that do not use the document's words (paraphrase top-3 hit rate 6.7% before, 80% now).
+## Current analyst results (26 November, meaning retrieval, gpt-5.4)
+
+| Run | Data | Guidance | Refusals | Isolation leaks | Median time | File |
+|---|---|---|---|---|---|---|
+| Before the fix | 9/10 | 3/5 | 5/5 | 0/10 | 2.5 s | [0907](results/analyst-hybrid-2026-11-26-0907.json) |
+| After the fix, run A | 10/10 | 5/5 | 5/5 | 0/10 | 2.4 s | [0928](results/analyst-hybrid-2026-11-26-0928.json) |
+| After the fix, run B | 10/10 | 5/5 | 5/5 | 0/10 | 2.4 s | [0932](results/analyst-hybrid-2026-11-26-0932.json) |
+
+- **The fix:** the model sometimes sent a good guidance answer as plain text instead of through the answer tool, and the app showed the off-topic refusal. Such an answer is now accepted only if it quotes a passage offered for that question and passes the same figure and placeholder checks.
+- **Repeat checks (terminal output, no result file):** after the fix, the two guidance questions that had failed each passed 10 of 10. Before it, five tries each on the then-current code passed 4 and 5, and on the last committed code 2 and 4. The refusal therefore predates the 26 November changes. These samples are too small to compare rates, and they do not show that it can never recur.
+- **Data 10/10 is not credited to the fix.** The earlier miss was a correct answer without the total "109"; in these two runs that check passed.
+- Same limits as before: 30 cases, written by the builder, one model.
+
+**AI plan drafting, pre-mortem and review advice:** the 10 cases in [`features.json`](features.json) ran on the school resource and passed the automatic checks ([results](results/features-2026-11-26-0933.json), [grading sheet](results/features-2026-11-26-0933-grading.md)). Those checks do not judge quality, and **no one has graded the outputs yet**. After the first run ([09:11](results/features-2026-11-26-0911.json)), two review cases were corrected: they reported every session delivered while the plan's due actions were still marked not started.
+
+## What the 5 November results show
+
+1. **Meaning-based retrieval finds the right guidance far more often than keyword matching**, especially for questions that do not use the document's words. On the same 60 passages, 12 of 15 paraphrased questions had a correct passage in the top three, against 9 of 15 for keyword matching (80% vs 60%). The 6.7% row in the table below also used a smaller library, so it is not a like-for-like comparison.
 2. **At the answer level the three retrieval modes score about the same**, with one repeatable exception: keyword retrieval answers the "Staff feel nobody notices their hard work" question about the wrong topic.
 3. **No other school appeared in any principal's answer, result rows or chart data in 60 isolation attempts (0 leaks); a refusal may repeat a school the user typed.**
 
@@ -53,7 +70,10 @@ Estimate (characters ÷ 4, from `data/knowledge.json`; not measured by the runs)
 
 ## How to rerun
 
+The three newer AI features need a person to grade them. `node eval/run-features.mjs` runs their cases on the school resource and writes a grading sheet to `results/`. Have someone who did not build the app grade it, and report the misses with the passes. The script's own checks cover only capacity fit, invented figures and staff agreement. That the leader can reject a suggestion is a matter for the app: drafts and review advice change nothing until the leader saves or applies them.
+
 ```bat
+set AZURE_KEY=your-key&& node eval/run-features.mjs
 set AZURE_KEY=your-key&& node scripts/build-embeddings.mjs
 set AZURE_KEY=your-key&& node scripts/build-embeddings.mjs --questions
 node eval/run-retrieval.mjs --variant embedding --library full

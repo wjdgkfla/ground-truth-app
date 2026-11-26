@@ -1,4 +1,4 @@
-import {readAISession, defaultModel} from '../../../lib/ai-session.mjs';
+import {readAISession, projectSession} from '../../../lib/ai-session.mjs';
 import {callModel} from '../../../lib/agent.mjs';
 import {loadData} from '../../../lib/server-data.mjs';
 import {compareOptions} from '../../../lib/interventions.mjs';
@@ -10,7 +10,7 @@ const clip = (v, max) => typeof v === 'string' ? v.trim().slice(0, max) : '';
 
 export async function POST(request) {
   if (request.headers.get('origin') && new URL(request.headers.get('origin')).host !== request.headers.get('host')) return reply({error:'Cross-site request blocked.'},403);
-  const session = readAISession(request) || (process.env.OPENAI_API_KEY && {provider:'openai',apiKey:process.env.OPENAI_API_KEY,model:defaultModel()});
+  const session = readAISession(request) || projectSession();
   if (!session) return reply({error:'Connect a model in AI settings to run a pre-mortem.',needsKey:true},409);
   try {
     const raw = await request.text();

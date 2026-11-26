@@ -1,7 +1,7 @@
 import {loadData} from '../../../lib/server-data.mjs';
 import {modelInterpret} from '../../../lib/model.mjs';
-import {createAISession,readAISession,sessionCookie,sessionConfigured,defaultModel,sameOrigin} from '../../../lib/ai-session.mjs';
-import {validApiKey,validModel,validProvider,azureEndpoint,SCHOOL_AZURE_ENDPOINT} from '../../../lib/ai-provider.mjs';
+import {createAISession,readAISession,sessionCookie,sessionConfigured,defaultModel,projectSession,sameOrigin} from '../../../lib/ai-session.mjs';
+import {validApiKey,validModel,validProvider,azureEndpoint,SCHOOL_AZURE_ENDPOINT,directOpenAIAllowed} from '../../../lib/ai-provider.mjs';
 
 export const runtime='nodejs';
 export const maxDuration=30;
@@ -11,7 +11,7 @@ const details=session=>({connected:true,provider:session.provider,endpoint:sessi
 
 export async function GET(request){
   const session=readAISession(request);
-  return reply({configured:sessionConfigured(),defaultProvider:'azure',defaultEndpoint:SCHOOL_AZURE_ENDPOINT,defaultModel:defaultModel(),projectKeyAvailable:!!process.env.OPENAI_API_KEY,...(session?details(session):{connected:false})});
+  return reply({configured:sessionConfigured(),defaultProvider:'azure',defaultEndpoint:SCHOOL_AZURE_ENDPOINT,defaultModel:defaultModel(),projectKeyAvailable:!!projectSession(),directOpenAI:directOpenAIAllowed(),...(session?details(session):{connected:false})});
 }
 
 export async function POST(request){
@@ -29,6 +29,7 @@ export async function POST(request){
     if(Buffer.byteLength(raw)>2048)return reply({error:'The connection request is too large.'},413);
     const body=JSON.parse(raw),apiKey=typeof body?.apiKey==='string'?body.apiKey.trim():'',provider=body?.provider??'openai',model=body?.model??(provider==='openai'?defaultModel():'');
     if(!validProvider(provider))return reply({error:'Select OpenAI or Azure OpenAI.'},400);
+    if(provider==='openai'&&!directOpenAIAllowed())return reply({error:'This build uses the school Azure OpenAI resource. Select Azure OpenAI.'},400);
     if(!validApiKey(apiKey,provider))return reply({error:provider==='azure'?'Enter a valid Azure API key. Azure keys do not need to start with sk-.':'Enter a valid OpenAI API key beginning with sk-.'},400);
     const endpoint=provider==='azure'?azureEndpoint(body?.endpoint):'';
     if(provider==='azure'&&!endpoint)return reply({error:'Enter an HTTPS Azure resource endpoint, such as https://gw-sb-12.openai.azure.com/.'},400);

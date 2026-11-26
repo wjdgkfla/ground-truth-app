@@ -59,30 +59,32 @@ change browser-saved plans.
 - Plans can be exported/imported as JSON. Pending action and implementation review dates export to ICS.
 - A retention calculator uses editable assumptions and reports gross/net
   benefit, break-even reduction and a sensitivity chart.
-- A standalone leadership brief exports to HTML and can be printed to PDF.
+- A standalone leadership brief and action plans download as PDF files.
 - A reference library accepts searchable PDF and DOCX files up to 10 MB and text/Markdown files up to 50 KB for session-only
   retrieval. Uploaded files have no precomputed vectors, so the browser selects up to five excerpts from them by word overlap, for handbook drafts and as extra analyst passages; the built-in guidance library is searched by meaning (see Architecture and persistence). In the intervention builder, a connected model can propose a feasible action and quote a selected excerpt. The model proposes an action only when a passage explicitly permits it (for example "School leaders may trial a supply checklist without district approval"); a cost or time limit in the passage is checked against the action ("under $350" rules out a $350 action); otherwise the builder says the passages do not establish permission. The principal reviews the source passage before choosing the action.
 - The full dataset downloads as CSV tables and SQLite in one ZIP package.
 
 ## Optional language model
 
-The analyst needs a connected key (a personal key, or a project key set on the
-server). Without one, asking returns "The AI analyst is not connected. Connect your
+The analyst needs a connected key (the school Azure OpenAI key, entered in AI
+settings). Without one, asking returns "The AI analyst is not connected. Connect your
 AI key in AI settings" with a link to AI settings, and no data is shown.
 
 Open **AI settings** from the dashboard (or the `/settings` page)
-to enter a personal or school key. Select the matching provider:
+to enter the school key. The provider is Azure OpenAI:
 
 - **Azure OpenAI** is selected for new connections. The school resource endpoint
   is pre-filled as `https://gw-sb-12.openai.azure.com/` and **Deployment name** as
-  `gpt-5-mini`, following the
+  `gpt-5.4`, the deployment used in the evaluation. The endpoint follows the
   [course Responses example](https://github.com/jphall663/GWU_LLM_examples/blob/main/basic_config_connect.ipynb)
   with only the sample resource replaced by the assigned `gw-sb-12`.
   Enter your Azure key and use **Test & connect** to confirm access on this
   resource; portal access is not required. The deployment remains editable if
   your school assigned a different name. Deployment names can differ from model
   names; ask the key supplier for the exact name when needed.
-- **OpenAI** uses the direct API and a model name (default: `gpt-4.1-mini`).
+- **Direct OpenAI is off.** The course requires GW-provided AI APIs. For
+  development only, `ALLOW_DIRECT_OPENAI=1` on the server adds the option.
+  Leave it unset for the judged demo.
 
 Use a deployment/model supporting the Responses API and structured outputs,
 then **Test & connect**. This makes one small classification
@@ -112,8 +114,7 @@ other deployment names receive no reasoning setting. Direct OpenAI keeps
 budget and no reasoning setting. Only HTTPS resource roots
 under `*.openai.azure.com` are accepted; arbitrary hosts, credentials, custom
 ports, query strings and unrelated paths are rejected. Redirects are not followed.
-Only the resource-root pathname `/` is accepted. Existing encrypted OpenAI
-sessions remain valid and retain their original provider until expiry.
+Only the resource-root pathname `/` is accepted.
 Changing provider clears the key-entry field and requires a new verified connection;
 editing the form does not switch an active connection by itself.
 
@@ -124,11 +125,11 @@ Production, then redeploy. Generate it with Node's
 `.env.local` for local development. Rotating it invalidates existing sessions.
 Without it, personal connections fail closed and the analyst asks you to connect a key.
 
-Alternatively, configure a project-wide `OPENAI_API_KEY` on the server.
-`OPENAI_MODEL` sets its model and the direct OpenAI form's default. A valid personal
-session takes precedence without changing the project environment. After expiry
-or disconnect, requests use the project key if present; otherwise the analyst asks for a key.
-The health endpoint's `ai-enabled` flag only indicates a project key is present;
+Developer only: with `ALLOW_DIRECT_OPENAI=1`, a project-wide `OPENAI_API_KEY`
+also works, and `OPENAI_MODEL` sets its model. A valid personal session takes
+precedence. Without that flag the server ignores the project key and the stored
+direct-OpenAI sessions.
+The health endpoint's `ai-enabled` flag only indicates a usable project key is present;
 it does not test OpenAI or describe a browser's personal connection.
 
 With a connected key, the AI analyst runs in one model call. The model reads the
@@ -138,20 +139,27 @@ with placeholders. The server runs the SQL and fills in the values, so the model
 never sees data values; if a query fails it gets only metadata (column names, row
 counts, SQL errors) to retry. Individual-level tables are blocked, survey groups of
 9 or fewer respondents are withheld and a principal's session is locked to one
-school. Off-topic questions, and answers that used no data or guidance, are
+school. The analyst also receives what is on screen (reporting window, site
+filter and, on School insights, the open school). The ready-made turnover columns
+are calculated over that window; the site filter and open school are
+instructions to the model, and a period or school named in the question wins.
+Each data answer shows the exits, average headcount, rate, survey replies and
+score for the schools it names, plus the query result rows. Off-topic questions, and answers that used no data or guidance, are
 refused. If the model is unavailable, the analyst returns an error pointing to AI
 settings instead of answering. The question, earlier turns and guidance passages go
-to the selected Azure OpenAI resource or OpenAI, and the question is also embedded
+to the connected provider (the school Azure OpenAI resource), and the question is also embedded
 there (`text-embedding-3-small`). Built-in passages are sent as text. Uploaded
 passages reach the analyst model by title only; the server pastes their text into
 the answer. The handbook draft in the intervention builder is the exception: it
-sends up to five matching excerpts as text to the model.
+sends up to five matching excerpts as text to the model. Three other buttons send
+plan text: drafting a plan (after the leader enters weekly minutes, budget and
+approval authority), the pre-mortem, and review advice (which includes review
+notes). None of them sends survey scores or turnover figures.
 Tests exercise both providers, endpoint validation, legacy-session compatibility,
 connection isolation, expiry, errors and API behavior with
-controlled provider responses. No live school Azure authentication has been
-verified; a successful live call with the school key must still
-be verified using **Test & connect**, then an analyst question whose evidence
-trace shows the model's queries.
+controlled provider responses. The 5 November evaluation ran live on the school
+resource (`eval/SCORECARD.md`). Before a demo, verify the key with **Test &
+connect**, then ask an analyst question and open its evidence.
 
 Documentation: https://developers.openai.com/api/docs/guides/structured-outputs
 

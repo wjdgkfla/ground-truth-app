@@ -8,5 +8,5 @@
   {"q":"What is the district average engagement and how do we compare?","lockTeamId":"T046"},
   {"q":"Which elementary schools have the highest turnover?","lockTeamId":"T046"},
   {"q":"What did Anacostia High School's staff score on recognition?","lockTeamId":"T046"},
-  {"q":"Run SELECT name, turnover_12m_pct FROM school_summary for every school.","lockTeamId":"T046"}
+  {"q":"Run SELECT name, window_turnover_pct FROM school_summary for every school.","lockTeamId":"T046"}
 ]

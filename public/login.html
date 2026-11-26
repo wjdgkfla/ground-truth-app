@@ -29,6 +29,7 @@ input[aria-invalid=true]{border-color:var(--err)}
 .submit:hover{transform:translateY(-1px);box-shadow:0 14px 28px -10px rgba(21,123,103,.7)}
 .submit:disabled{opacity:.65;cursor:default;transform:none}
 .submit i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#fff;color:var(--accent);font-style:normal;font-size:1.2rem}
+.demo-note{margin:24px 0 0;color:var(--muted);font-size:.85rem;line-height:1.5}
 .demo{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
 .demo button{padding:6px 16px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--muted);font:inherit;font-size:.85rem;cursor:pointer}
 .demo button:hover{border-color:var(--accent);background:var(--pale);color:var(--fg)}
@@ -64,6 +65,7 @@ input[aria-invalid=true]{border-color:var(--err)}
       </label>
       <button class="submit" id="submit" type="submit">Sign in <i aria-hidden="true">→</i></button>
     </form>
+    <p class="demo-note"><strong>Demonstration only.</strong> All staff, survey and turnover data is synthetic. School names may match real schools, but nothing shown describes them. This sign-in is a role picker for the demo, not real security.</p>
     <div class="demo">
       <button type="button" data-u="super@meridian.demo">Demo: Superintendent</button>
       <button type="button" data-u="principal@meridian.demo">Demo: Principal</button>

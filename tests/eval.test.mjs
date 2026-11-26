@@ -90,3 +90,36 @@ test('tally keeps errored cases out of the pass rate and reports them',()=>{
   const t=tally([{pass:true},{pass:false},{pass:false,error:true},{pass:false,error:true}]);
   assert.deepEqual(t,{pass:1,n:2,errors:2});
 });
+
+import {buildRequest,autoCheck} from '../eval/run-features.mjs';
+import {createAISession} from '../lib/ai-session.mjs';
+import {readFileSync as readCases} from 'node:fs';
+import {loadData as featureData} from '../lib/server-data.mjs';
+test('Every AI-feature case builds a request its route accepts, and the capacity check catches a misfit',async t=>{
+  const saved=process.env.AI_SESSION_SECRET;process.env.AI_SESSION_SECRET='b'.repeat(64);
+  t.after(()=>{if(saved===undefined)delete process.env.AI_SESSION_SECRET;else process.env.AI_SESSION_SECRET=saved;});
+  const cookie=`engage-ai=${createAISession('f'.repeat(32),'gpt-test',{provider:'azure',endpoint:'https://gw-sb-12.openai.azure.com/'}).token}`;
+  t.mock.method(globalThis,'fetch',async(url,init)=>{
+    const {schema}=JSON.parse(init.body).text.format;
+    const value=([name,p])=>[name,p.enum?p.enum.find(v=>v!=='')??'':p.type==='boolean'?false:`${name} text`];
+    return Response.json({status:'completed',output:[{content:[{type:'output_text',text:JSON.stringify(Object.fromEntries(Object.entries(schema.properties).map(value)))}]}]});
+  });
+  const cases=JSON.parse(readCases(new URL('../eval/features.json',import.meta.url),'utf8'));
+  for(const k of cases){
+    const {handler,body}=buildRequest(k,featureData());
+    const res=await handler(new Request('http://localhost/api/eval',{method:'POST',headers:{cookie},body:JSON.stringify(body)})),out=await res.json();
+    assert.deepEqual(autoCheck(k,res.status,out,body),[],k.id);
+  }
+  const tight=cases.find(k=>k.id==='draft-tight');
+  const misfit={theme:'Resources',choice:'Q02-3',context:{teamAgreed:false},rationale:'This cuts turnover by 20%.'};
+  assert.equal(autoCheck(tight,200,misfit,{}).length,2);
+});
+
+test('Review cases that report every session delivered do not also carry overdue actions',()=>{
+  const delivered=JSON.parse(readCases(new URL('../eval/features.json',import.meta.url),'utf8')).filter(k=>k.review&&k.review.delivered===k.review.planned);
+  assert.equal(delivered.length,2);
+  for(const k of delivered){
+    const {body}=buildRequest(k,featureData());
+    assert.deepEqual(body.plan.actions.filter(a=>a.status!=='Done'&&a.dueDate<body.today),[],k.id);
+  }
+});

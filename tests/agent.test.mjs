@@ -189,8 +189,8 @@ test('Forecast, its chart and the answer all come from one model call',async()=>
 });
 
 test('A chart of a query result is drawn, and a bad column is sent back',async()=>{
-  const bar=[{result:0,type:'bar',title:'Schools',x:'name',series:[{column:'exits_12m',label:'Exits'}]}];
-  const q=[{purpose:'Top',sql:'SELECT name, exits_12m FROM school_summary ORDER BY exits_12m DESC LIMIT 3'}];
+  const bar=[{result:0,type:'bar',title:'Schools',x:'name',series:[{column:'window_exits',label:'Exits'}]}];
+  const q=[{purpose:'Top',sql:'SELECT name, window_exits FROM school_summary ORDER BY window_exits DESC LIMIT 3'}];
   const {result}=await run('Chart it',[answer({queries:q,charts:bar,template:'Top school: {{r0.0.name}}.'})]);
   assert.equal(result.charts.length,1);assert.equal(result.charts[0].rows.length,3);
   const {sent}=await run('Chart it',[answer({queries:q,charts:[{...bar[0],x:'nope'}],template:'{{r0.0.name}}'}),say('OUT_OF_SCOPE')]);
@@ -203,7 +203,7 @@ test('school_summary matches the dashboard for turnover, engagement, status and 
   const rows=q('SELECT * FROM school_summary');
   assert.equal(rows.length,109);
   const team=teamSummaries(data,{months:12}).find(t=>t.name==='Garrison Elementary School'),row=rows.find(r=>r.name==='Garrison Elementary School');
-  assert.ok(Math.abs(row.turnover_12m_pct-team.turnover*100)<.06);assert.equal(row.engagement,Math.round(team.engagement*100)/100);
+  assert.ok(Math.abs(row.window_turnover_pct-team.turnover*100)<.06);assert.equal(row.engagement,Math.round(team.engagement*100)/100);
   assert.equal(row.status,team.priority);assert.equal(row.focus_label,focusOf(team).label);
   assert.equal(q('SELECT status FROM school_summary ORDER BY rank_value DESC LIMIT 1')[0].status,'Priority');
   assert.deepEqual(q('SELECT name FROM school_summary','T036').map(r=>r.name),['Garrison Elementary School']);
@@ -218,7 +218,7 @@ test('Ready-made views match the dashboard and a principal sees only their schoo
   assert.deepEqual(y.map(r=>r.school_year),['2021-22','2022-23','2023-24','2024-25','2025-26']);
   assert.deepEqual([y[4].exits,y[4].turnover_pct,y[4].summer_pct,y[4].school_year_pct],[1749,20.4,18.2,1.8]);
   const d=q("SELECT * FROM group_summary WHERE scope='District'")[0];
-  assert.deepEqual([d.respondents,d.engagement,d.Q02,d.exits_12m,d.turnover_12m_pct,d.sites],[8592,3.56,3.55,teams.reduce((n,t)=>n+t.exits,0),20.4,109]);
+  assert.deepEqual([d.respondents,d.engagement,d.Q02,d.window_exits,d.window_turnover_pct,d.sites],[8592,3.56,3.55,teams.reduce((n,t)=>n+t.exits,0),20.4,109]);
   assert.equal(q("SELECT COUNT(*) AS n FROM group_summary WHERE level='group'")[0].n,7);
   assert.equal(q("SELECT COUNT(*) AS n FROM monthly_turnover WHERE scope='District'")[0].n,60);
   assert.equal(q("SELECT engagement FROM wave_trend WHERE scope='District' ORDER BY month DESC LIMIT 1")[0].engagement,3.56);
