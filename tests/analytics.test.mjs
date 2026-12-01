@@ -102,3 +102,20 @@ test('Impact story covers only plans with a review, in plain words',async()=>{
   const [s]=impactStory([{...base,reviews:[{date:'2026-11-01',delivered:1,planned:4,feedback:'Coverage fell through',barrier:'No cover',nextStep:'Adapt',nextDate:'2026-12-01'}]}]);
   assert.match(s.paragraphs.join(' '),/1 of 4 planned sessions.*1 of 2 actions/);assert.match(s.paragraphs.join(' '),/Coverage fell through/);assert.match(s.paragraphs.join(' '),/Decision: Adapt/);
 });
+
+test('Impact story grammar agrees with the counts',async()=>{
+  const {impactStory}=await import('../lib/exports.mjs');
+  const story=(delivered,planned,statuses)=>impactStory([{id:'P1',teamName:'Garrison',title:'Huddle',theme:'Resources',actions:statuses.map(status=>({status})),reviews:[{date:'2026-11-01',delivered,planned,feedback:'Ok',barrier:'None reported',nextStep:'Continue',nextDate:'2026-12-01'}]}])[0].paragraphs[1];
+  assert.match(story(1,1,['Done','Not started']),/1 of 1 planned session was delivered, and 1 of 2 actions is complete\./);
+  assert.match(story(3,4,['Done','Done']),/3 of 4 planned sessions were delivered, and 2 of 2 actions are complete\./);
+  assert.match(story(1,4,['Not started']),/1 of 4 planned sessions was delivered, and 0 of 1 action is complete\./);
+});
+
+test('Reports end typed text with one period and print negative money correctly',async()=>{
+  const {impactStory,briefHtml}=await import('../lib/exports.mjs');
+  const plan=(feedback,barrier)=>({id:'P1',teamName:'Garrison',title:'Huddle',theme:'Resources',actions:[{status:'Done'}],reviews:[{date:'2026-11-01',delivered:1,planned:2,feedback,barrier,nextStep:'Continue',nextDate:'2026-12-01'}]});
+  assert.match(impactStory([plan('Faster','Coverage.')])[0].paragraphs[2],/“Faster”\. The barrier named was: Coverage\.$/);
+  assert.match(impactStory([plan('It is faster.','Cover')])[0].paragraphs[2],/“It is faster\.” The barrier named was: Cover\.$/);
+  const html=briefHtml({scope:'X',metrics:{months:12,exits:1,averageHeadcount:3,respondents:12,reportingTeams:1,replacementCost:1},teams:[],plans:[],assumptions:{reductionPoints:1,costPerExit:1,programCost:1},scenarioResult:{avoided:1,gross:1,net:-226060}});
+  assert.match(html,/Net benefit: -\$226,060\./);assert.doesNotMatch(html,/\$-/);
+});

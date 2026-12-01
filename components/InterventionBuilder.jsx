@@ -45,12 +45,12 @@ export default function InterventionBuilder({documents=[],onUpload,data,teams,in
       <button className="button primary wide" type="submit">Compare actions <ArrowRight size={16}/></button>
     </form>:<form onSubmit={save}>
       {draft&&<div className="context-evidence"><strong>Drafted by the AI analyst from your conversation.</strong> Check it, edit anything, then confirm below.<br/>Concern: {context.concern}<br/>Goal: {context.goal}<br/><small>Only actions that fit the time, budget and authority you entered were considered. Use "Edit context" to change them.</small></div>}
-      <p><strong>{team.name} · {theme}</strong><br/>{context.minutes} minutes/week · ${context.budget} budget · {context.authority==='site'?'District sponsor approved':'Manager authority'}</p>
+      <p><strong>{team.name} · {theme}</strong><br/>{context.minutes} minutes/week · ${context.budget} budget · {context.authority==='site'?'District sponsor approved':'School leader authority'}</p>
       <p className="small muted">Fit uses three explicit requirements: time, budget and authority. Alignment comes from your agreed priority. Guidance supports the conversation and review process; these action designs are illustrative school-workforce playbooks, with no promised score increase.</p>
       <HandbookDraft key={documents.length} documents={documents} onUpload={onUpload} theme={theme} context={context} options={options} onChoose={setChoice}/>
       <div className="option-list">{options.map(option=><article key={option.id} className={`option-card ${choice===option.id?'chosen':''}`}>
         <label className="option-choice"><input type="radio" name="intervention" value={option.id} required disabled={!option.feasible} checked={choice===option.id} onChange={()=>setChoice(option.id)}/><strong>{option.title}</strong></label>
-        <p>{option.task}</p><div className="option-requirements"><span>{option.minutes} min/week</span><span>${option.budget}</span><span>{option.authority==='site'?'District sponsor':'Manager-owned'}</span></div>
+        <p>{option.task}</p><div className="option-requirements"><span>{option.minutes} min/week</span><span>${option.budget}</span><span>{option.authority==='site'?'District sponsor':'School leader'}</span></div>
         <p className={option.feasible?'fit-ready':'fit-blocked'}>{option.feasible?<><CheckCircle2 size={14}/> Within stated capacity and authority</>:option.reasons.join(' · ')}</p>
         <History data={data} team={team} option={option} lockTeamId={lockTeamId}/>
       </article>)}</div>

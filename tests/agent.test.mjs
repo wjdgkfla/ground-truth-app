@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
 import {loadData,loadDatabase,loadKnowledge} from '../lib/server-data.mjs';
 import {teamSummaries} from '../lib/analytics.mjs';
-import {validateSql,renderAnswer,literalNumbers,linearForecast,runAgent,instructions,OUT_OF_SCOPE_TEXT} from '../lib/agent.mjs';
+import {validateSql,renderAnswer,literalNumbers,linearForecast,runAgent,instructions,swappedComparisons,OUT_OF_SCOPE_TEXT} from '../lib/agent.mjs';
 
 const data=loadData(),db=loadDatabase(),documents=loadKnowledge();
 // Foundation first: the lowest item in the first level with an item below 3.6.
@@ -278,4 +278,24 @@ test('Action tasks have no final period, so a sentence can continue after one',(
   const rows=db.prepare(validateSql('SELECT task FROM action_library',{minRespondents:9,items:data.items,endMonth:data.organization.end_month})).all();
   assert.ok(rows.length>=36&&rows.every(r=>!/[.\s]$/.test(r.task)));
   assert.match(instructions(data),/often NOT the lowest score/);
+});
+
+test('The analyst gives every school the same status, focus and attention order as the dashboard',()=>{
+  for(const months of [3,6,12]){
+    const app=teamSummaries(data,{months}).sort((a,b)=>b.rankValue-a.rankValue||a.id.localeCompare(b.id));
+    const sql=db.prepare(validateSql('SELECT team_id,status,focus_label FROM school_summary ORDER BY rank_value DESC, team_id',{minRespondents:data.organization.minimum_respondents,items:data.items,endMonth:data.organization.end_month,months})).all();
+    const line=(id,status,focus)=>`${id} ${status} ${focus}`;
+    assert.deepEqual(sql.map(r=>line(r.team_id,r.status,r.focus_label)),app.map(t=>line(t.id,t.priority,t.focus?.label??null)),`${months} months`);
+  }
+});
+
+test('A comparison written with its words swapped is sent back, not shown',async()=>{
+  const sql=(low,other)=>`SELECT CASE WHEN s.engagement > d.engagement + 0.05 THEN 'higher than' WHEN s.engagement < d.engagement - 0.05 THEN '${low}' ELSE '${other}' END AS vs_district FROM school_summary s JOIN group_summary d ON d.scope='District' WHERE s.name LIKE '%Drew%'`;
+  const reply=(low,other,id)=>answer({queries:[{purpose:'compare',sql:sql(low,other)}],template:'Drew is {{r0.0.vs_district}} the district.'},id);
+  const {result,sent}=await run("What is Drew Elementary School's engagement?",[reply('about the same as','lower than'),reply('lower than','about the same as','c2')]);
+  assert.equal(sent.length,2);assert.equal(result.answer,'Drew is lower than the district.');
+  assert.deepEqual(swappedComparisons(sql('lower than','about the same as')),[]);
+  // The same shape written the other way round, with a plain number, and reversed order are checked too.
+  assert.equal(swappedComparisons("SELECT CASE WHEN a<b-1.0 THEN 'higher than' WHEN a>b+1.0 THEN 'lower than' ELSE 'about the same as' END").length,1);
+  assert.deepEqual(swappedComparisons("SELECT CASE WHEN a<b THEN 'below' WHEN a>b THEN 'above' ELSE 'the same as' END, CASE WHEN x<3.6 THEN 'Watch' ELSE 'Stable' END"),[]);
 });
