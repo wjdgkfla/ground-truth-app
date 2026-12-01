@@ -77,3 +77,20 @@ export function tally(cases){
   const ran=cases.filter(c=>!c.error);
   return {pass:ran.filter(c=>c.pass).length,n:ran.length,errors:cases.length-ran.length};
 }
+
+// What one answer showed the user. An answer counts only if it used data or guidance and passed the app's number check,
+// so refusals and "could not check" replies are left out. The check skips years, whole numbers up to 24 and numbers
+// the question itself used, so zero typed figures is not proof that every figure came from the data.
+export function evidenceRecord(result){
+  const sql=(result.results||[]).filter(r=>r.kind==='sql').map(r=>r.sql),sources=(result.sources||[]).map(s=>s.id);
+  const passed=result.check?.passed!==false;
+  return {answered:passed&&!!(sql.length||sources.length),sql,sources,numberCheckPassed:passed,figuresShown:passed?result.check?.literalNumbers||[]:[],
+    figureCaught:(result.steps||[]).some(s=>(s.problems||[]).some(p=>p.startsWith('Numbers typed without placeholders')))};
+}
+
+export function evidenceSummary(cases){
+  const all=cases.map(c=>c.evidence).filter(Boolean),shown=all.filter(e=>e.answered),n=(list,f)=>list.filter(f).length;
+  return {answered:shown.length,showedSql:n(shown,e=>e.sql.length),showedSource:n(shown,e=>e.sources.length),
+    showedEither:n(shown,e=>e.sql.length||e.sources.length),shownWithTypedFigure:n(shown,e=>e.figuresShown.length),
+    typedFigureCaught:n(all,e=>e.figureCaught),failedNumberCheck:n(all,e=>!e.numberCheckPassed)};
+}

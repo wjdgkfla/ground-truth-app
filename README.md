@@ -56,7 +56,7 @@ change browser-saved plans.
   employee feedback, barriers and the next review date. Overdue work is visible;
   a champion support request downloads as a draft for the manager to review.
   Nothing is sent automatically. See [persistence and import behavior](#architecture-and-persistence).
-- Plans can be exported/imported as JSON. Pending action and implementation review dates export to ICS.
+- Plans download as a PDF and can be imported from a plan JSON file (the app has no JSON export button). Pending action and implementation review dates export to ICS.
 - A retention calculator uses editable assumptions and reports gross/net
   benefit, break-even reduction and a sensitivity chart.
 - A standalone leadership brief and action plans download as PDF files.
@@ -107,7 +107,7 @@ API requests consume the connected account's allowance.
 
 Azure requests go to `<validated-resource-root>openai/responses?api-version=2025-03-01-preview`
 with an `api-key` header and the exact deployment name as `model`, matching the
-course's `AzureOpenAI` Responses client. Azure uses `max_output_tokens: 1600`
+course's `AzureOpenAI` Responses client. The **Test & connect** request uses `max_output_tokens: 1600` on Azure
 and sends `reasoning: {effort: 'minimal'}` only for the `gpt-5-mini` deployment;
 other deployment names receive no reasoning setting. Direct OpenAI keeps
 `https://api.openai.com/v1/responses`, Bearer authentication, a 250-token output
@@ -132,7 +132,9 @@ direct-OpenAI sessions.
 The health endpoint's `ai-enabled` flag only indicates a usable project key is present;
 it does not test OpenAI or describe a browser's personal connection.
 
-With a connected key, the AI analyst runs in one model call. The model reads the
+With a connected key, the AI analyst usually runs in one model call (up to three
+if a query or the number check fails; each allows 12,000 output tokens, with low
+reasoning effort on gpt-5 models). The model reads the
 question, up to six earlier turns and the five closest guidance passages, then
 writes read-only SQL over ready-made views, optional charts and an answer template
 with placeholders. The server runs the SQL and fills in the values, so the model
@@ -225,7 +227,7 @@ retain their full text. If saved data cannot be parsed or validated, browser
 saving pauses and the original stored data stays untouched; export session
 plans before leaving.
 
-Export/import enables sharing. Imports merge with the latest session state;
+The PDF export is for sharing; JSON import reads a plan file. Imports merge with the latest session state;
 imported plans replace matching IDs and leave other plans intact. Rejected
 imports leave the current plans intact. The browser supports up to 200 plans,
 each with up to 200 reviews; imported JSON files must be no larger than 2 MB.
@@ -252,8 +254,9 @@ Forty-five reference passages are copied unaltered from the four numbered Gallup
 PDFs supplied with the assignment, with document title and page (those handouts
 state they may be copied for individual use and may not be altered, so they are
 quoted, never rewritten; `scripts/check-gallup-verbatim.mjs` verifies this
-against the PDF text). Fifteen earlier passages are team-written summaries and
-demo policies, labelled as such by their source. The PDFs themselves are not
+against the PDF text). The other fifteen passages are team-written: 9 summaries of
+those handouts, labelled "Team summary" with the handout and page they
+summarize, and 6 demo policies. The PDFs themselves are not
 included. The full case brief and rubric guided feature scope;
 the narrower consulting exercise informed the engagement-to-outcome workflow.
 Paraphrased judge Q&A informed concern assessment, option comparison, decision

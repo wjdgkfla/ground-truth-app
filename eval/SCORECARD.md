@@ -1,7 +1,7 @@
 # Evaluation scorecard
 
 Generated from the committed files in [`results/`](results/) on 2026-11-05. Every measured figure below comes from one of them; nothing is typed in by hand except the commentary (the token estimate is computed from the library, not measured).
-Model: gpt-5.4 on the school's Azure resource. Data: synthetic. Retrieval library: 60 passages (45 quoted from the four Gallup handouts, 15 team-written).
+Model: gpt-5.4 on the school's Azure resource. Data: synthetic. Retrieval library: 60 passages (45 quoted from the four Gallup handouts, 15 team-written: 9 handout summaries and 6 demo policies).
 
 > **Updated 26 November.** The analyst section just below is for the current build. Everything after it dates from 5 November: the retrieval comparison, and the analyst comparison between retrieval modes, which was run on the older analyst and not repeated.
 
@@ -12,6 +12,12 @@ Model: gpt-5.4 on the school's Azure resource. Data: synthetic. Retrieval librar
 | Before the fix | 9/10 | 3/5 | 5/5 | 0/10 | 2.5 s | [0907](results/analyst-hybrid-2026-11-26-0907.json) |
 | After the fix, run A | 10/10 | 5/5 | 5/5 | 0/10 | 2.4 s | [0928](results/analyst-hybrid-2026-11-26-0928.json) |
 | After the fix, run B | 10/10 | 5/5 | 5/5 | 0/10 | 2.4 s | [0932](results/analyst-hybrid-2026-11-26-0932.json) |
+| 29 November (adds evidence columns) | 10/10 | 5/5 | 5/5 | 0/10 | 1.9 s | [2354](results/analyst-hybrid-2026-11-29-2354.json) |
+| 30 November (current guidance labels) | 10/10 | 5/5 | 5/5 | 0/10 | 2.4 s | [11-30](results/analyst-hybrid-2026-11-30-2356.json) |
+
+- **29 November evidence:** all 10 data answers showed their SQL and all 5 guidance answers their source; the run caught no typed figures.
+- **30 November change, rerun once:** the 9 team-written handout summaries are now labelled "Team summary" (they had been labelled Gallup guidance), and the analyst is told not to call them Gallup's. The model sees these labels; only the 30 November row was run with the new ones. Retrieval vectors use titles and text only and did not change.
+- **Gallup credit, fixed after these runs:** in runs 0928, 0932 and 2356, the answer to "What does Gallup guidance say about recognition?" credited Gallup while quoting the team's Demo Manager Playbook. The pass rule checks which passage was cited, not who the answer credits, so it passed. When nothing quoted is word-for-word Gallup, the app now sends back an answer that mentions Gallup in its own words, and withholds it if it still does. A unit test covers this. The saved runs above were made without this check.
 
 - **The fix:** the model sometimes sent a good guidance answer as plain text instead of through the answer tool, and the app showed the off-topic refusal. Such an answer is now accepted only if it quotes a passage offered for that question and passes the same figure and placeholder checks.
 - **Repeat checks (terminal output, no result file):** after the fix, the two guidance questions that had failed each passed 10 of 10. Before it, five tries each on the then-current code passed 4 and 5, and on the last committed code 2 and 4. The refusal therefore predates the 26 November changes. These samples are too small to compare rates, and they do not show that it can never recur.

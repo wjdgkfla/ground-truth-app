@@ -15,3 +15,11 @@ test('The library keeps the original 15 passages and adds 45 verbatim Gallup pas
   }
   assert.match(docs.find(d=>d.id==='gal-sott-q04').text,/recognition or praise/i);
 });
+
+test('Only word-for-word passages are labelled Gallup guidance; team summaries say so in kind and source',()=>{
+  const docs=loadKnowledge();
+  for(const d of docs)assert.equal(d.kind==='Gallup guidance',d.id.startsWith('gal-'),d.id);
+  const summaries=docs.filter(d=>d.id.startsWith('g-'));
+  assert.equal(summaries.length,9);
+  for(const d of summaries){assert.equal(d.kind,'Team summary',d.id);assert.match(d.source,/^Team summary of /,d.id);}
+});

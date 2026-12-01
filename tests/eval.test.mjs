@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {retrievalMetrics,checkAnalyst,checkIsolation,methodMismatch,retrievalReady,redact,selectCases,isRateLimit,backoffMs,tally} from '../eval/metrics.mjs';
+import {retrievalMetrics,checkAnalyst,checkIsolation,methodMismatch,retrievalReady,redact,selectCases,isRateLimit,backoffMs,tally,evidenceRecord,evidenceSummary} from '../eval/metrics.mjs';
 import {loadDatabase} from '../lib/server-data.mjs';
 
 test('retrievalMetrics counts hits at 1, 3 and 5 and mean reciprocal rank',async()=>{
@@ -122,4 +122,16 @@ test('Review cases that report every session delivered do not also carry overdue
     const {body}=buildRequest(k,featureData());
     assert.deepEqual(body.plan.actions.filter(a=>a.status!=='Done'&&a.dueDate<body.today),[],k.id);
   }
+});
+
+test('evidenceRecord and evidenceSummary count shown SQL, sources and typed figures',()=>{
+  const data=evidenceRecord({results:[{kind:'sql',sql:'SELECT 1'},{kind:'forecast'}],sources:[],check:{passed:true,literalNumbers:[]},steps:[]});
+  assert.deepEqual(data,{answered:true,sql:['SELECT 1'],sources:[],numberCheckPassed:true,figuresShown:[],figureCaught:false});
+  const guidance=evidenceRecord({results:[],sources:[{id:'g-review'}],check:{passed:true,literalNumbers:[]},steps:[{tool:'verifier',problems:['Numbers typed without placeholders: 87. Replace them with placeholders.']}]});
+  assert.equal(guidance.figureCaught,true);
+  const refusal=evidenceRecord({answer:'no',check:{passed:true,literalNumbers:[]},steps:[],results:[],sources:[]});
+  const gaveUp=evidenceRecord({results:[],sources:[],check:{passed:false,literalNumbers:['87']},steps:[]});
+  assert.equal(refusal.answered,false);assert.equal(gaveUp.answered,false);
+  assert.deepEqual(evidenceSummary([data,guidance,refusal,gaveUp].map(evidence=>({evidence}))),
+    {answered:2,showedSql:1,showedSource:1,showedEither:2,shownWithTypedFigure:0,typedFigureCaught:1,failedNumberCheck:1});
 });

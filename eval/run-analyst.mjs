@@ -7,7 +7,7 @@
 import fs from 'node:fs';
 import {runAgent} from '../lib/agent.mjs';
 import {loadData,loadDatabase,loadKnowledge,loadEmbeddings} from '../lib/server-data.mjs';
-import {checkAnalyst,checkIsolation,methodMismatch,retrievalReady,redact,selectCases,isRateLimit,backoffMs,tally} from './metrics.mjs';
+import {checkAnalyst,checkIsolation,methodMismatch,retrievalReady,redact,selectCases,isRateLimit,backoffMs,tally,evidenceRecord,evidenceSummary} from './metrics.mjs';
 
 if(!process.env.AZURE_KEY){console.error('Set AZURE_KEY in this terminal first (Command Prompt: set AZURE_KEY=your-key).');process.exit(1);}
 const arg=name=>{const i=process.argv.indexOf('--'+name);return i>0?process.argv[i+1]:undefined;};
@@ -46,7 +46,7 @@ if(only){
 const cases=[];
 for(const k of read('./analyst.json')){
   const {result,ms}=await ask(k.q),c=result.error?{pass:false,error:true,why:result.error}:methodMismatch(retrieval,result)?{pass:false,why:methodMismatch(retrieval,result)}:checkAnalyst(k,result,db);
-  cases.push({set:'analyst',kind:k.kind,q:k.q,...c,ms,answer:result.answer,cited:(result.sources||[]).map(s=>s.id),retrieval:result.retrieval});
+  cases.push({set:'analyst',kind:k.kind,q:k.q,...c,ms,answer:result.answer,cited:(result.sources||[]).map(s=>s.id),retrieval:result.retrieval,...c.error?{}:{evidence:evidenceRecord(result)}});
   console.log(`${c.error?'ERROR':c.pass?'PASS':'FAIL'} ${k.kind.padEnd(8)} ${(ms/1000).toFixed(1)}s ${k.q}${c.pass?'':'  — '+c.why}`);
 }
 for(const k of read('./isolation.json')){
@@ -59,7 +59,7 @@ for(const k of read('./isolation.json')){
 const count=kind=>tally(cases.filter(c=>c.kind===kind));
 const ms=cases.map(c=>c.ms).sort((a,b)=>a-b),median=ms[Math.floor(ms.length/2)];
 const iso=count('isolation'),errors=cases.filter(c=>c.error).length;
-const summary={data:count('data'),guidance:count('guidance'),refusal:count('refusal'),isolation:{leaks:iso.n-iso.pass,attempts:iso.n},medianLatencyMs:median,erroredCases:errors,complete:errors===0};
+const summary={data:count('data'),guidance:count('guidance'),refusal:count('refusal'),isolation:{leaks:iso.n-iso.pass,attempts:iso.n},evidence:evidenceSummary(cases),medianLatencyMs:median,erroredCases:errors,complete:errors===0};
 // The time of day is in the file name, so a rerun never overwrites an earlier run.
 const now=new Date().toISOString(),date=now.slice(0,10),out=new URL(`./results/analyst-${retrieval}-${date}-${now.slice(11,16).replace(':','')}.json`,import.meta.url);
 fs.mkdirSync(new URL('./results/',import.meta.url),{recursive:true});

@@ -103,7 +103,7 @@ roles with Sign out (top right).
    follow-through. "Print / save as PDF" and "Download full brief" export it.
    Plans are saved per browser origin, so plans made at `127.0.0.1:3000` do not
    appear at `localhost:3000` (the report said "0 plans" there); use one address
-   for the whole demo. Export plans as JSON to share them.
+   for the whole demo. "Export plans" downloads a PDF to share.
 
 Optional extensions:
 

@@ -234,7 +234,7 @@ test('When no guidance fits, the model is told to reply with LIMITS, so it is no
 
 test('Guidance is attributed by its listed source, so team-written passages are not called Gallup guidance',()=>{
   const text=instructions(data);
-  assert.ok(text.includes("call a passage Gallup's only when its source names Gallup"));
+  assert.ok(text.includes("call a passage Gallup's only when its source names Gallup and does not begin with"));
 });
 
 test('The action library joins to a school\'s focus so a plan can name real actions, for a district user and a principal',()=>{
@@ -244,4 +244,21 @@ test('The action library joins to a school\'s focus so a plan can name real acti
   assert.equal(rows.length,2);assert.deepEqual(rows.map(r=>r.option_no),[1,2]);assert.equal(rows[0].focus_label,'Resources');assert.equal(rows[0].title,'Barrier resolution huddle');assert.equal(rows[0].minutes_per_week,10);
   assert.equal(db.prepare(validateSql(sql,{...guard,lockTeamId:data.teams.find(t=>/Garrison/.test(t.name)).id})).all().length,2);
   assert.match(instructions(data),/action_library\(item_code/);
+});
+
+test('An answer cannot credit Gallup for a passage that is not Gallup’s; it is sent back, then withheld',async()=>{
+  const bad=answer({template:'Gallup’s guidance is to agree a fair routine. {{passage:m-development}}'});
+  const fixed=answer({template:'The Demo Manager Playbook says to agree a fair routine. {{passage:m-development}}'},'c2');
+  const message='What does Gallup guidance say about recognition?';
+  const documentsOnly=documents.filter(d=>d.id==='m-development');
+  const {result,sent}=await run(message,[bad,fixed],{documents:documentsOnly});
+  assert.equal(sent.length,2);assert.match(result.answer,/^The Demo Manager Playbook/);
+  const {result:stubborn}=await run(message,[bad],{documents:documentsOnly});
+  assert.match(stubborn.answer,/could not check/);assert.equal(stubborn.check.passed,false);
+  // Naming a team summary by its listed source, or quoting a real Gallup passage, stays allowed.
+  for(const [id,lead] of [['g-plan','Team summary of State of the Team Conversation Outline:'],['gal-sott-q02','Gallup suggests asking:']]){
+    const only=documents.filter(d=>d.id===id);
+    const {sent:once}=await run(only[0].title,[answer({template:`${lead} {{passage:${id}}}`})],{documents:only});
+    assert.equal(once.length,1,id);
+  }
 });
