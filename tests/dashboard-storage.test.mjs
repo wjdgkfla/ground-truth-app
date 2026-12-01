@@ -123,7 +123,7 @@ test('Delayed and overlapping imports retain intervening edits, reviews and new 
   assert.deepEqual(saved.map(p=>p.id),['imported-plan','other-import','new-plan','original-plan']);
   assert.deepEqual(saved.find(p=>p.id==='original-plan'),updated);
   assert.deepEqual(saved.find(p=>p.id==='new-plan'),created);
-  assert.match(text(view.render()),/1 plans imported/);
+  assert.match(text(view.render()),/1 plan imported\./);
 });
 
 test('Overlapping imports enforce the latest 200-plan limit without losing edits',async t=>{
