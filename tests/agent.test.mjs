@@ -234,7 +234,7 @@ test('When no guidance fits, the model is told to reply with LIMITS, so it is no
 
 test('Guidance is attributed by its listed source, so team-written passages are not called Gallup guidance',()=>{
   const text=instructions(data);
-  assert.ok(text.includes("call a passage Gallup's only when its source names Gallup and does not begin with"));
+  assert.ok(text.includes('never write the word Gallup in your own words'));
 });
 
 test('The action library joins to a school\'s focus so a plan can name real actions, for a district user and a principal',()=>{
@@ -255,10 +255,27 @@ test('An answer cannot credit Gallup for a passage that is not Gallup’s; it is
   assert.equal(sent.length,2);assert.match(result.answer,/^The Demo Manager Playbook/);
   const {result:stubborn}=await run(message,[bad],{documents:documentsOnly});
   assert.match(stubborn.answer,/could not check/);assert.equal(stubborn.check.passed,false);
-  // Naming a team summary by its listed source, or quoting a real Gallup passage, stays allowed.
-  for(const [id,lead] of [['g-plan','Team summary of State of the Team Conversation Outline:'],['gal-sott-q02','Gallup suggests asking:']]){
-    const only=documents.filter(d=>d.id===id);
-    const {sent:once}=await run(only[0].title,[answer({template:`${lead} {{passage:${id}}}`})],{documents:only});
-    assert.equal(once.length,1,id);
-  }
+  // A source's exact name stays allowed.
+  const only=documents.filter(d=>d.id==='g-plan');
+  const {sent:once}=await run(only[0].title,[answer({template:'Team summary of State of the Team Conversation Outline: {{passage:g-plan}}'})],{documents:only});
+  assert.equal(once.length,1);
+});
+
+test('Quoting a real Gallup passage does not let the model’s own advice be credited to Gallup',async()=>{
+  const only=documents.filter(d=>d.id==='gal-sott-q04');
+  const {result,sent}=await run(only[0].title,[answer({template:'Gallup’s guidance is to agree a routine. {{passage:gal-sott-q04}}'}),answer({template:'Agree a routine with staff. {{passage:gal-sott-q04}}'},'c2')],{documents:only});
+  assert.equal(sent.length,2);assert.match(result.answer,/^Agree a routine/);
+});
+
+test('A guidance answer sent as plain text that fails a check gets a rewrite, not the off-topic refusal',async()=>{
+  const only=documents.filter(d=>d.id==='m-development');
+  const {result,sent}=await run('How should we handle recognition?',[say('Gallup says agree a routine. {{passage:m-development}}'),say('Agree a routine with staff. {{passage:m-development}}')],{documents:only});
+  assert.equal(sent.length,2);assert.equal(result.outOfScope,undefined);assert.match(result.answer,/^Agree a routine/);
+  assert.match(sent[1].input.at(-1).content,/Gallup/);
+});
+
+test('Action tasks have no final period, so a sentence can continue after one',()=>{
+  const rows=db.prepare(validateSql('SELECT task FROM action_library',{minRespondents:9,items:data.items,endMonth:data.organization.end_month})).all();
+  assert.ok(rows.length>=36&&rows.every(r=>!/[.\s]$/.test(r.task)));
+  assert.match(instructions(data),/often NOT the lowest score/);
 });
