@@ -5,7 +5,7 @@ Model: gpt-5.4 on the school's Azure resource. Data: synthetic. Retrieval librar
 
 > **Updated 26 November.** The analyst section just below is for the current build. Everything after it dates from 5 November: the retrieval comparison, and the analyst comparison between retrieval modes, which was run on the older analyst and not repeated.
 
-## Current analyst results (26 November, meaning retrieval, gpt-5.4)
+## Current analyst results (meaning retrieval, gpt-5.4)
 
 | Run | Data | Guidance | Refusals | Isolation leaks | Median time | File |
 |---|---|---|---|---|---|---|
@@ -14,10 +14,11 @@ Model: gpt-5.4 on the school's Azure resource. Data: synthetic. Retrieval librar
 | After the fix, run B | 10/10 | 5/5 | 5/5 | 0/10 | 2.4 s | [0932](results/analyst-hybrid-2026-11-26-0932.json) |
 | 29 November (adds evidence columns) | 10/10 | 5/5 | 5/5 | 0/10 | 1.9 s | [2354](results/analyst-hybrid-2026-11-29-2354.json) |
 | 30 November (current guidance labels) | 10/10 | 5/5 | 5/5 | 0/10 | 2.4 s | [11-30](results/analyst-hybrid-2026-11-30-2356.json) |
+| 1 December (build `12b744e`) | 10/10 | 5/5 | 5/5 | 0/10 | 2.6 s | [0758](results/analyst-hybrid-2026-12-01-0758.json) |
 
 - **29 November evidence:** all 10 data answers showed their SQL and all 5 guidance answers their source; the run caught no typed figures.
 - **30 November change, rerun once:** the 9 team-written handout summaries are now labelled "Team summary" (they had been labelled Gallup guidance), and the analyst is told not to call them Gallup's. The model sees these labels; only the 30 November row was run with the new ones. Retrieval vectors use titles and text only and did not change.
-- **Gallup credit, fixed after these runs:** in runs 0928, 0932 and 2356, the answer to "What does Gallup guidance say about recognition?" credited Gallup while quoting the team's Demo Manager Playbook. The pass rule checks which passage was cited, not who the answer credits, so it passed. Live tries on 30 November also showed team wording credited to Gallup beside a real Gallup quote. Now, whenever an answer quotes a passage, the app sends it back if its own words mention Gallup (a quoted source's exact name is allowed), and withholds it if they still do. This does not check that the advice matches the quote. A plain-text answer that fails a check now gets a rewrite instead of the off-topic refusal. Unit tests cover both. The prompt also now separates the recommended focus from the lowest score. The saved runs above were made before these changes.
+- **Gallup credit, fixed after these runs:** in runs 0928, 0932 and 2356, the answer to "What does Gallup guidance say about recognition?" credited Gallup while quoting the team's Demo Manager Playbook. The pass rule checks which passage was cited, not who the answer credits, so it passed. Live tries on 30 November also showed team wording credited to Gallup beside a real Gallup quote. Now, whenever an answer quotes a passage, the app sends it back if its own words mention Gallup (a quoted source's exact name is allowed), and withholds it if they still do. This does not check that the advice matches the quote. A plain-text answer that fails a check now gets a rewrite instead of the off-topic refusal. Unit tests cover both. The prompt also now separates the recommended focus from the lowest score. Only the 1 December row was run with these changes: its 10 data answers showed their SQL, its 5 guidance answers their source, and none of its quoted answers mentioned Gallup in the model's own words (checked by hand from the file; the pass rule does not check this). One run, 30 cases written by the builder.
 
 - **The fix:** the model sometimes sent a good guidance answer as plain text instead of through the answer tool, and the app showed the off-topic refusal. Such an answer is now accepted only if it quotes a passage offered for that question and passes the same figure and placeholder checks.
 - **Repeat checks (terminal output, no result file):** after the fix, the two guidance questions that had failed each passed 10 of 10. Before it, five tries each on the then-current code passed 4 and 5, and on the last committed code 2 and 4. The refusal therefore predates the 26 November changes. These samples are too small to compare rates, and they do not show that it can never recur.
