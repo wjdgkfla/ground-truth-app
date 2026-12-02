@@ -59,7 +59,7 @@ change browser-saved plans.
 - Plans download as a PDF and can be imported from a plan JSON file (the app has no JSON export button). Pending action and implementation review dates export to ICS.
 - A retention calculator uses editable assumptions and reports gross/net
   benefit, break-even reduction and a sensitivity chart.
-- A standalone leadership brief and action plans download as PDF files.
+- The Board Report saves to PDF from its print window and Retention Planning prints its own page; the leadership brief and action plans download as PDF files.
 - A reference library accepts searchable PDF and DOCX files up to 10 MB and text/Markdown files up to 50 KB for session-only
   retrieval. Uploaded files have no precomputed vectors, so the browser selects up to five excerpts from them by word overlap, for handbook drafts and as extra analyst passages; the built-in guidance library is searched by meaning (see Architecture and persistence). In the intervention builder, a connected model can propose a feasible action and quote a selected excerpt. The model proposes an action only when a passage explicitly permits it (for example "School leaders may trial a supply checklist without district approval"); a cost or time limit in the passage is checked against the action ("under $350" rules out a $350 action); otherwise the builder says the passages do not establish permission. The principal reviews the source passage before choosing the action.
 - The full dataset downloads as CSV tables and SQLite in one ZIP package.

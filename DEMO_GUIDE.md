@@ -98,9 +98,9 @@ roles with Sign out (top right).
    and "Break even at a 1.12 percentage-point reduction". Change the
    assumptions and watch the sensitivity chart. These are scenarios, not
    promises, and the 35% of salary replacement cost is a demo convention.
-7. **Hand off something useful.** Open Board Report: it shows the district
-   summary, the five priority schools, turnover by school year and plans and
-   follow-through. "Print / save as PDF" and "Download full brief" export it.
+7. **Hand off something useful.** Open Board Report: it shows the area of
+   focus, survey ratings by level, turnover by school year, action plan counts
+   and projected retention savings. "Download full brief" opens the print window; choose "Save as PDF" for the two-page report.
    Plans are saved per browser origin, so plans made at `127.0.0.1:3000` do not
    appear at `localhost:3000` (the report said "0 plans" there); use one address
    for the whole demo. "Export plans" downloads a PDF to share.
