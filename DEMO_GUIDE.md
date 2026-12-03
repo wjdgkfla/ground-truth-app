@@ -30,7 +30,7 @@ roles with Sign out (top right).
 
 1. **Frame the decision (Superintendent).** On District Overview, explain that
    a leader has to choose where to help first. Show the 12-month window,
-   turnover and estimated replacement cost, then use "Where to focus first"
+   turnover and estimated replacement cost, then use "Where to Start"
    (schools ranked by turnover, adjusted for engagement). Garrison is **first**
    (36.1% turnover, Resources). The district shows 20.4% voluntary turnover and
    about $38.8M estimated replacement cost; 36 of the 109 teams are marked
@@ -103,7 +103,7 @@ roles with Sign out (top right).
    and projected retention savings. "Download full brief" opens the print window; choose "Save as PDF" for the two-page report.
    Plans are saved per browser origin, so plans made at `127.0.0.1:3000` do not
    appear at `localhost:3000` (the report said "0 plans" there); use one address
-   for the whole demo. "Export plans" downloads a PDF to share.
+   for the whole demo. "Download plans" downloads a PDF to share.
 
 Optional extensions:
 
