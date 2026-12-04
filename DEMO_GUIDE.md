@@ -4,6 +4,7 @@
 > - **Setup:** AI settings pre-fills the school resource with `gpt-5.4`. Direct OpenAI is off. Leave `ALLOW_DIRECT_OPENAI` unset. After connecting, check the provider and model shown there and under each answer.
 > - **Draft this plan for me** now asks for weekly minutes, budget and approval authority before the AI picks. For Garrison enter 30, 350, School or team leader.
 > - **Each data answer** shows who made what, the on-screen window, and exits, average headcount, rate, survey replies and score. Open "database rows" for the result tables; SQL is underneath.
+> - **UI changes since 26 November** (headline banner on the District and School Overview pages, plainer wording, even Retention Planning boxes, matching download buttons) came from suggestions by **Meredith**.
 > - **Keep the window on Trailing 12 months.** "Last quarter" is June to August, when departures bunch; Garrison annualizes to 133.3%. If asked, explain exactly that.
 > - **Say the boundary out loud:** the data is synthetic, school names may match real schools, and the role switch is not a sign-in.
 >
