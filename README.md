@@ -288,3 +288,10 @@ on pushes to `main` and pull requests.
 Environment variables belong in Vercel or ignored local `.env` files. Commit
 only `.env.example`. Vercel credentials and checkout-local project identity in
 `.vercel/` are excluded from Git.
+
+## Acknowledgments
+
+- **Meredith** — UI suggestions behind the December 2026 interface update (after
+  26 November): the headline banner on the District and School Overview pages,
+  plainer subtitles and ranked-table wording, the next-conversation card, evenly
+  split Retention Planning boxes, and matching download buttons.
