@@ -25,7 +25,7 @@ test('Demo data names schools and site groups and is explicitly synthetic',()=>{
 test('District totals match the survey and turnover CSVs',()=>{
   const data=loadData(),all=teamSummaries(data,{months:12});
   assert.equal(all.reduce((n,t)=>n+t.respondents,0),8592);
-  assert.equal(all.reduce((n,t)=>n+t.exits,0),1749);
+  assert.equal(all.reduce((n,t)=>n+t.exits,0),1315);
 });
 
 test('Analyst resolves site group names to matching synthetic data scope',()=>{

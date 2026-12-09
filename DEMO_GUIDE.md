@@ -33,8 +33,8 @@ roles with Sign out (top right).
    a leader has to choose where to help first. Show the 12-month window,
    turnover and estimated replacement cost, then use "Where to Start"
    (schools ranked by turnover, adjusted for engagement). Garrison is **first**
-   (36.1% turnover, Resources). The district shows 20.4% voluntary turnover and
-   about $38.8M estimated replacement cost; 36 of the 109 teams are marked
+   (36.1% turnover, Resources). The district shows 15.3% voluntary turnover and
+   about $29.3M estimated replacement cost; 18 of the 109 teams are marked
    Priority. Change the site group or time window to show the numbers recalculate.
 2. **Investigate rather than assume.** Open School insights, a table of every
    team (filter All / Priority / Watch / Stable), and click Garrison. Show
