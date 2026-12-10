@@ -120,7 +120,7 @@ export default function BoardReport({data,siteId,scope,plans}){
         <div>{[1,2,3].map(p=><div className="rpt-row" key={p}><div><strong>Retention rises {p} {p===1?'point':'points'}</strong><span>to {(100-turnover+p).toFixed(1)}%</span></div><div className="rpt-bar"><i style={{width:`${p*31.7}%`}}/></div><b>about {money(perPoint*p)}</b></div>)}</div>
       </div>
       <div className="rpt-box rpt-math">
-        <p>1. {turnover.toFixed(1)}% of {n(Math.round(o.averageHeadcount))} staff is about {n(o.exits<100?o.exits:Math.round(o.exits/10)*10)} departures a year.</p>
+        <p>1. {turnover.toFixed(1)}% of {n(Math.round(o.averageHeadcount))} staff is {n(o.exits)} departures a year.</p>
         <p>2. {costText} ÷ {n(o.exits)} departures is about ${n(Math.round(per/100)*100)} to replace each person who leaves, or 35% of an average salary near ${n(Math.round(per/.35/1000)*1000)}. Spread across all staff, that is about ${n(Math.round(cost/o.averageHeadcount/100)*100)} per person each year.</p>
         <p>3. Each point of retention gained keeps about {kept} staff, and {kept} × ${n(Math.round(per/100)*100)} is about {money(perPoint)} a year.</p>
         <p className="rpt-price">Ground Truth’s proposed price is $6 per staff member a year ($3 above 10,000 staff, $5,000 minimum), about ${n(fee)} for the whole district. The price is our assumption. How much plans could reduce turnover is not yet known.</p>
