@@ -1,4 +1,4 @@
-# Ground Truth — Columbia District School Workforce
+# Ground Truth — District School Workforce
 
 A capstone demo that connects workforce analysis to a manager's next action.
 The primary workflow is review a team → investigate evidence → agree
