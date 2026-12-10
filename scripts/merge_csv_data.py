@@ -147,7 +147,7 @@ for i, h in enumerate(old['interventions']):
 employees = [{'employee_id': p['Employee_ID'], 'team_id': tid[p['School_Name']], 'role': p['Job_Title'], 'department': p['Department'],
               'tenure': p['Tenure'], 'hire_date': None, 'exit_date': None, 'exit_type': None, 'exit_reason': None, 'annual_salary': None, 'fte': None} for p in staff]
 
-dataset = {'organization': {'name': 'District School Workforce', 'description': 'Synthetic district school workforce demonstration',
+dataset = {'organization': {'name': 'Columbia District School Workforce', 'description': 'Synthetic Columbia district school workforce demonstration',
            'disclaimer': 'Demonstration only: synthetic data; not official district statistics.', 'as_of': '2026-08-31',
            'planning_date': '2026-10-31', 'start_month': FIRST_MONTH, 'end_month': LAST_MONTH,
            'minimum_respondents': 9, 'replacement_cost_salary_fraction': 0.35, 'record_counts': {'employment_history': len(employees), 'survey_responses': len(responses)}},
