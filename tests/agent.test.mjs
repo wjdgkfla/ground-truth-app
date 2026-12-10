@@ -216,9 +216,9 @@ test('Ready-made views match the dashboard and a principal sees only their schoo
   const teams=teamSummaries(data,{months:12});
   const y=q("SELECT * FROM year_summary WHERE scope='District' ORDER BY school_year");
   assert.deepEqual(y.map(r=>r.school_year),['2021-22','2022-23','2023-24','2024-25','2025-26']);
-  assert.deepEqual([y[4].exits,y[4].turnover_pct,y[4].summer_pct,y[4].school_year_pct],[1315,15.3,13.7,1.2]);
+  assert.deepEqual([y[4].exits,y[4].turnover_pct,y[4].summer_pct,y[4].school_year_pct],[1332,15.5,14,1.2]);
   const d=q("SELECT * FROM group_summary WHERE scope='District'")[0];
-  assert.deepEqual([d.respondents,d.engagement,d.Q02,d.window_exits,d.window_turnover_pct,d.sites],[8592,3.56,3.55,teams.reduce((n,t)=>n+t.exits,0),15.3,109]);
+  assert.deepEqual([d.respondents,d.engagement,d.Q02,d.window_exits,d.window_turnover_pct,d.sites],[8592,3.56,3.55,teams.reduce((n,t)=>n+t.exits,0),15.5,109]);
   assert.equal(q("SELECT COUNT(*) AS n FROM group_summary WHERE level='group'")[0].n,7);
   assert.equal(q("SELECT COUNT(*) AS n FROM monthly_turnover WHERE scope='District'")[0].n,60);
   assert.equal(q("SELECT engagement FROM wave_trend WHERE scope='District' ORDER BY month DESC LIMIT 1")[0].engagement,3.56);

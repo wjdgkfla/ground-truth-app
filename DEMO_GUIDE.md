@@ -33,8 +33,8 @@ roles with Sign out (top right).
    a leader has to choose where to help first. Show the 12-month window,
    turnover and estimated replacement cost, then use "Where to Start"
    (schools ranked by turnover, adjusted for engagement). Garrison is **first**
-   (36.1% turnover, Resources). The district shows 15.3% voluntary turnover and
-   about $29.3M estimated replacement cost; 18 of the 109 teams are marked
+   (36.1% turnover, Resources). The district shows 15.5% voluntary turnover and
+   about $29.5M estimated replacement cost; 18 of the 109 teams are marked
    Priority. Change the site group or time window to show the numbers recalculate.
 2. **Investigate rather than assume.** Open School insights, a table of every
    team (filter All / Priority / Watch / Stable), and click Garrison. Show
@@ -92,8 +92,8 @@ roles with Sign out (top right).
    dates downloads `T036-action-dates.ics`; and the plan and its counts are still
    there after a reload. There are no seeded plans; this one is yours.
 6. **Evaluate the business case (Superintendent).** In Retention Planning,
-   set Scope to Garrison. Cost per departure fills in at $24,769 and the
-   program budget defaults to $250,000 for the whole district, so set it to
+   set Scope to Garrison. Cost per departure fills in at $24,769; the
+   reduction and program budget start at zero for you to choose, so set the budget to
    $10,000. At a 3 percentage-point assumed reduction the page shows about
    1.1 departures avoided, $27k gross benefit, **$16,751 estimated net benefit**
    and "Break even at a 1.12 percentage-point reduction". Change the

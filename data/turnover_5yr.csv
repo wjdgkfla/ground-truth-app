@@ -548,7 +548,7 @@ Ballou High School,school,Administrative Operations,Administrative Officer,Opera
 Ballou High School,school,Administrative Operations,Administrative Officer,Operations & administration,2024-25,school_year,2024-09-01,2025-05-31,2,1,0,49000,17150
 Ballou High School,school,Administrative Operations,Administrative Officer,Operations & administration,2024-25,summer,2025-06-01,2025-08-31,2,0,0,49000,0
 Ballou High School,school,Administrative Operations,Administrative Officer,Operations & administration,2025-26,school_year,2025-09-01,2026-05-31,2,0,0,49000,0
-Ballou High School,school,Administrative Operations,Administrative Officer,Operations & administration,2025-26,summer,2026-06-01,2026-08-31,2,0,0,49000,0
+Ballou High School,school,Administrative Operations,Administrative Officer,Operations & administration,2025-26,summer,2026-06-01,2026-08-31,2,1,0,49000,17150
 Ballou High School,school,Administrative Operations,Attendance Counselor,Student support,2021-22,school_year,2021-09-01,2022-05-31,1,0,0,76000,0
 Ballou High School,school,Administrative Operations,Attendance Counselor,Student support,2021-22,summer,2022-06-01,2022-08-31,1,1,0,76000,26600
 Ballou High School,school,Administrative Operations,Attendance Counselor,Student support,2022-23,school_year,2022-09-01,2023-05-31,1,0,0,76000,0
@@ -1028,7 +1028,7 @@ Barnard Elementary School,school,Food Services Nutrition,Food Service Worker,Ope
 Barnard Elementary School,school,Food Services Nutrition,Food Service Worker,Operations & administration,2024-25,school_year,2024-09-01,2025-05-31,3,0,0,38000,0
 Barnard Elementary School,school,Food Services Nutrition,Food Service Worker,Operations & administration,2024-25,summer,2025-06-01,2025-08-31,3,0,0,38000,0
 Barnard Elementary School,school,Food Services Nutrition,Food Service Worker,Operations & administration,2025-26,school_year,2025-09-01,2026-05-31,3,0,0,38000,0
-Barnard Elementary School,school,Food Services Nutrition,Food Service Worker,Operations & administration,2025-26,summer,2026-06-01,2026-08-31,3,0,0,38000,0
+Barnard Elementary School,school,Food Services Nutrition,Food Service Worker,Operations & administration,2025-26,summer,2026-06-01,2026-08-31,3,1,0,38000,13300
 Barnard Elementary School,school,Instructional Staff,3-5 Teacher,Teachers,2021-22,school_year,2021-09-01,2022-05-31,19,1,1,79000,27650
 Barnard Elementary School,school,Instructional Staff,3-5 Teacher,Teachers,2021-22,summer,2022-06-01,2022-08-31,19,3,0,79000,82950
 Barnard Elementary School,school,Instructional Staff,3-5 Teacher,Teachers,2022-23,school_year,2022-09-01,2023-05-31,19,0,1,79000,0
@@ -1728,7 +1728,7 @@ Browne Education Campus,school,Administrative Operations,Administrative Officer,
 Browne Education Campus,school,Administrative Operations,Administrative Officer,Operations & administration,2024-25,school_year,2024-09-01,2025-05-31,3,0,0,49000,0
 Browne Education Campus,school,Administrative Operations,Administrative Officer,Operations & administration,2024-25,summer,2025-06-01,2025-08-31,3,0,0,49000,0
 Browne Education Campus,school,Administrative Operations,Administrative Officer,Operations & administration,2025-26,school_year,2025-09-01,2026-05-31,3,0,0,49000,0
-Browne Education Campus,school,Administrative Operations,Administrative Officer,Operations & administration,2025-26,summer,2026-06-01,2026-08-31,3,0,0,49000,0
+Browne Education Campus,school,Administrative Operations,Administrative Officer,Operations & administration,2025-26,summer,2026-06-01,2026-08-31,3,1,0,49000,17150
 Browne Education Campus,school,Custodial Facilities,Building Engineer,Operations & administration,2021-22,school_year,2021-09-01,2022-05-31,1,0,0,52000,0
 Browne Education Campus,school,Custodial Facilities,Building Engineer,Operations & administration,2021-22,summer,2022-06-01,2022-08-31,1,0,0,52000,0
 Browne Education Campus,school,Custodial Facilities,Building Engineer,Operations & administration,2022-23,school_year,2022-09-01,2023-05-31,1,0,0,52000,0
@@ -2538,7 +2538,7 @@ Cardozo Education Campus,school,Food Services Nutrition,Food Service Worker,Oper
 Cardozo Education Campus,school,Food Services Nutrition,Food Service Worker,Operations & administration,2024-25,school_year,2024-09-01,2025-05-31,3,0,0,38000,0
 Cardozo Education Campus,school,Food Services Nutrition,Food Service Worker,Operations & administration,2024-25,summer,2025-06-01,2025-08-31,3,0,0,38000,0
 Cardozo Education Campus,school,Food Services Nutrition,Food Service Worker,Operations & administration,2025-26,school_year,2025-09-01,2026-05-31,3,0,0,38000,0
-Cardozo Education Campus,school,Food Services Nutrition,Food Service Worker,Operations & administration,2025-26,summer,2026-06-01,2026-08-31,3,0,0,38000,0
+Cardozo Education Campus,school,Food Services Nutrition,Food Service Worker,Operations & administration,2025-26,summer,2026-06-01,2026-08-31,3,1,0,38000,13300
 Cardozo Education Campus,school,Instructional Staff,Electives Teacher,Teachers,2021-22,school_year,2021-09-01,2022-05-31,9,0,0,81000,0
 Cardozo Education Campus,school,Instructional Staff,Electives Teacher,Teachers,2021-22,summer,2022-06-01,2022-08-31,9,0,0,81000,0
 Cardozo Education Campus,school,Instructional Staff,Electives Teacher,Teachers,2022-23,school_year,2022-09-01,2023-05-31,9,0,0,81000,0
@@ -2728,7 +2728,7 @@ Centrally Dispatched School Support,district_unit,Centrally Dispatched School Su
 Centrally Dispatched School Support,district_unit,Centrally Dispatched School Support,Occupational Therapist,Student support,2022-23,annual,2022-09-01,2023-08-31,138,18,2,76000,478800
 Centrally Dispatched School Support,district_unit,Centrally Dispatched School Support,Occupational Therapist,Student support,2023-24,annual,2023-09-01,2024-08-31,138,28,4,76000,744800
 Centrally Dispatched School Support,district_unit,Centrally Dispatched School Support,Occupational Therapist,Student support,2024-25,annual,2024-09-01,2025-08-31,138,28,1,76000,744800
-Centrally Dispatched School Support,district_unit,Centrally Dispatched School Support,Occupational Therapist,Student support,2025-26,annual,2025-09-01,2026-08-31,138,20,2,76000,532000
+Centrally Dispatched School Support,district_unit,Centrally Dispatched School Support,Occupational Therapist,Student support,2025-26,annual,2025-09-01,2026-08-31,138,21,2,76000,558600
 Centrally Dispatched School Support,district_unit,Centrally Dispatched School Support,Physical Therapist,Student support,2021-22,annual,2021-09-01,2022-08-31,80,16,1,76000,425600
 Centrally Dispatched School Support,district_unit,Centrally Dispatched School Support,Physical Therapist,Student support,2022-23,annual,2022-09-01,2023-08-31,80,14,2,76000,372400
 Centrally Dispatched School Support,district_unit,Centrally Dispatched School Support,Physical Therapist,Student support,2023-24,annual,2023-09-01,2024-08-31,80,7,0,76000,186200
@@ -3078,7 +3078,7 @@ Coolidge High School,school,Food Services Nutrition,Food Service Worker,Operatio
 Coolidge High School,school,Food Services Nutrition,Food Service Worker,Operations & administration,2024-25,school_year,2024-09-01,2025-05-31,3,1,0,38000,13300
 Coolidge High School,school,Food Services Nutrition,Food Service Worker,Operations & administration,2024-25,summer,2025-06-01,2025-08-31,3,1,0,38000,13300
 Coolidge High School,school,Food Services Nutrition,Food Service Worker,Operations & administration,2025-26,school_year,2025-09-01,2026-05-31,3,0,0,38000,0
-Coolidge High School,school,Food Services Nutrition,Food Service Worker,Operations & administration,2025-26,summer,2026-06-01,2026-08-31,3,1,0,38000,13300
+Coolidge High School,school,Food Services Nutrition,Food Service Worker,Operations & administration,2025-26,summer,2026-06-01,2026-08-31,3,2,0,38000,26600
 Coolidge High School,school,Instructional Staff,Electives Teacher,Teachers,2021-22,school_year,2021-09-01,2022-05-31,7,0,0,81000,0
 Coolidge High School,school,Instructional Staff,Electives Teacher,Teachers,2021-22,summer,2022-06-01,2022-08-31,7,1,0,81000,28350
 Coolidge High School,school,Instructional Staff,Electives Teacher,Teachers,2022-23,school_year,2022-09-01,2023-05-31,7,0,0,81000,0
@@ -5888,7 +5888,7 @@ John Hayden Johnson Middle School,school,Food Services Nutrition,Food Service Ma
 John Hayden Johnson Middle School,school,Food Services Nutrition,Food Service Manager,Operations & administration,2024-25,school_year,2024-09-01,2025-05-31,2,0,0,38000,0
 John Hayden Johnson Middle School,school,Food Services Nutrition,Food Service Manager,Operations & administration,2024-25,summer,2025-06-01,2025-08-31,2,0,0,38000,0
 John Hayden Johnson Middle School,school,Food Services Nutrition,Food Service Manager,Operations & administration,2025-26,school_year,2025-09-01,2026-05-31,2,0,0,38000,0
-John Hayden Johnson Middle School,school,Food Services Nutrition,Food Service Manager,Operations & administration,2025-26,summer,2026-06-01,2026-08-31,2,0,0,38000,0
+John Hayden Johnson Middle School,school,Food Services Nutrition,Food Service Manager,Operations & administration,2025-26,summer,2026-06-01,2026-08-31,2,1,0,38000,13300
 John Hayden Johnson Middle School,school,Food Services Nutrition,Food Service Worker,Operations & administration,2021-22,school_year,2021-09-01,2022-05-31,2,0,0,38000,0
 John Hayden Johnson Middle School,school,Food Services Nutrition,Food Service Worker,Operations & administration,2021-22,summer,2022-06-01,2022-08-31,2,1,0,38000,13300
 John Hayden Johnson Middle School,school,Food Services Nutrition,Food Service Worker,Operations & administration,2022-23,school_year,2022-09-01,2023-05-31,2,0,0,38000,0
@@ -6638,7 +6638,7 @@ LaSalle-Backus Elementary School,school,Food Services Nutrition,Food Service Man
 LaSalle-Backus Elementary School,school,Food Services Nutrition,Food Service Manager,Operations & administration,2024-25,school_year,2024-09-01,2025-05-31,1,0,0,38000,0
 LaSalle-Backus Elementary School,school,Food Services Nutrition,Food Service Manager,Operations & administration,2024-25,summer,2025-06-01,2025-08-31,1,0,0,38000,0
 LaSalle-Backus Elementary School,school,Food Services Nutrition,Food Service Manager,Operations & administration,2025-26,school_year,2025-09-01,2026-05-31,1,0,0,38000,0
-LaSalle-Backus Elementary School,school,Food Services Nutrition,Food Service Manager,Operations & administration,2025-26,summer,2026-06-01,2026-08-31,1,0,0,38000,0
+LaSalle-Backus Elementary School,school,Food Services Nutrition,Food Service Manager,Operations & administration,2025-26,summer,2026-06-01,2026-08-31,1,1,0,38000,13300
 LaSalle-Backus Elementary School,school,Food Services Nutrition,Food Service Worker,Operations & administration,2021-22,school_year,2021-09-01,2022-05-31,2,0,0,38000,0
 LaSalle-Backus Elementary School,school,Food Services Nutrition,Food Service Worker,Operations & administration,2021-22,summer,2022-06-01,2022-08-31,2,0,0,38000,0
 LaSalle-Backus Elementary School,school,Food Services Nutrition,Food Service Worker,Operations & administration,2022-23,school_year,2022-09-01,2023-05-31,2,0,0,38000,0
@@ -7868,7 +7868,7 @@ Maury Elementary School,school,Food Services Nutrition,Food Service Manager,Oper
 Maury Elementary School,school,Food Services Nutrition,Food Service Manager,Operations & administration,2024-25,school_year,2024-09-01,2025-05-31,3,0,0,38000,0
 Maury Elementary School,school,Food Services Nutrition,Food Service Manager,Operations & administration,2024-25,summer,2025-06-01,2025-08-31,3,1,0,38000,13300
 Maury Elementary School,school,Food Services Nutrition,Food Service Manager,Operations & administration,2025-26,school_year,2025-09-01,2026-05-31,3,0,0,38000,0
-Maury Elementary School,school,Food Services Nutrition,Food Service Manager,Operations & administration,2025-26,summer,2026-06-01,2026-08-31,3,0,0,38000,0
+Maury Elementary School,school,Food Services Nutrition,Food Service Manager,Operations & administration,2025-26,summer,2026-06-01,2026-08-31,3,1,0,38000,13300
 Maury Elementary School,school,Instructional Staff,3-5 Teacher,Teachers,2021-22,school_year,2021-09-01,2022-05-31,15,0,0,79000,0
 Maury Elementary School,school,Instructional Staff,3-5 Teacher,Teachers,2021-22,summer,2022-06-01,2022-08-31,15,0,0,79000,0
 Maury Elementary School,school,Instructional Staff,3-5 Teacher,Teachers,2022-23,school_year,2022-09-01,2023-05-31,15,0,0,79000,0
@@ -8918,7 +8918,7 @@ Oyster-Adams Bilingual School,school,Administrative Operations,Administrative Of
 Oyster-Adams Bilingual School,school,Administrative Operations,Administrative Officer,Operations & administration,2024-25,school_year,2024-09-01,2025-05-31,1,0,0,49000,0
 Oyster-Adams Bilingual School,school,Administrative Operations,Administrative Officer,Operations & administration,2024-25,summer,2025-06-01,2025-08-31,1,0,0,49000,0
 Oyster-Adams Bilingual School,school,Administrative Operations,Administrative Officer,Operations & administration,2025-26,school_year,2025-09-01,2026-05-31,1,0,0,49000,0
-Oyster-Adams Bilingual School,school,Administrative Operations,Administrative Officer,Operations & administration,2025-26,summer,2026-06-01,2026-08-31,1,0,0,49000,0
+Oyster-Adams Bilingual School,school,Administrative Operations,Administrative Officer,Operations & administration,2025-26,summer,2026-06-01,2026-08-31,1,1,0,49000,17150
 Oyster-Adams Bilingual School,school,Administrative Operations,Attendance Counselor,Student support,2021-22,school_year,2021-09-01,2022-05-31,2,0,0,76000,0
 Oyster-Adams Bilingual School,school,Administrative Operations,Attendance Counselor,Student support,2021-22,summer,2022-06-01,2022-08-31,2,0,0,76000,0
 Oyster-Adams Bilingual School,school,Administrative Operations,Attendance Counselor,Student support,2022-23,school_year,2022-09-01,2023-05-31,2,0,0,76000,0
@@ -9068,7 +9068,7 @@ Patterson Elementary School,school,Administrative Operations,Administrative Offi
 Patterson Elementary School,school,Administrative Operations,Administrative Officer,Operations & administration,2024-25,school_year,2024-09-01,2025-05-31,1,0,0,49000,0
 Patterson Elementary School,school,Administrative Operations,Administrative Officer,Operations & administration,2024-25,summer,2025-06-01,2025-08-31,1,1,0,49000,17150
 Patterson Elementary School,school,Administrative Operations,Administrative Officer,Operations & administration,2025-26,school_year,2025-09-01,2026-05-31,1,0,0,49000,0
-Patterson Elementary School,school,Administrative Operations,Administrative Officer,Operations & administration,2025-26,summer,2026-06-01,2026-08-31,1,0,0,49000,0
+Patterson Elementary School,school,Administrative Operations,Administrative Officer,Operations & administration,2025-26,summer,2026-06-01,2026-08-31,1,1,0,49000,17150
 Patterson Elementary School,school,Administrative Operations,Data Manager,Operations & administration,2021-22,school_year,2021-09-01,2022-05-31,2,0,0,49000,0
 Patterson Elementary School,school,Administrative Operations,Data Manager,Operations & administration,2021-22,summer,2022-06-01,2022-08-31,2,0,0,49000,0
 Patterson Elementary School,school,Administrative Operations,Data Manager,Operations & administration,2022-23,school_year,2022-09-01,2023-05-31,2,0,0,49000,0
@@ -9388,7 +9388,7 @@ Peabody Elementary School,school,Student Support Wellness,Social Worker,Student 
 "Phelps Architecture, Construction & Engineering HS",school,Administrative Operations,Administrative Officer,Operations & administration,2024-25,school_year,2024-09-01,2025-05-31,2,0,1,49000,0
 "Phelps Architecture, Construction & Engineering HS",school,Administrative Operations,Administrative Officer,Operations & administration,2024-25,summer,2025-06-01,2025-08-31,2,0,0,49000,0
 "Phelps Architecture, Construction & Engineering HS",school,Administrative Operations,Administrative Officer,Operations & administration,2025-26,school_year,2025-09-01,2026-05-31,2,0,0,49000,0
-"Phelps Architecture, Construction & Engineering HS",school,Administrative Operations,Administrative Officer,Operations & administration,2025-26,summer,2026-06-01,2026-08-31,2,0,0,49000,0
+"Phelps Architecture, Construction & Engineering HS",school,Administrative Operations,Administrative Officer,Operations & administration,2025-26,summer,2026-06-01,2026-08-31,2,1,0,49000,17150
 "Phelps Architecture, Construction & Engineering HS",school,Administrative Operations,Attendance Counselor,Student support,2021-22,school_year,2021-09-01,2022-05-31,1,0,0,76000,0
 "Phelps Architecture, Construction & Engineering HS",school,Administrative Operations,Attendance Counselor,Student support,2021-22,summer,2022-06-01,2022-08-31,1,0,0,76000,0
 "Phelps Architecture, Construction & Engineering HS",school,Administrative Operations,Attendance Counselor,Student support,2022-23,school_year,2022-09-01,2023-05-31,1,0,0,76000,0
@@ -9648,7 +9648,7 @@ Plummer Elementary School,school,Student Support Wellness,Social Worker,Student 
 "Pooled, Roving & Auxiliary Operations",district_unit,"Pooled, Roving & Auxiliary Operations",Aftercare Worker,Operations & administration,2022-23,annual,2022-09-01,2023-08-31,129,17,1,39000,232050
 "Pooled, Roving & Auxiliary Operations",district_unit,"Pooled, Roving & Auxiliary Operations",Aftercare Worker,Operations & administration,2023-24,annual,2023-09-01,2024-08-31,129,20,1,39000,273000
 "Pooled, Roving & Auxiliary Operations",district_unit,"Pooled, Roving & Auxiliary Operations",Aftercare Worker,Operations & administration,2024-25,annual,2024-09-01,2025-08-31,129,28,2,39000,382200
-"Pooled, Roving & Auxiliary Operations",district_unit,"Pooled, Roving & Auxiliary Operations",Aftercare Worker,Operations & administration,2025-26,annual,2025-09-01,2026-08-31,129,17,0,39000,232050
+"Pooled, Roving & Auxiliary Operations",district_unit,"Pooled, Roving & Auxiliary Operations",Aftercare Worker,Operations & administration,2025-26,annual,2025-09-01,2026-08-31,129,18,0,39000,245700
 "Pooled, Roving & Auxiliary Operations",district_unit,"Pooled, Roving & Auxiliary Operations",Facilities Technician,Operations & administration,2021-22,annual,2021-09-01,2022-08-31,90,5,1,52000,91000
 "Pooled, Roving & Auxiliary Operations",district_unit,"Pooled, Roving & Auxiliary Operations",Facilities Technician,Operations & administration,2022-23,annual,2022-09-01,2023-08-31,90,4,0,52000,72800
 "Pooled, Roving & Auxiliary Operations",district_unit,"Pooled, Roving & Auxiliary Operations",Facilities Technician,Operations & administration,2023-24,annual,2023-09-01,2024-08-31,90,6,1,52000,109200
@@ -9698,7 +9698,7 @@ Powell Elementary School,school,Administrative Operations,Data Manager,Operation
 Powell Elementary School,school,Administrative Operations,Data Manager,Operations & administration,2024-25,school_year,2024-09-01,2025-05-31,2,0,0,49000,0
 Powell Elementary School,school,Administrative Operations,Data Manager,Operations & administration,2024-25,summer,2025-06-01,2025-08-31,2,0,0,49000,0
 Powell Elementary School,school,Administrative Operations,Data Manager,Operations & administration,2025-26,school_year,2025-09-01,2026-05-31,2,0,0,49000,0
-Powell Elementary School,school,Administrative Operations,Data Manager,Operations & administration,2025-26,summer,2026-06-01,2026-08-31,2,0,0,49000,0
+Powell Elementary School,school,Administrative Operations,Data Manager,Operations & administration,2025-26,summer,2026-06-01,2026-08-31,2,1,0,49000,17150
 Powell Elementary School,school,Administrative Operations,Registrar,Operations & administration,2021-22,school_year,2021-09-01,2022-05-31,1,0,0,49000,0
 Powell Elementary School,school,Administrative Operations,Registrar,Operations & administration,2021-22,summer,2022-06-01,2022-08-31,1,0,0,49000,0
 Powell Elementary School,school,Administrative Operations,Registrar,Operations & administration,2022-23,school_year,2022-09-01,2023-05-31,1,0,0,49000,0
@@ -12198,7 +12198,7 @@ Truesdell Elementary School,school,Administrative Operations,Data Manager,Operat
 Truesdell Elementary School,school,Administrative Operations,Data Manager,Operations & administration,2024-25,school_year,2024-09-01,2025-05-31,1,0,0,49000,0
 Truesdell Elementary School,school,Administrative Operations,Data Manager,Operations & administration,2024-25,summer,2025-06-01,2025-08-31,1,0,0,49000,0
 Truesdell Elementary School,school,Administrative Operations,Data Manager,Operations & administration,2025-26,school_year,2025-09-01,2026-05-31,1,0,0,49000,0
-Truesdell Elementary School,school,Administrative Operations,Data Manager,Operations & administration,2025-26,summer,2026-06-01,2026-08-31,1,0,0,49000,0
+Truesdell Elementary School,school,Administrative Operations,Data Manager,Operations & administration,2025-26,summer,2026-06-01,2026-08-31,1,1,0,49000,17150
 Truesdell Elementary School,school,Administrative Operations,Registrar,Operations & administration,2021-22,school_year,2021-09-01,2022-05-31,1,0,0,49000,0
 Truesdell Elementary School,school,Administrative Operations,Registrar,Operations & administration,2021-22,summer,2022-06-01,2022-08-31,1,1,0,49000,17150
 Truesdell Elementary School,school,Administrative Operations,Registrar,Operations & administration,2022-23,school_year,2022-09-01,2023-05-31,1,0,0,49000,0
@@ -12708,7 +12708,7 @@ Van Ness Elementary School,school,Food Services Nutrition,Food Service Worker,Op
 Van Ness Elementary School,school,Food Services Nutrition,Food Service Worker,Operations & administration,2024-25,school_year,2024-09-01,2025-05-31,2,0,0,38000,0
 Van Ness Elementary School,school,Food Services Nutrition,Food Service Worker,Operations & administration,2024-25,summer,2025-06-01,2025-08-31,2,1,0,38000,13300
 Van Ness Elementary School,school,Food Services Nutrition,Food Service Worker,Operations & administration,2025-26,school_year,2025-09-01,2026-05-31,2,0,0,38000,0
-Van Ness Elementary School,school,Food Services Nutrition,Food Service Worker,Operations & administration,2025-26,summer,2026-06-01,2026-08-31,2,0,0,38000,0
+Van Ness Elementary School,school,Food Services Nutrition,Food Service Worker,Operations & administration,2025-26,summer,2026-06-01,2026-08-31,2,1,0,38000,13300
 Van Ness Elementary School,school,Instructional Staff,3-5 Teacher,Teachers,2021-22,school_year,2021-09-01,2022-05-31,14,0,1,79000,0
 Van Ness Elementary School,school,Instructional Staff,3-5 Teacher,Teachers,2021-22,summer,2022-06-01,2022-08-31,14,4,0,79000,110600
 Van Ness Elementary School,school,Instructional Staff,3-5 Teacher,Teachers,2022-23,school_year,2022-09-01,2023-05-31,14,0,0,79000,0
@@ -13158,7 +13158,7 @@ Whittier Elementary School,school,Food Services Nutrition,Food Service Worker,Op
 Whittier Elementary School,school,Food Services Nutrition,Food Service Worker,Operations & administration,2024-25,school_year,2024-09-01,2025-05-31,2,0,0,38000,0
 Whittier Elementary School,school,Food Services Nutrition,Food Service Worker,Operations & administration,2024-25,summer,2025-06-01,2025-08-31,2,0,0,38000,0
 Whittier Elementary School,school,Food Services Nutrition,Food Service Worker,Operations & administration,2025-26,school_year,2025-09-01,2026-05-31,2,0,0,38000,0
-Whittier Elementary School,school,Food Services Nutrition,Food Service Worker,Operations & administration,2025-26,summer,2026-06-01,2026-08-31,2,0,0,38000,0
+Whittier Elementary School,school,Food Services Nutrition,Food Service Worker,Operations & administration,2025-26,summer,2026-06-01,2026-08-31,2,1,0,38000,13300
 Whittier Elementary School,school,Instructional Staff,3-5 Teacher,Teachers,2021-22,school_year,2021-09-01,2022-05-31,12,0,0,79000,0
 Whittier Elementary School,school,Instructional Staff,3-5 Teacher,Teachers,2021-22,summer,2022-06-01,2022-08-31,12,3,0,79000,82950
 Whittier Elementary School,school,Instructional Staff,3-5 Teacher,Teachers,2022-23,school_year,2022-09-01,2023-05-31,12,0,0,79000,0

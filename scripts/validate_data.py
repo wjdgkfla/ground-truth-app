@@ -96,7 +96,7 @@ for (team_id, start, end), (vol, invol, cost) in expected.items():
 total_exits = sum(int(r['voluntary_exits']) for r in turnover)
 assert sum(r['voluntary_exits'] for r in d['monthly']) == total_exits
 latest_year = [r for r in turnover if r['school_year'] == '2025-26']
-assert sum(int(r['voluntary_exits']) for r in latest_year) == 1315
+assert sum(int(r['voluntary_exits']) for r in latest_year) == 1332
 
 # Implementation histories point at real schools and at survey waves that exist and are reportable.
 history = d['interventions']

@@ -75,7 +75,7 @@ function RoleDashboard({data,knowledge,role,principalId,schools,onChooseSchool})
   const [analystOpen,setAnalystOpen]=useState(false),[question,setQuestion]=useState(''),[messages,setMessages]=useState([]),[busy,setBusy]=useState(false);
   const [evidence,setEvidence]=useState(null),prevView=useRef(null);
   const [documentModal,setDocumentModal]=useState(null),[uploadedDocs,setUploadedDocs]=useState([]),[showEvidence,setShowEvidence]=useState({});
-  const [scenarioTeamId,setScenarioTeamId]=useState(''),[reductionPoints,setReductionPoints]=useState(3),[programCost,setProgramCost]=useState(250000),[costOverride,setCostOverride]=useState(null);
+  const [scenarioTeamId,setScenarioTeamId]=useState(''),[reductionPoints,setReductionPoints]=useState(0),[programCost,setProgramCost]=useState(0),[costOverride,setCostOverride]=useState(null);
   const inputRef=useRef(null), scrollRef=useRef(null), importRef=useRef(null), documentRef=useRef(null);
   const filters=useMemo(()=>principal?{siteId:'',teamId:principalId,months}:{siteId,months},[siteId,months,principal,principalId]);
   const yearTurnover=useMemo(()=>schoolYearTurnover(data,principal?{teamId:principalId}:{siteId}),[data,siteId,principal,principalId]);

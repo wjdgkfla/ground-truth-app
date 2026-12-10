@@ -11,7 +11,7 @@
 <style>
 /* Tokens and fonts taken from the live app (globals.css). Light only, like the app. */
 :root{
-  --bg:#f5f6f2; --surface:#ffffff; --fg:#233e38; --muted:#65776c; --line:#e4e9e2;
+  --bg:#f5f6f2; --surface:#ffffff; --fg:#233e38; --muted:#5f7166; --line:#e4e9e2;
   --accent:#157b67; --accent-ink:#ffffff; --pale:#ecf4ed; --ink:#18332f; --ink-fg:#ffffff; --gold:#b98a50;
   --glow:rgba(24,121,100,.14); --shadow:0 1px 2px rgba(24,51,47,.06),0 12px 32px -12px rgba(24,51,47,.22);
   --gauge-bg:#f9fcfa; 
@@ -23,7 +23,6 @@ body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 var(--body);min
   background-image:radial-gradient(900px 500px at 85% -5%,var(--glow),transparent 70%),radial-gradient(700px 420px at -10% 40%,var(--glow),transparent 70%);background-attachment:fixed}
 h1,h2,h3{font-family:var(--display);font-weight:800;text-wrap:balance;margin:0;line-height:1.08;letter-spacing:-.025em}
 p{margin:0}
-.eyebrow{font:700 .72rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
 [hidden]{display:none!important}
 .pad{padding-inline:max(20px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));max-width:1160px;margin-inline:auto;width:100%}
@@ -46,8 +45,8 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:16px;paddi
 .hero h1{font-size:clamp(2.8rem,6.6vw,5.4rem);margin:16px 0 24px}
 .hero h1 em{font-style:normal;color:var(--accent)}
 .hero p.lead{max-width:46ch;color:var(--muted);font-size:1.075rem;margin-bottom:32px}
-.cta{display:inline-flex;align-items:center;gap:20px;min-height:58px;padding:0 9px 0 30px;border-radius:999px;border:0;background:var(--accent);color:var(--accent-ink);font:700 1.05rem var(--display);cursor:pointer;box-shadow:0 10px 24px -10px var(--accent);transition:transform .2s,box-shadow .2s}
-.cta:hover{transform:translateY(-2px);box-shadow:0 14px 28px -10px var(--accent)}
+.cta{display:inline-flex;align-items:center;gap:20px;min-height:58px;padding:0 9px 0 30px;border-radius:999px;border:0;background:var(--accent);color:var(--accent-ink);font:700 1.05rem var(--display);cursor:pointer;box-shadow:0 10px 24px -10px rgba(24,51,47,.5);transition:transform .2s,box-shadow .2s}
+.cta:hover{transform:translateY(-2px);box-shadow:0 14px 28px -10px rgba(24,51,47,.55)}
 .cta span{width:40px;height:40px;border-radius:50%;background:var(--accent-ink);color:var(--accent);display:grid;place-items:center;font:600 1rem var(--body);transition:transform .2s}
 .cta:hover span{transform:translateX(3px)}
 
@@ -115,21 +114,21 @@ sup a{font:700 .65rem var(--mono);color:var(--accent);text-decoration:none}
 .tile{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;display:grid;gap:8px;align-content:start}
 .tile h3{font-size:1.05rem;letter-spacing:-.01em}
 .tile p{font-size:.92rem;color:var(--muted)}
-.tile .tag{justify-self:start;font:700 .68rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent);background:var(--pale);border-radius:999px;padding:2px 10px}
+.tile .tag{justify-self:start;font:700 .72rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent);background:var(--pale);border-radius:999px;padding:2px 10px}
 .tile dl{margin:0;display:grid;gap:6px;font-size:.9rem}
-.tile dt{font:700 .68rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.tile dt{font:700 .72rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .tile dd{margin:0 0 4px}
 
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0;border-block:1px solid var(--line)}
-.stat{padding:20px 20px 20px 0;display:grid;gap:4px;align-content:start}
-.stat+.stat{padding-left:20px;border-left:1px solid var(--line)}
+.stat{padding:20px;display:grid;gap:4px;align-content:start}
+.stat+.stat{border-left:1px solid var(--line)}
 .stat strong{font:800 clamp(1.8rem,3.5vw,2.4rem)/1.1 var(--display);color:var(--accent);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .stat strong.gold{color:var(--gold)}
 .stat span{font:700 .7rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 
 .chart{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,28px);display:grid;gap:16px}
 .chart h3{font-size:1.05rem;letter-spacing:-.01em}
-.bars{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(8px,2vw,24px);align-items:end;height:220px;padding:0;margin:0;list-style:none;border-bottom:1px solid var(--line)}
+.bars{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(8px,2vw,24px);align-items:end;height:228px;padding:0;margin:0;padding-bottom:8px;list-style:none;border-bottom:1px solid var(--line)}
 .bars li{height:100%;display:grid;grid-template-rows:auto 1fr;align-items:end;text-align:center;gap:6px}
 .bars .n{font-size:.85rem;font-weight:600;font-variant-numeric:tabular-nums}
 .bars .bar{background:#cfe4da;border-radius:6px 6px 0 0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;font-size:.75rem;color:var(--accent);font-weight:600;height:var(--h)}
@@ -139,7 +138,6 @@ sup a{font:700 .65rem var(--mono);color:var(--accent);text-decoration:none}
 .calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);background:var(--ink);color:#fff;border-radius:24px;padding:clamp(22px,4vw,40px);box-shadow:var(--shadow)}
 .calc h3{font-size:clamp(1.5rem,3vw,2rem)}
 .calc p{color:#c5d6cf}
-.calc .eyebrow{color:#8ad6a8}
 .calc form{gap:14px}
 .calc label{color:#e6efe9}
 .calc input{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#fff;font-variant-numeric:tabular-nums}
@@ -168,7 +166,7 @@ footer.site{border-top:1px solid var(--line);padding-block:28px 40px;display:fle
   .line{grid-auto-flow:row}
   .line li{grid-template-columns:110px 1fr;align-items:center}
   .calc{grid-template-columns:1fr}
-  .stat+.stat{border-left:0;padding-left:0;border-top:1px solid var(--line)}
+  .stat+.stat{border-left:0;border-top:1px solid var(--line)}
   .hero{grid-template-columns:1fr}
   .stage{max-width:380px;order:-1;padding:16px 0 20px}
   .chip{font-size:.78rem}.chip.c1{left:0}.chip.c2{right:0}
@@ -237,7 +235,6 @@ footer.site{border-top:1px solid var(--line);padding-block:28px 40px;display:fle
 
 <section id="how" class="sec pad" aria-labelledby="how-title" hidden>
   <div class="sec-head">
-    <div class="eyebrow">How it works</div>
     <h2 id="how-title">The step after the survey.</h2>
     <p>Districts survey their staff every year, then hand principals a spreadsheet. Ground Truth follows one workflow, from the district view down to a plan and back up to the board.</p>
   </div>
@@ -287,15 +284,14 @@ footer.site{border-top:1px solid var(--line);padding-block:28px 40px;display:fle
 
 <section id="districts" class="sec pad" aria-labelledby="districts-title" hidden>
   <div class="sec-head">
-    <div class="eyebrow">For districts</div>
     <h2 id="districts-title">Turnover already has a price.</h2>
     <p>About 15% of staff leave the demo district each year, and the rate has not moved in five years. Doing nothing different produces the same result.</p>
   </div>
   <div class="stats">
-    <div class="stat"><strong>1,315</strong><span>Chose to leave, last 12 months</span></div>
-    <div class="stat"><strong>15.3%</strong><span>Voluntary turnover rate</span></div>
-    <div class="stat"><strong>$29.3M</strong><span>Estimated replacement cost</span></div>
-    <div class="stat"><strong class="gold">$22,250</strong><span>Per departure, at 35% of salary</span></div>
+    <div class="stat"><strong>1,332</strong><span>Chose to leave, last 12 months</span></div>
+    <div class="stat"><strong>15.5%</strong><span>Voluntary turnover rate</span></div>
+    <div class="stat"><strong>$29.5M</strong><span>Estimated replacement cost</span></div>
+    <div class="stat"><strong class="gold">$22,167</strong><span>Per departure, at 35% of salary</span></div>
   </div>
   <figure class="chart" style="margin:0">
     <h3>Staff who chose to leave, by school year</h3>
@@ -304,7 +300,7 @@ footer.site{border-top:1px solid var(--line);padding-block:28px 40px;display:fle
       <li><span class="n">1,353</span><span class="bar" style="--h:91%">15.7%</span></li>
       <li><span class="n">1,306</span><span class="bar" style="--h:88%">15.2%</span></li>
       <li><span class="n">1,356</span><span class="bar" style="--h:91.5%">15.8%</span></li>
-      <li><span class="n">1,315</span><span class="bar" style="--h:88.5%">15.3%</span></li>
+      <li><span class="n">1,332</span><span class="bar" style="--h:89.5%">15.5%</span></li>
     </ol>
     <div class="years" aria-hidden="true"><span>2021–22</span><span>2022–23</span><span>2023–24</span><span>2024–25</span><span>2025–26</span></div>
     <figcaption class="note">Percent in each bar is the annual voluntary turnover rate. Simulated district data from the Ground Truth demo.</figcaption>
@@ -319,15 +315,14 @@ footer.site{border-top:1px solid var(--line);padding-block:28px 40px;display:fle
 
   <div class="calc">
     <div style="display:grid;gap:14px;align-content:start">
-      <div class="eyebrow">Break-even, not promised results</div>
-      <h3>Pays for itself if it keeps 2 to 3 people a year.</h3>
+      <h3>Pays for itself if it keeps about 3 people a year.</h3>
       <p>We don't claim Ground Truth will cut turnover by a set amount; nothing proves that yet. The question is one a superintendent can judge: how many departures would it need to prevent to pay for itself? Try your own numbers.</p>
-      <p class="small">Proposed price: $6 per staff member per year, $5,000 minimum. A hypothesis, not a quote.</p>
+      <p class="small">Proposed price: $6 per staff member per year ($3 above 10,000 staff), $5,000 minimum. A hypothesis, not a quote.</p>
     </div>
     <form id="calc" novalidate>
       <label>Staff in your district <input id="c-staff" type="number" inputmode="numeric" min="0" step="1" value="8592"></label>
       <label>Price per staff member per year ($) <input id="c-price" type="number" inputmode="decimal" min="0" step="0.5" value="6"></label>
-      <label>Cost to replace one person ($) <input id="c-cost" type="number" inputmode="numeric" min="1" step="100" value="22250"></label>
+      <label>Cost to replace one person ($) <input id="c-cost" type="number" inputmode="numeric" min="1" step="100" value="22167"></label>
       <div class="out" aria-live="polite">
         <div><output id="c-fee">$51,552</output><span>Yearly fee</span></div>
         <div><output id="c-be">2.3</output><span>Departures avoided to break even</span></div>
@@ -338,7 +333,6 @@ footer.site{border-top:1px solid var(--line);padding-block:28px 40px;display:fle
 
 <section id="evidence" class="sec pad" aria-labelledby="evidence-title" hidden>
   <div class="sec-head">
-    <div class="eyebrow">Evidence</div>
     <h2 id="evidence-title">Every answer shows where it came from.</h2>
     <p>Ground Truth is built so a superintendent can check the work: the records behind each number, the rules that protect staff, and the research behind the case.</p>
   </div>
@@ -369,7 +363,6 @@ footer.site{border-top:1px solid var(--line);padding-block:28px 40px;display:fle
   <p class="note">Demo figures come from the Ground Truth team app: simulated data, September 2025 to August 2026, 8,592 staff. Replacement cost is the app's default of 35% of salary, within the LPI range.<sup><a href="#r1">1</a></sup></p>
 </section>
 <section id="welcome" class="welcome pad" hidden>
-  <div class="eyebrow">Signed in</div>
   <h1 id="hello"></h1>
   <div class="status" id="chips"></div>
   <div class="next" id="next"></div>
@@ -439,7 +432,7 @@ addEventListener("hashchange", route); addEventListener("pageshow",route);
 const money = n => "$" + Math.round(n).toLocaleString("en-US");
 $("calc").oninput = ()=>{
   const staff = +$("c-staff").value || 0, price = +$("c-price").value || 0, cost = +$("c-cost").value || 0;
-  const fee = Math.max(staff * price, 5000); // $5,000 minimum from the business plan
+  const fee = Math.max(price * Math.min(staff, 10000) + price / 2 * Math.max(staff - 10000, 0), 5000); // half price above 10,000 staff, $5,000 minimum
   $("c-fee").value = money(fee);
   $("c-be").value = cost > 0 ? (fee / cost).toFixed(1) : "–";
 };
