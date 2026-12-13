@@ -1,10 +1,13 @@
 # Ground Truth — District School Workforce
 
-A capstone demo that connects workforce analysis to a manager's next action.
+A capstone decision tool that connects workforce analysis to a manager's next action.
 The primary workflow is review a team → investigate evidence → agree
 a feasible intervention → record the decision → assign owners/dates → review delivery and outcomes.
 
-- [Presentation walkthrough](DEMO_GUIDE.md)
+**Stack:** Next.js (App Router) · React · Recharts · read-only SQLite · Azure OpenAI analyst.
+**All data is synthetic.**
+
+**Contents:** [Run](#run) · [Capabilities](#demo-capabilities) · [Language model](#optional-language-model) · [Data](#data-provenance-and-realism) · [Architecture](#architecture-and-persistence) · [Validation](#validation) · [Repository layout](#repository-layout) · [Documentation](#documentation)
 
 ## Run
 
@@ -288,6 +291,26 @@ on pushes to `main` and pull requests.
 Environment variables belong in Vercel or ignored local `.env` files. Commit
 only `.env.example`. Vercel credentials and checkout-local project identity in
 `.vercel/` are excluded from Git.
+
+## Repository layout
+
+| Path | Contents |
+|---|---|
+| `app/` | Next.js routes: dashboard, AI settings and the API endpoints |
+| `components/` | React UI (dashboard, intervention builder, plan follow-through, board report) |
+| `lib/` | Analytics, analyst agent, retrieval, AI provider/session and export logic |
+| `data/` | Source CSVs, generated datasets, guidance library and embeddings |
+| `public/` | Landing and login pages, brand assets, SQLite database and CSV downloads |
+| `scripts/` | Data build and validation, embedding build, Gallup quote check |
+| `tests/` | `npm test` suite (Node test runner) |
+| `eval/` | AI evaluation sets, runners, results and [scorecard](eval/SCORECARD.md) |
+| `docs/` | [NIST AI RMF mapping](docs/nist-ai-rmf-mapping.md) |
+
+## Documentation
+
+- [Presentation walkthrough](DEMO_GUIDE.md)
+- [Evaluation scorecard](eval/SCORECARD.md)
+- [NIST AI RMF mapping](docs/nist-ai-rmf-mapping.md)
 
 ## Acknowledgments
 
